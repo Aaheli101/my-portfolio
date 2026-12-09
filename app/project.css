@@ -249,3 +249,6 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 /* film page in the split layout: the two video blocks are 16:9 */
 .case-02 .stack .shot.still.video, .case-02 .stack .shot.still.video-card { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
 .case-02 .stack .shot.still:not(.video):not(.video-card) { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+
+/* project page body paragraphs: 14px (2px smaller than before) */
+.stack section > p { font-size: 14px; }
