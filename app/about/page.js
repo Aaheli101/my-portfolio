@@ -2,7 +2,6 @@ import Link from 'next/link';
 // the two hover lists (watching / playing) are switched off for now: add <AboutExtras /> back to bring them back
 import { Ticker } from '@/components/AboutExtras';
 import Brand from '@/components/Brand';
-import GlowGrid from '@/components/GlowGrid';
 import PixelTitle from '@/components/PixelTitle';
 import TypedText from '@/components/TypedText';
 
@@ -12,7 +11,7 @@ export const metadata = { title: 'About me — Aaheli' };
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <GlowGrid />
+      {/* the glowing grid behind the page is switched off: add <GlowGrid /> back to bring it back */}
       <Ticker />
       <Brand href="/" />
       <Link className="chip caps" href="/#about">‹ Back</Link>
