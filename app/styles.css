@@ -609,3 +609,17 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
   .thumb .thumb-bar, .tiles .empty .thumb-bar { flex-direction: column; align-items: flex-start; gap: 2px; }
   .thumb .thumb-bar i, .tiles .empty .thumb-bar i { text-align: left; }
 }
+
+/* ---------- tablets and phones: opening text beside the gradient and cat, Scroll below them ---------- */
+@media (max-width: 860px) {
+  .intro { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 12px 16px; min-height: 0; }
+  .intro-left { display: contents; }
+  .intro-top { display: none; }
+  .intro-left > div:not(.intro-bottom) { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; }
+  .intro-art { grid-column: 2; grid-row: 1; }
+  .intro-bottom { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  .hello { font-size: clamp(22px, 6.2vw, 48px); }
+}
+@media (max-width: 560px) {
+  .tagline { font-size: 12px; }
+}
