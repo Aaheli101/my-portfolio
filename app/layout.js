@@ -1,0 +1,27 @@
+import HoverSounds from '@/components/HoverSounds';
+import './styles.css';
+import './project.css';
+
+export const metadata = {
+  title: 'Aaheli — My Portfolio',
+  description: "Aaheli's portfolio.",
+};
+
+const FONTS = [
+  'https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Big+Shoulders+Display:wght@700&family=Inter:wght@400;500&display=swap',
+  'https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap',
+  'https://use.typekit.net/aat0nsk.css', // Fuuld, from the Adobe Fonts web project 'Portfolio website'
+];
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      {/* extensions such as Grammarly add attributes to <body> before React loads; don't report that as an error */}
+      <body suppressHydrationWarning>
+        {FONTS.map((href) => <link key={href} rel="stylesheet" href={href} precedence="default" />)}
+        {children}
+        <HoverSounds />
+      </body>
+    </html>
+  );
+}

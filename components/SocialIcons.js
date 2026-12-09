@@ -1,0 +1,28 @@
+import { SOCIALS } from '@/lib/socials';
+
+// Resume has no icon, so it stays as text
+const ICONS = {
+  LinkedIn: <path d="M3.5 3.5h17v17h-17zM8 10.5V17M8 7.2v.1M11.8 17v-6.5M11.8 13.2c0-3.4 5-3.6 5 0V17" />,
+  Behance: <path d="M2.5 5.5h5a3 3 0 0 1 0 6h-5zM2.5 11.5h5.5a3.5 3.5 0 0 1 0 7H2.5zM14 14.5h7.5a3.75 4 0 1 0-1 2.8M15 6.5h5.5" />,
+  Email: <path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" />,
+};
+
+/* social links for the menu, "Reach me" and the footer; an icon's name is read out and shown on hover.
+   `names` picks which links to show (all of them if left out) */
+export default function SocialIcons({ className, onClick, names }) {
+  return (
+    <ul className={className}>
+      {SOCIALS.filter(([name]) => !names || names.includes(name)).map(([name, href]) => (
+        <li key={name}>
+          {ICONS[name] ? (
+            <a href={href} onClick={onClick} aria-label={name} title={name}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>
+            </a>
+          ) : (
+            <a className="text-link" href={href} onClick={onClick}>{name}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

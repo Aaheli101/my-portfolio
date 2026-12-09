@@ -1,0 +1,583 @@
+﻿:root {
+  --ink: #000;
+  --paper: #f9f9f9;
+  --pink: #ff2e9a;            /* neon fuchsia, used for the big text */
+  --muted: #a8a8a8;
+  --line: #2b2b2b;
+  --red: #d94f4f;
+  --lime: #cfff04;
+  --pad: 30px;
+  --body: "Azeret Mono", ui-monospace, "Courier New", monospace; /* body text everywhere (was Switzer) */
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- start screen ---------- */
+.intro {
+  position: sticky; top: 0;           /* stays put while the portfolio slides over it */
+  height: 100vh; height: 100svh; min-height: 520px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
+  padding: 20px clamp(20px, 7.7vw, 105px);
+  background: #000;
+}
+.intro-left { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.intro-top { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 6px; font-weight: 500; letter-spacing: -0.5px; }
+.brand svg { width: 24px; height: 24px; }
+.btn-dark { background: #1a1a1a; border-radius: 10px; padding: 9px 15px; font-weight: 500; letter-spacing: -0.8px; }
+.btn-dark:hover { background: #262626; }
+.hello {
+  font-size: clamp(40px, 5vw, 68px); font-weight: 500; line-height: 1.05; letter-spacing: -0.05em;
+  animation: rise 0.9s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.intro-bottom { display: flex; justify-content: space-between; color: #8a8a8a; font-size: 16px; letter-spacing: -0.4px; }
+.scroll-cue:hover { color: #fff; }
+.scroll-cue { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); }
+.scroll-cue svg { width: 18px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+/* the arrows drift downwards and back, nudging the visitor to scroll */
+.scroll-cue svg { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+
+.intro-art { position: relative; min-height: 0; }
+.intro-art canvas:not(.art-star) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art-star {
+  position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  color: #fff; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .5));
+  animation: spin 9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+/* the 3D character moves inside its own canvas, so no CSS spin */
+.art-star.art-3d { width: min(220px, 60%, 28vh); height: auto; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%); animation: none; }
+
+/* ---------- portfolio ---------- */
+.portfolio { position: relative; z-index: 1; background: var(--ink); }
+/* soft leading edge as it slides up; --fade grows with scroll so nothing is dimmed at rest */
+.portfolio::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%;
+  height: var(--fade, 0px); pointer-events: none;
+  background: linear-gradient(transparent, var(--ink));
+}
+
+/* feathered borders so the dot fields melt into the black */
+.intro-art canvas:not(.art-star), .boxes canvas {
+  --x: linear-gradient(to right, transparent, #000 var(--edge-x), #000 calc(100% - var(--edge-x)), transparent);
+  --y: linear-gradient(to bottom, transparent, #000 var(--edge-y), #000 calc(100% - var(--edge-y)), transparent);
+  -webkit-mask-image: var(--x), var(--y); -webkit-mask-composite: source-in;
+  mask-image: var(--x), var(--y); mask-composite: intersect;
+}
+.intro-art canvas:not(.art-star) { --edge-x: 22%; --edge-y: 18%; background: #0c0222; }
+.boxes canvas { --edge-x: 12%; --edge-y: 22%; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; width: max-content;
+  border: 1px solid #3a3a3a; border-radius: 6px; padding: 6px 9px; font-size: 14px; line-height: 1;
+}
+.chip::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.chip-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.chip-red { background: var(--red); color: var(--ink); border-color: var(--red); }
+.chip-black { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip-outline { border-color: #999; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 34px var(--pad) 0; }
+
+.display, .heading { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
+/* same face and size as the reference headline */
+.display { font-size: 10vw; line-height: 1.2; letter-spacing: -0.04em; padding: 0 var(--pad); white-space: nowrap; }
+.heading { font-size: clamp(44px, 5.4vw, 74px); line-height: 1; letter-spacing: -0.03em; }
+
+.boxes { height: 70vh; min-height: 360px; padding: 12px var(--pad) 0; }
+.boxes canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+
+.about { display: grid; grid-template-columns: 1fr minmax(0, 540px) 1fr; gap: 30px; padding: 110px var(--pad); align-items: start; }
+.about p { font-family: var(--body); font-size: 18px; line-height: 1.28; letter-spacing: -0.02em; }
+.socials { justify-self: end; display: grid; gap: 8px; text-align: right; font-size: 15px; }
+.socials a:hover { color: var(--red); }
+
+.works { padding: 60px var(--pad); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+.grid-3 h4 { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; }
+.meta { color: var(--muted); font-size: 14px; margin: 12px 0 18px; }
+.empty {
+  display: grid; place-items: center; aspect-ratio: 3 / 2;
+  border: 1px solid var(--line); border-radius: 8px; background: #171717;
+  color: #4a4a4a; font-size: 40px; font-weight: 300;
+  transition: border-color .25s, color .25s;
+}
+.empty:hover { border-color: #666; color: var(--paper); }
+
+.split { display: grid; grid-template-columns: 1fr 2.65fr; gap: 30px; padding: 80px var(--pad); }
+.side { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.side.sticky { position: sticky; top: 40px; align-self: start; }
+.side p { color: var(--muted); font-size: 15px; line-height: 1.35; max-width: 220px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
+.card span { font-size: 15px; }
+.card h4 { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; margin: 38px 0 20px; }
+.card p { color: var(--muted); line-height: 1.35; max-width: 300px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tiles .empty { aspect-ratio: 1; }
+
+.site-footer {
+  display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+  background: var(--paper); color: var(--ink); padding: 30px var(--pad); margin-top: 60px;
+}
+#clock { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* ---------- menu ---------- */
+.menu { position: fixed; inset: 0; z-index: 10; background: var(--ink); display: flex; flex-direction: column; justify-content: center; padding: var(--pad); }
+.menu[hidden] { display: none; }
+.menu a { display: flex; align-items: baseline; gap: 18px; font-family: var(--display); font-weight: 700; font-size: clamp(56px, 12vh, 130px); line-height: 1.05; }
+.menu a:hover { color: var(--red); }
+.menu small { font-family: var(--body); font-size: 14px; font-weight: 400; }
+.menu-close { position: absolute; top: 28px; right: var(--pad); font-size: 24px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 860px) {
+  :root { --pad: 18px; }
+  .intro { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; gap: 18px; padding: 18px; min-height: 600px; }
+  .intro-left { gap: 20px; }
+  .about, .split, .grid-3 { grid-template-columns: 1fr; }
+  .about { padding-block: 70px; }
+  .socials { justify-self: start; text-align: left; }
+  .side.sticky { position: static; }
+  .boxes { height: 55vh; }
+}
+@media (max-width: 560px) {
+  .cards, .tiles { grid-template-columns: 1fr; }
+  .display { font-size: 17vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hello, .art-star { animation: none; }
+}
+
+/* ---------- pink for big text only; small text stays white / grey ---------- */
+.hello, .display, .heading, .menu a { color: var(--pink); }
+.menu small { color: var(--paper); }
+.menu a:hover { color: var(--paper); }
+/* ---------- centred headline ---------- */
+.display { text-align: center; }
+
+/* ---------- project placeholders ---------- */
+.project { display: block; }
+.thumb {
+  position: relative; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden;
+  display: grid; place-items: center; transition: transform .25s;
+}
+.thumb::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(0, 0, 0, .75) 35%, transparent 40%) 0 0 / 7px 7px;
+}
+.thumb span {
+  position: relative; background: #000; color: #fff; font-size: 14px;
+  border-radius: 6px; padding: 8px 12px; opacity: 0; transition: opacity .25s;
+}
+.project:hover .thumb, .project:focus-visible .thumb { transform: translateY(-4px); }
+.project:hover .thumb span, .project:focus-visible .thumb span { opacity: 1; }
+.thumb-01 { background: linear-gradient(135deg, #5d00ff, #ff2e9a); }
+.thumb-02 { background: linear-gradient(135deg, #ff2e9a 48%, #cfff04 62%); }
+.thumb-03 { background: linear-gradient(135deg, #cfff04 32%, #ff2e9a 46%, #5d00ff); }
+
+/* ---------- lime footer ---------- */
+.site-footer { background: var(--lime); color: #000; }
+
+/* ---------- project tags ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 12px; }
+.tags li { border: 1px solid #333; border-radius: 99px; padding: 6px 12px; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.tags .status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: var(--lime); }
+.project .tags { margin-bottom: 18px; }
+
+/* ---------- button hover: electric indigo with off-white text ---------- */
+.chip, .btn-dark, .back { transition: background-color .2s, border-color .2s, color .2s; }
+a.chip:hover, a.chip:focus-visible,
+a.btn-dark:hover, a.btn-dark:focus-visible,
+a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff; color: #ececec; }
+
+/* ---------- "Contact me here" pill with a light sweeping across the text ---------- */
+.pill {
+  display: inline-block; margin-top: 24px; padding: 8px 12px; border-radius: 10px;
+  background: #141414; font-size: 16px; font-weight: 500; letter-spacing: -0.03em;
+  transition: background-color .2s;
+}
+.pill span {
+  background: linear-gradient(100deg, #8a8a8a 40%, #fff 50%, #8a8a8a 60%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sweep 3s linear infinite;
+}
+@keyframes sweep { to { background-position: 0 0; } }
+.pill:hover, .pill:focus-visible { background: #5d00ff; }
+.pill:hover span, .pill:focus-visible span { background: none; color: #ececec; animation: none; }
+@media (prefers-reduced-motion: reduce) { .pill span { animation: none; background: none; color: #bbb; } }
+
+/* ---------- colour tiles behind the start-screen text: invisible until hovered ---------- */
+.tiles-bg { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; display: grid; pointer-events: none; }
+.tiles-bg i {
+  background: linear-gradient(135deg, var(--c), var(--c2)); border-radius: 10px;
+  opacity: 0; box-shadow: 0 0 0 0 transparent;
+  transition: opacity 2.4s ease, box-shadow 2.4s ease;   /* slow fade out */
+}
+.tiles-bg i.lit {
+  opacity: .6; box-shadow: 0 0 18px 1px var(--c);
+  transition-duration: .9s;                              /* gentle fade in */
+}
+.intro-left { position: relative; z-index: 1; }
+@media (max-width: 860px) { .tiles-bg { width: 100%; bottom: 40%; } }
+
+/* ---------- SAMPLE IMAGES (placeholders for comparison): delete this block once real work is in ---------- */
+.thumb-01 { background: url(/images/sample-app.svg) center / cover; }
+.thumb-02 { background: url(/images/sample-dashboard.svg) center / cover; }
+.thumb-03 { background: url(/images/mercy-in-her-wounds.jpg) center / cover; }
+.thumb::before { display: none; }
+.tiles .empty { color: transparent; background: center / cover; aspect-ratio: 16 / 10; }
+.tiles .empty:hover { color: transparent; }
+.tiles .empty:nth-child(1) { background-image: url(/images/sample-system.svg); }
+.tiles .empty:nth-child(2) { background-image: url(/images/sample-product.svg); }
+.tiles .empty:nth-child(3) { background-image: url(/images/sample-app.svg); }
+.tiles .empty:nth-child(4) { background-image: url(/images/sample-wireframe.svg); }
+
+/* ---------- greeting in the same face as "MY PORTFOLIO" ---------- */
+.hello { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(48px, 5.4vw, 104px); }
+
+/* ---------- hover on any project thumbnail: darken it and show a lime View button ---------- */
+.thumb::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .25s; }
+.thumb span { z-index: 1; background: var(--lime); color: var(--ink); font-weight: 500; padding: 9px 20px; }
+.project:hover .thumb::after, .project:focus-visible .thumb::after { opacity: 1; }
+/* side works tiles get the same treatment */
+.tiles .empty { position: relative; overflow: hidden; font-size: 0; }
+.tiles .empty::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .25s; }
+.tiles .empty::after { content: "View"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; background: var(--lime); color: var(--ink); font-size: 14px; font-weight: 500; border-radius: 6px; padding: 9px 20px; opacity: 0; transition: opacity .25s; }
+.tiles .empty:hover::before, .tiles .empty:hover::after { opacity: 1; }
+
+/* "Contact me here" shaped and lettered like the project tags */
+.pill { border-radius: 99px; padding: 10px 18px; font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; }
+
+/* the name sits near the left edge, in line with the Home button further down */
+@media (min-width: 861px) { .intro-top .brand { margin-left: calc(var(--pad) - clamp(20px, 7.7vw, 105px)); } }
+
+/* ---------- the name stays in the corner on every screen ---------- */
+.site-brand { position: fixed; top: 22px; left: var(--pad); z-index: 9; color: var(--paper); }
+/* things that would otherwise sit underneath it start a little lower */
+.topbar { padding-top: 84px; }
+.side.sticky { top: 90px; }
+@media (max-width: 860px) { .side.sticky { top: auto; } }
+
+/* ---------- big headings in Fuuld (one weight only, so no fake bold) ---------- */
+:root { --display: "fuuld", "Big Shoulders Display", "Arial Narrow", sans-serif; }
+.display, .heading, .menu a { font-weight: 400; letter-spacing: 0; font-synthesis: none; }
+
+/* greeting: "Hello! I am" in Fuuld (a size that fits one line), the name in the earlier face */
+.hello { font-family: var(--display); font-weight: 400; letter-spacing: 0; font-synthesis: none; font-size: clamp(32px, 4.2vw, 80px); }
+.hello .name { font-family: "Big Shoulders Display", "Arial Narrow", sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.15em; }
+
+/* brand.js adds .on-light when the background is too light for white */
+.site-brand { transition: color .2s; }
+.site-brand.on-light { color: #000; }
+
+/* ASCII garden behind the lime footer; the buttons and clock sit on top of it */
+.site-footer { position: relative; }
+#garden { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.site-footer > :not(#garden) { position: relative; }
+#clock { background: var(--lime); padding: 5px 8px; border-radius: 6px; }
+
+/* "Scroll" keeps its place now that nothing sits to its left */
+.intro-bottom { justify-content: flex-end; }
+
+/* the tools card stretches across both columns */
+.card-wide { grid-column: 1 / -1; }
+.tool-icons { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; list-style: none; margin: 38px 0 28px; padding: 0 12px; }
+.tool-icons li { display: grid; justify-items: center; gap: 10px; min-width: 72px; transition: color .2s, transform .2s; }
+.tool-icons li:hover { color: var(--lime); transform: translateY(-3px); }
+.tool-icons svg { width: 48px; height: 48px; }
+.tool-icons span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* the greeting being typed (components/Greeting.js) */
+.untyped { visibility: hidden; }
+/* takes no width, so the line does not move as it passes */
+.caret { display: inline-block; position: relative; width: 0; }
+.caret::after {
+  content: ""; position: absolute; left: .05em; bottom: -.04em; width: .07em; height: .82em;
+  background: var(--pink); animation: beat 1s steps(1) infinite;
+}
+@keyframes beat { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret::after { animation: none; } }
+
+/* music button in the top-right corner of the opening screen */
+.sound-button { position: absolute; top: 18px; right: var(--pad); z-index: 2; display: flex; align-items: center; gap: 10px; padding: 6px; color: var(--paper); }
+.sound-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sound-button:hover svg { color: var(--lime); }
+.sound-off { color: #777; }
+/* social links turn the palette lime (not red) on hover and click */
+.socials a { -webkit-tap-highlight-color: transparent; transition: color .2s; }
+.socials a:hover, .socials a:focus, .socials a:active { color: var(--lime); outline-color: var(--lime); }
+
+/* line under the greeting, in the same size as the social links */
+.tagline { margin-top: 16px; font-size: 15px; line-height: 1.4; }
+
+/* a longer line for the intro below the koi (stays centred) */
+@media (min-width: 861px) { .about { grid-template-columns: 1fr minmax(0, 860px) 1fr; } }
+
+/* these buttons are in capitals */
+.chip.caps { text-transform: uppercase; letter-spacing: .04em; }
+
+/* "Reach me": the icons start in the same column as the side quest tiles */
+.reach-icons { display: flex; flex-wrap: wrap; align-content: start; gap: 14px; list-style: none; }
+.reach-icons a { display: grid; place-items: center; width: 96px; height: 96px; border: 1px solid var(--lime); border-radius: 12px; color: var(--lime); transition: background-color .2s, border-color .2s, color .2s; }
+.reach-icons a:hover, .reach-icons a:focus-visible { background: #5d00ff; border-color: #5d00ff; color: #ececec; }
+.reach-icons svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* footer: name and resume button on the left, place and time on the right */
+.foot-me { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.foot-name { font-size: 17px; font-weight: 500; background: var(--lime); padding: 5px 8px 5px 0; border-radius: 6px; }
+/* the negative margin lets the larger icons sit without making the footer taller */
+.foot-icons { display: flex; align-items: center; gap: 10px; list-style: none; margin-block: -4px; }
+.foot-icons a { display: grid; place-items: center; min-width: 40px; height: 36px; border-radius: 6px; background: #000; color: var(--lime); transition: background-color .2s, color .2s; }
+.foot-icons a.text-link { padding: 0 10px; font-size: 17px; font-weight: 500; }
+.foot-icons a:hover, .foot-icons a:focus-visible { background: #5d00ff; color: #ececec; }
+.foot-icons svg, .menu-socials svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.foot-icons svg { width: 26px; height: 26px; } /* leaves a black margin around each icon */
+
+/* the same links at the foot of the menu, starting in line with the option names rather than their numbers */
+.menu small { width: 18px; flex: none; }
+.menu-socials { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; list-style: none; margin: 40px 0 0 36px; animation: menu-fade .4s .55s both; }
+.menu .menu-socials a { display: flex; align-items: center; min-height: 24px; font-family: var(--body); font-size: 15px; font-weight: 400; color: var(--paper); animation: none; transition: color .2s; }
+.menu .menu-socials a:hover, .menu .menu-socials a:focus-visible { color: var(--lime); }
+.menu-socials svg { width: 24px; height: 24px; }
+
+/* [01] [02] [03] on the skills and tools cards */
+.card > span { color: var(--lime); }
+
+/* the name starts in Fuuld, gets selected, and changes to its own face (components/Greeting.js) */
+.hello .name {
+  display: inline-block; line-height: 1; white-space: nowrap;
+  background: linear-gradient(#5d00ff, #5d00ff) left / 0% 100% no-repeat;
+}
+.hello .name.old { font-family: var(--display); font-weight: 400; font-size: 1em; line-height: 1.15; letter-spacing: 0; } /* same line height as after */
+.hello .name.selected { background-size: 100% 100%; color: #fff; transition: background-size .45s ease; }
+
+/* menu: a panel that slides in from the left, then its options slide in one after another */
+.menu { right: auto; width: min(560px, 88vw); border-right: 1px solid var(--line); overflow-y: auto; animation: menu-slide .5s cubic-bezier(.7, 0, .2, 1) both; }
+/* the type is sized from the panel's width too, so the longest option (SIDE QUESTS) fits and no sideways scroll bar appears */
+.menu { overflow-x: hidden; }
+.menu a { width: max-content; font-size: min(84px, 9vh, calc((min(560px, 88vw) - 110px) / 5.9)); animation: option-in .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.25s + var(--i) * .09s); }
+.menu-close { animation: menu-fade .3s .35s both; }
+.menu-shade { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .65); animation: menu-fade .4s both; }
+.menu-closing { animation: menu-leave .45s cubic-bezier(.7, 0, .2, 1) both; pointer-events: none; }
+.menu-shade-closing { animation: menu-fade-out .45s both; pointer-events: none; }
+.menu-closing a { animation: option-out .25s ease-in both; animation-delay: calc((3 - var(--i)) * .04s); }
+.menu-closing .menu-close { animation: menu-fade-out .2s both; }
+@keyframes menu-leave { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes menu-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes option-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-48px); } }
+@keyframes menu-slide { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes option-in { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .menu, .menu a, .menu .menu-close, .menu-shade { animation: none; } }
+
+/* "Reach me": the little cat game sits under the icons and is as wide as the tile boxes */
+.reach-body { display: grid; gap: 36px; align-content: start; min-width: 0; }
+
+/* the game has no box: the line is the floor; the canvas is scaled up without smoothing */
+.cat-game canvas { display: block; width: 100%; max-width: 760px; height: auto; aspect-ratio: 300 / 88; image-rendering: pixelated; cursor: pointer; touch-action: manipulation; outline: none; }
+.cat-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+.cat-note { flex: 1 1 220px; font-size: 13px; opacity: .7; }
+
+/* bitmap buttons: stepped corners, a darker band at the bottom, they sink when pressed */
+.px-btn {
+  --step: 4px;
+  font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: .04em; line-height: 1; text-transform: uppercase;
+  padding: 14px 24px 18px; border: 0; cursor: pointer; color: #000; background: var(--lime);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .28), inset 0 3px 0 rgba(255, 255, 255, .35);
+  clip-path: polygon(0 var(--step), var(--step) var(--step), var(--step) 0, calc(100% - var(--step)) 0, calc(100% - var(--step)) var(--step), 100% var(--step), 100% calc(100% - var(--step)), calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--step)) 100%, var(--step) 100%, var(--step) calc(100% - var(--step)), 0 calc(100% - var(--step)));
+  transition: background-color .15s, color .15s;
+}
+.px-jump { background: #ff2e9a; }
+.px-btn:hover, .px-btn:focus-visible { background: #5d00ff; color: #ececec; outline: none; }
+.px-btn:active { padding-top: 17px; padding-bottom: 15px; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .28), inset 0 3px 0 rgba(0, 0, 0, .2); }
+
+
+
+
+/* section buttons above "MY PORTFOLIO", styled like "Get to know me" */
+.topbar { justify-content: flex-start; flex-wrap: wrap; gap: 10px; }
+
+/* hint under the koi grid */
+.fish-hint { margin-top: 14px; padding: 0 var(--pad); text-align: center; font-size: 15px; color: var(--lime); }
+
+/* About me page */
+.about-page { min-height: 100vh; padding: 100px var(--pad) 80px; }
+.about-title { margin: 48px 0 32px; font-family: var(--display); font-weight: 400; font-synthesis: none; font-size: clamp(56px, 10vw, 160px); letter-spacing: 0; }
+.about-page p { max-width: 720px; font-family: var(--body); font-size: 24px; line-height: 1.28; letter-spacing: -0.02em; }
+.about-title { width: max-content; max-width: 100%; } /* so the pixel fade covers just the words */
+.pixel-title { position: relative; }
+.pixel-title canvas { position: absolute; pointer-events: none; max-width: none; }
+
+/* the typing cursor that stays after the title */
+.about-title.typed::after { content: ""; display: inline-block; width: .07em; height: .74em; margin-left: .14em; background: var(--lime); animation: title-caret 1s steps(1) infinite; }
+@keyframes title-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .about-title.typed::after { animation: none; } }
+
+/* the About me text: same size as the intro text on the home page (18px), typed out with a small lime cursor */
+.about-page p { font-size: 18px; }
+.type-caret { display: inline-block; width: 2px; height: 1em; margin: 0 -3px 0 1px; vertical-align: -0.12em; background: var(--lime); }
+.read-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* "completed" under the title, beating like a heart */
+.pixel-title { display: flow-root; }
+.load-done { position: absolute; left: 4px; bottom: 6px; visibility: hidden; font: 14px/1 Consolas, monospace; color: var(--lime); transform-origin: left center; }
+.about-title.typed ~ .load-done { visibility: visible; animation: heartbeat 1.3s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 40%, 100% { transform: scale(1); opacity: .8; } 10% { transform: scale(1.18); opacity: 1; } 20% { transform: scale(1); } 30% { transform: scale(1.12); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .about-title.typed ~ .load-done { animation: none; } }
+/* breathing room between "completed" and the text */
+.about-title { margin-bottom: 48px; }
+.load-done { bottom: 18px; }
+/* a plain 1-2, 1-2 beat: it just flips between two sizes */
+@keyframes one-two { 0% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.about-title.typed ~ .load-done { animation: one-two .9s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .about-title.typed ~ .load-done { animation: none; } }
+/* flash only, same size: on, off, on, off */
+@keyframes one-two { 0% { opacity: 1; } 50% { opacity: .15; } }
+
+/* the repeating glitch: a copy of the title, cut down to one patch and pushed sideways over the real one */
+.about-title { position: relative; }
+.about-title.glitching::before {
+  content: attr(data-text); position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none;
+  background: #000; clip-path: var(--clip); transform: translateX(var(--shift));
+  text-shadow: -4px 0 var(--lime), 4px 0 #5d00ff;
+}
+
+/* the music button: stays on screen on the home page, in a circle (dark inside so it shows on light parts too) */
+.sound-button { position: fixed; z-index: 9; top: 14px; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: rgba(0, 0, 0, .7); transition: border-color .2s; }
+.sound-button svg { width: 22px; height: 22px; }
+.sound-button:hover, .sound-button:focus-visible { border-color: var(--lime); }
+
+/* About me: two toggles, sliding picture rows and a news-style band */
+.about-page { overflow-x: clip; }
+.about-toggles { display: flex; flex-wrap: wrap; gap: 10px; margin: 48px 0 32px; }
+.about-toggle { cursor: pointer; background: none; color: var(--paper); font-family: var(--body); }
+.about-toggle[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #000; }
+.strip, .ticker { margin: 0 calc(var(--pad) * -1); overflow: hidden; }
+.strip { margin-bottom: 20px; }
+.loop-track { display: flex; width: max-content; animation: loop-slide 30s linear infinite; }
+.loop-set { display: flex; flex-shrink: 0; }
+.strip-empty { display: grid; place-items: center; width: 260px; height: 180px; margin-right: 14px; border: 1px dashed #555; border-radius: 12px; color: #777; font-size: 28px; }
+.ticker { margin-top: 40px; padding: 14px 0; background: var(--lime); color: #000; }
+.ticker span { display: flex; align-items: center; white-space: nowrap; font-family: var(--display); font-size: 24px; line-height: 1; text-transform: uppercase; }
+.ticker span::after { content: ""; width: 8px; height: 8px; margin: 0 28px; background: #000; }
+@keyframes loop-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .loop-track { animation: none; } }
+
+/* the size and shape of a Netflix series thumbnail (16:9, close together, slightly rounded) */
+.strip-empty { width: 280px; height: auto; aspect-ratio: 16 / 9; margin-right: 8px; border-radius: 4px; }
+/* tall poster shape (2:3), like Netflix covers */
+.strip-empty { width: 200px; aspect-ratio: 2 / 3; }
+/* "completed" switches fully off between flashes, no faint ghost */
+@keyframes one-two { 0% { opacity: 1; } 50% { opacity: 0; } }
+.load-done { opacity: 1; }
+
+/* About me title drawn as a grid of morphing shapes (components/GridTitle.js) */
+.grid-title { margin: 40px 0 40px; }
+.grid-title canvas { display: block; max-width: 100%; height: auto; }
+
+/* About me: the band sits at the very top, with the name and Back just under it */
+.about-page { padding-top: 0; }
+.about-page .ticker { margin-top: 0; margin-bottom: 70px; }
+.about-page .site-brand { top: 72px; }
+
+/* the shows row: poster cards the same size as the empty boxes */
+.show { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; width: 200px; aspect-ratio: 2 / 3; margin: 0 8px 0 0; border-radius: 4px; overflow: hidden; background: #0d0d0d; }
+.show.poster img { width: 100%; height: 100%; object-fit: cover; }
+.show.logo img { width: 86%; height: auto; }
+.show.dark-ink img { filter: invert(1); }
+.show.logo, .show.name-only { border: 1px solid #333; padding: 14px; }
+.show figcaption { font-family: var(--display); text-align: center; text-transform: uppercase; font-size: 16px; line-height: 1.1; color: var(--paper); }
+.show.name-only figcaption { font-size: 30px; color: var(--lime); }
+/* a longer row slides for longer, so it keeps the same speed */
+#strip-watching .loop-track { animation-duration: 36s; }
+
+/* glowing grid behind the About me page: stays put while the page scrolls, kept dim,
+   and dimmer still on the left where the writing is */
+.glow-grid { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; opacity: .55;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.28) 0, rgba(0,0,0,.35) 40%, #000 68%); mask-image: linear-gradient(90deg, rgba(0,0,0,.28) 0, rgba(0,0,0,.35) 40%, #000 68%); }
+
+/* the name scrolls away with the page here, so it never lands on top of Back */
+.about-page .site-brand { position: absolute; }
+
+/* ---------- hover on a project thumbnail: a strip along the bottom with the name and ( tags ), like the Romy Reed reference; colours kept (lime strip, black text) ---------- */
+.thumb .thumb-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  border-radius: 0; padding: 8px 12px;
+  font-size: 11px; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; line-height: 1.3;
+}
+.thumb .thumb-bar b, .thumb .thumb-bar i { font: inherit; font-style: normal; }
+.thumb .thumb-bar i { text-align: right; }
+
+/* side quest tiles: same strip as the projects (replaces their centred "View" button) */
+.tiles .empty::after { display: none; }
+.tiles .empty .thumb-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 8px 12px; background: var(--lime); color: var(--ink);
+  font-size: 11px; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; line-height: 1.3;
+  opacity: 0; transition: opacity .25s;
+}
+.tiles .empty .thumb-bar b, .tiles .empty .thumb-bar i { font: inherit; font-style: normal; }
+.tiles .empty .thumb-bar i { text-align: right; }
+.tiles .empty:hover .thumb-bar, .tiles .empty:focus-visible .thumb-bar { opacity: 1; }
+
+/* the 3D cat head on the start screen: same size and spot as the earlier 3D character */
+.art-star.art-cat { width: min(200px, 50%, 26vh); }
+
+
+
+
+
+
+/* the Intro / Works / Skills / Sides chips stack in a column above MY PORTFOLIO */
+.topbar { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 10px; }
+
+/* ---------- MY PORTFOLIO header: the links beside the title ---------- */
+.portfolio-head { display: flex; align-items: center; gap: clamp(14px, 3vw, 44px); padding: 84px var(--pad) 0; }
+.portfolio-head .topbar { padding: 0; flex: none; }
+.portfolio-head .display { flex: 1; min-width: 0; padding: 0; text-align: left; }
+/* tablets: slightly tighter, the title scales with the screen so it never runs under the links */
+@media (max-width: 860px) {
+  .portfolio-head { padding-top: 72px; }
+  .portfolio-head .display { font-size: 9vw; }
+}
+/* phones: the links sit in a row above the title, which fits the width on one line */
+@media (max-width: 560px) {
+  .portfolio-head { flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 64px; }
+  .portfolio-head .topbar { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .portfolio-head .display { font-size: 11.5vw; width: 100%; }
+}
+@media (max-width: 560px) {
+  /* four links fit on one line, even on a 360px phone */
+  .portfolio-head .topbar { flex-wrap: nowrap; gap: 6px; }
+  .portfolio-head .chip { padding: 6px 9px; font-size: 11px; gap: 5px; letter-spacing: .02em; }
+}
+
+/* keep MY PORTFOLIO exactly where it was (centred, full width); the links float in a column to its left */
+.portfolio-head { position: relative; display: block; }
+.portfolio-head .topbar { position: absolute; left: var(--pad); top: 50%; margin-top: 42px; transform: translateY(-50%); z-index: 2; }
+.portfolio-head .display { padding: 0 var(--pad); text-align: center; flex: none; }
+@media (max-width: 860px) { .portfolio-head .display { font-size: 10vw; } }
+@media (max-width: 560px) {
+  .portfolio-head { display: flex; flex-direction: column; align-items: flex-start; }
+  .portfolio-head .topbar { position: static; transform: none; margin-top: 0; }
+  .portfolio-head .display { text-align: center; padding: 0; }
+}
+/* from 760px down there is no room beside the title, so the links go in a row above it */
+@media (max-width: 760px) {
+  .portfolio-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .portfolio-head .topbar { position: static; transform: none; margin-top: 0; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .portfolio-head .display { width: 100%; padding: 0; text-align: center; }
+}

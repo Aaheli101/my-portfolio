@@ -1,0 +1,292 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import BeforeAfter from '@/components/BeforeAfter';
+import Brand from '@/components/Brand';
+import CaseEffects from '@/components/CaseEffects';
+import Menu from '@/components/Menu';
+import Tags from '@/components/Tags';
+import TextReveal from '@/components/TextReveal';
+import { PROJECTS } from '@/lib/projects';
+
+/* one template for every project: /projects/01 */
+export const dynamicParams = false;
+export const generateStaticParams = () => Object.keys(PROJECTS).map((id) => ({ id }));
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  return { title: `${PROJECTS[id]?.title ?? 'Project'} — Aaheli` };
+}
+
+const SECTIONS = [
+  ['brief', 'Brief'], ['background', 'Background'], ['problem', 'Problem'], ['process', 'Process'],
+  ['final', 'Final product'], ['impact', 'Impact'], ['reflections', 'Reflections'],
+];
+
+export default async function Project({ params }) {
+  const { id } = await params;
+  if (!Object.hasOwn(PROJECTS, id)) notFound();
+  const project = PROJECTS[id];
+  const brief = project.brief ?? 'One sentence on what this project is and who it is for.';
+
+  // the case-study sections from Background down (shared by both layouts)
+  const backgroundBlock = (anchor) => (
+    <section id={anchor}>
+      <h2 className="label">Background</h2>
+      <p>Describe the situation before the project began and why you were brought in.</p>
+    </section>
+  );
+  const backgroundSection = backgroundBlock('background');
+  const reflectionsSection = (
+    <section id="reflections">
+      <h2 className="label">Reflections</h2>
+      <h4>Something you learned</h4>
+      <p>A few sentences about it.</p>
+      <h4>Something still open</h4>
+      <p>What you would do next or differently.</p>
+    </section>
+  );
+  const restBody = (
+    <>
+      <section id="problem">
+        <h2 className="label">{project.problemsLabel ?? 'Problem'}</h2>
+        {(project.problemsIntro ?? 'Explain how you found the problems.') && <p>{project.problemsIntro ?? 'Explain how you found the problems.'}</p>}
+        <div className="problems">
+          {(project.problems ?? ['First', 'Second', 'Third', 'Fourth'].map((n) => ({ title: `${n} ${project.problemsNoun ?? 'problem'}` }))).map((p, i) => (
+            <article key={i}><b>{i + 1}</b><h4>{p.title}</h4><p>{p.text ?? 'What it was and why it mattered.'}</p></article>
+          ))}
+        </div>
+      </section>
+
+      <section id="process">
+        <h2 className="label">Process</h2>
+        {!project.emptyProcess && <>
+        <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
+        <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p><div className="shot sample-system">Image</div></div></div>
+        <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p><div className="shot thumb-01">Image</div></div></div>
+        <div className="step"><b>04</b><div><h4>Testing</h4><p>Who tried it and what you changed.</p>
+          <blockquote>“A quote from a user or teammate goes here.”<cite>— Who said it</cite></blockquote>
+        </div></div>
+        </>}
+      </section>
+
+      <section id="final">
+        <h2 className="label">Final product</h2>
+        <p>Summarise the biggest change.</p>
+        {project.playthrough
+          ? <div className="shot still video-file">
+              <video src={project.playthrough} controls playsInline preload="metadata" aria-label={`${project.title} playthrough`} />
+            </div>
+          : <BeforeAfter />}
+      </section>
+
+      <section id="impact">
+        <h2 className="label">Impact</h2>
+        <p>Describe the outcome.</p>
+        <div className="stats">
+          <div><b>00</b><span>First measure</span></div>
+          <div><b>00</b><span>Second measure</span></div>
+        </div>
+      </section>
+
+      {reflectionsSection}
+    </>
+  );
+  const body = <>{backgroundSection}{restBody}</>;
+
+  // a 16:9 slot that plays a YouTube video, or shows a placeholder until a link is added
+  const slot = (videoId, placeholder, asCard) => videoId && asCard
+    ? <a className="shot still video-card" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${project.title} video on YouTube`}>
+        {/* YouTube's own thumbnail; plays on YouTube because this video can't be embedded */}
+        <img src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`} alt="" loading="lazy" />
+        <span className="play" aria-hidden="true" />
+        <span className="watch">Watch on YouTube ↗</span>
+      </a>
+    : videoId
+    ? <><div className="shot still video">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+          title={`${project.title} (video)`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
+      {/* always works, even if YouTube won't play the video inside the page */}
+      <a className="video-link" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </>
+    : <div className="shot still">{placeholder}</div>;
+
+  // the original "Up next" cards, shared by every layout
+  const upNext = (
+    <section className="next">
+      <h2 className="label">Up next</h2>
+      <div id="up-next">
+        {Object.entries(PROJECTS).filter(([other]) => other !== id).map(([other, next]) => (
+          <Link key={other} className={`project p-${other}`} href={`/projects/${other}`}>
+            <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(1, 3).join(', ')} )</i></span></div>
+            <h4>{next.title}</h4>
+            <Tags tags={next.tags} />
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+
+  /* layout 'wide' (trial, like the Gaston reference): big title, brief + details side by side, wide images.
+     Set layout: 'split' (or remove it) in lib/projects.js to go back to the pinned side panel. */
+  if (project.noRail && project.layout === 'wide') {
+    return (
+      <div className={`case case-${id}`} key={id}>
+        <Menu />
+        <Link className="back back-float" href="/#works">‹ Back</Link>
+
+        <TextReveal />
+        <header className="wide-head">
+          <p className="client">{project.client ?? 'Client or context'}</p>
+          <h1 className={`title t-${id}`}>{project.title}</h1>
+          <Tags tags={project.tags} />
+          <div className="wide-intro">
+            <div>
+              <h2 className="label">Brief</h2>
+              <p className="lead">{brief}</p>
+            </div>
+            <dl className="meta">
+              <div><dt>Category</dt><dd>{project.tags[1]}</dd></div>
+              <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
+              <div><dt>Timeline</dt><dd>Start – end</dd></div>
+              <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
+              <div><dt>Tools</dt><dd>{project.tools ?? 'What you used'}</dd></div>
+            </dl>
+          </div>
+        </header>
+
+        <div className="wide-stills">
+          {slot(project.video, 'Film still')}
+        </div>
+
+        <main className="wide-body">{backgroundSection}</main>
+
+        {/* a second slot of the same size, to attach a link to (set video2 in lib/projects.js) */}
+        <div className="wide-stills">
+          {slot(project.video2, 'Add a link', true)}
+        </div>
+
+        {/* after the second block: another Background, then Reflections (the other sections are left out of this page) */}
+        <main className="wide-body">{backgroundBlock('background-2')}{reflectionsSection}</main>
+
+        <div className="case-next">{upNext}</div>
+      </div>
+    );
+  }
+
+  /* noRail projects: info panel stays on the left while the work scrolls on the right */
+  if (project.noRail) {
+    return (
+      <div className={`case case-${id}`} key={id}>
+        <Menu />
+        <Link className="back back-float" href="/#works">‹ Back</Link>
+
+        <TextReveal />
+        <div className="case-split">
+          <aside className="info">
+            <p className="client">{project.client ?? 'Client or context'}</p>
+            <h1 className={`title t-${id}`}>{project.title}</h1>
+            <Tags tags={project.tags} />
+
+            <dl className="meta">
+              <div><dt>Category</dt><dd>{project.tags[1]}</dd></div>
+              <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
+              <div><dt>Timeline</dt><dd>Start – end</dd></div>
+              <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
+              <div><dt>Tools</dt><dd>{project.tools ?? 'What you used'}</dd></div>
+            </dl>
+
+            <h2 className="label">Brief</h2>
+            <p className="lead">{brief}</p>
+          </aside>
+
+          <main className="stack">
+            {project.firstImage
+              ? <div className="shot still image">
+                  {project.firstImage.endsWith('.mp4')
+                    ? <video src={project.firstImage} autoPlay muted loop playsInline preload="auto" aria-label={`${project.title} main menu`} />
+                    : <img src={project.firstImage} alt={`${project.title} (main menu)`} />}
+                </div>
+              : <div className="shot still">Film still</div>}
+            <section id="overview">
+              <h2 className="label">Project overview</h2>
+              <p>Describe what the game is, who it is for and what you set out to make.</p>
+            </section>
+            {project.showcase
+              ? <div className="shot still video-file">
+                  <video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} />
+                </div>
+              : <div className="shot still">Film still</div>}
+            {body}
+          </main>
+        </div>
+        <div className="case-next">{upNext}</div>
+      </div>
+    );
+  }
+
+  const facts = (
+    <dl className="facts">
+      <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
+      <div><dt>Timeline</dt><dd>Start – end</dd></div>
+      <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
+      <div><dt>Tools</dt><dd>{project.tools ?? 'What you used'}</dd></div>
+    </dl>
+  );
+
+  return (
+    <div className={`case case-${id}`} key={id}>
+      <Brand href="/" />
+
+      <div className={`shot hero-bar thumb-${id}`}>Hero image</div>
+
+      <div className="layout">
+        <aside className="rail">
+          <div className="rail-body">
+            <Link className="back" href="/#works">‹ Back</Link>
+            <nav>
+              {SECTIONS.map(([anchor, label]) => <a key={anchor} href={`#${anchor}`}>{label}</a>)}
+            </nav>
+          </div>
+        </aside>
+
+        <main className="column">
+          <p className="client">{project.client ?? 'Client or context'}</p>
+          <h1 className={`title t-${id}`}>{project.title}</h1>
+          <Tags tags={project.tags} />
+
+          <section id="brief">
+            <h2 className="label">Brief</h2>
+            <p className="lead">{brief}</p>
+            {!project.brief && <p>Two or three sentences on what you did, what changed, and the result.</p>}
+            {facts}
+          </section>
+
+          {body}
+
+          <section className="next">
+            <h2 className="label">Up next</h2>
+            <div id="up-next">
+              {Object.entries(PROJECTS).filter(([other]) => other !== id).map(([other, next]) => (
+                <Link key={other} className={`project p-${other}`} href={`/projects/${other}`}>
+                  <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(1, 3).join(', ')} )</i></span></div>
+                  <h4>{next.title}</h4>
+                  <Tags tags={next.tags} />
+                </Link>
+              ))}
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <CaseEffects />
+      <TextReveal />
+    </div>
+  );
+}
