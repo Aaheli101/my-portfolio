@@ -581,3 +581,13 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
   .portfolio-head .topbar { position: static; transform: none; margin-top: 0; flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .portfolio-head .display { width: 100%; padding: 0; text-align: center; }
 }
+
+/* ---------- project cards: titles, tags and thumbnails line up across the row; space between stacked cards ---------- */
+@media (min-width: 861px) {
+  .grid-3 { grid-template-rows: auto auto 1fr; row-gap: 0; }
+  .grid-3 .project { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  .grid-3 .project .tags { align-content: flex-start; }
+}
+@media (max-width: 860px) {
+  .grid-3 { gap: 56px; }
+}
