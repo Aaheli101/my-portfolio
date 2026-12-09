@@ -255,3 +255,8 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 
 /* project title: 4px smaller at every width */
 .info .title { font-size: clamp(44px, calc(6.4vw - 4px), 96px); }
+
+/* left panel: more room between the labels and their info, and between the info and the Brief */
+.info .meta { gap: 16px; }
+.info .meta > div { gap: 28px; }
+.info .label { margin-top: 64px; }
