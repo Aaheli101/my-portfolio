@@ -591,3 +591,21 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 @media (max-width: 860px) {
   .grid-3 { gap: 56px; }
 }
+
+/* ---------- start screen: the Scroll cue sits higher so it is never cut off at the bottom of the screen ---------- */
+.intro { padding-bottom: clamp(56px, 9vh, 90px); }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 860px) {
+  /* thinner fish strip */
+  .boxes { height: 30vh; min-height: 200px; }
+  /* Contact me comes after the skill cards, Back to top after all the side projects */
+  .split > .side { display: contents; }
+  .split > .side > .heading { order: 0; }
+  .split > .side > p { order: 1; max-width: none; }
+  .split > .cards, .split > .tiles { order: 2; }
+  .split > .side > .chip { order: 3; justify-self: start; }
+  /* the name and ( tags ) strip stacks instead of wrapping awkwardly */
+  .thumb .thumb-bar, .tiles .empty .thumb-bar { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .thumb .thumb-bar i, .tiles .empty .thumb-bar i { text-align: left; }
+}

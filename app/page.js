@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import CatGame from '@/components/CatGame';
 import Clock from '@/components/Clock';
 import Greeting from '@/components/Greeting';
@@ -38,7 +38,7 @@ export default function Home() {
           <div>
             <Greeting />
             <p className="tagline">A designer. Visual. Strategic. Yet soulful.</p>
-            <a className="pill" href="#contact"><span>Contact me here</span></a>
+            <a className="pill" href="#contact"><span>Contact me</span></a>
           </div>
 
           <footer className="intro-bottom">
