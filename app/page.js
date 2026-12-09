@@ -10,7 +10,6 @@ import Tags from '@/components/Tags';
 import TextReveal from '@/components/TextReveal';
 import ToolIcons from '@/components/ToolIcons';
 import { PROJECTS, SIDE_QUESTS } from '@/lib/projects';
-import { SOCIALS } from '@/lib/socials';
 
 const SERVICES = [
   ['UI/UX Design', 'Describe this service in a sentence or two.'],
@@ -79,7 +78,7 @@ export default function Home() {
           <p>Currently a Communication Design student, learning how to build digital products aligning with users, making their experiences more immersive and creating brands to portray their identity!</p>
           <div className="socials">
             {/* links are set in lib/socials.js */}
-            {SOCIALS.map(([name, href]) => <a key={name} href={href}>{name}</a>)}
+            <SocialIcons className="socials-row" />
           </div>
         </section>
 
