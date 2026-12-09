@@ -70,7 +70,7 @@ export default function Home() {
         </header>
 
         <div className="boxes"><canvas id="boxes" aria-hidden="true" /></div>
-        <p className="fish-hint"><span className="hint-wide">click near the fish with sound on.</span><span className="hint-touch">drag the fish or click near it</span></p>
+        <p className="fish-hint"><span className="hint-wide">click near the fish with sound on.</span><span className="hint-touch">drag the fish or click near it with sound on</span></p>
 
         <section className="about" id="about">
           {/* opens the About me page (app/about) */}
