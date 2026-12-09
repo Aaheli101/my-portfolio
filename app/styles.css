@@ -644,3 +644,6 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 
 /* the section links beside MY PORTFOLIO keep their dot */
 .topbar .chip::after { width: 5px; height: 5px; border-radius: 50%; background: currentColor; -webkit-mask: none; mask: none; }
+
+/* phones: a slightly taller fish strip so the fish stands out */
+@media (max-width: 560px) { .boxes { height: 36vh; min-height: 240px; } }
