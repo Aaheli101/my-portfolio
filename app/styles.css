@@ -641,3 +641,6 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 @media (max-width: 560px) {
   .intro-art { align-self: center; height: 58%; }
 }
+
+/* the section links beside MY PORTFOLIO keep their dot */
+.topbar .chip::after { width: 5px; height: 5px; border-radius: 50%; background: currentColor; -webkit-mask: none; mask: none; }
