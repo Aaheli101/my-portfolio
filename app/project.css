@@ -260,3 +260,6 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 .info .meta { gap: 16px; }
 .info .meta > div { gap: 28px; }
 .info .label { margin-top: 64px; }
+
+/* left info panel: a narrower column (the work gets the room) */
+@media (min-width: 861px) { .case-split { grid-template-columns: minmax(280px, 30%) minmax(0, 1fr); gap: 48px; } .info .meta > div { grid-template-columns: 90px minmax(0, 1fr); gap: 20px; } }
