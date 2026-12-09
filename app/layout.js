@@ -4,7 +4,22 @@ import './project.css';
 
 export const metadata = {
   title: 'Aaheli — My Portfolio',
-  description: "Aaheli's portfolio.",
+  description: 'Portfolio of Aaheli, a communication design student in Delhi building user-centred digital products, brand identities, films and a visual novel game.',
+  // every link in the tags below is made absolute from this address
+  metadataBase: new URL('https://aaheli-portfolio.vercel.app'),
+  openGraph: {
+    type: 'website',
+    url: 'https://aaheli-portfolio.vercel.app/',
+    siteName: 'Aaheli — Portfolio',
+    title: 'Aaheli — My Portfolio',
+    description: 'Portfolio of Aaheli, a communication design student in Delhi building user-centred digital products, brand identities, films and a visual novel game.',
+    locale: 'en_IN',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Aaheli — My Portfolio',
+    description: 'Portfolio of Aaheli, a communication design student in Delhi building user-centred digital products, brand identities, films and a visual novel game.',
+  },
 };
 
 const FONTS = [
