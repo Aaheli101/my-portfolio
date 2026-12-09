@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BeforeAfter from '@/components/BeforeAfter';
 import Brand from '@/components/Brand';
@@ -14,7 +14,7 @@ export const generateStaticParams = () => Object.keys(PROJECTS).map((id) => ({ i
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  return { title: `${PROJECTS[id]?.title ?? 'Project'} — Aaheli` };
+  return { title: `${PROJECTS[id]?.title ?? 'Project'} â€” Aaheli` };
 }
 
 const SECTIONS = [
@@ -64,7 +64,7 @@ export default async function Project({ params }) {
         <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p><div className="shot sample-system">Image</div></div></div>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p><div className="shot thumb-01">Image</div></div></div>
         <div className="step"><b>04</b><div><h4>Testing</h4><p>Who tried it and what you changed.</p>
-          <blockquote>“A quote from a user or teammate goes here.”<cite>— Who said it</cite></blockquote>
+          <blockquote>â€œA quote from a user or teammate goes here.â€<cite>â€” Who said it</cite></blockquote>
         </div></div>
         </>}
       </section>
@@ -76,7 +76,7 @@ export default async function Project({ params }) {
           ? <div className="shot still video-file">
               <video src={project.playthrough} controls playsInline preload="metadata" aria-label={`${project.title} playthrough`} />
             </div>
-          : <BeforeAfter />}
+          : project.noBeforeAfter ? <div className="shot still">{project.finalPlaceholder ?? 'Final film'}</div> : <BeforeAfter />}
       </section>
 
       <section id="impact">
@@ -99,7 +99,7 @@ export default async function Project({ params }) {
         {/* YouTube's own thumbnail; plays on YouTube because this video can't be embedded */}
         <img src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`} alt="" loading="lazy" />
         <span className="play" aria-hidden="true" />
-        <span className="watch">Watch on YouTube ↗</span>
+        <span className="watch">Watch on YouTube â†—</span>
       </a>
     : videoId
     ? <><div className="shot still video">
@@ -113,7 +113,7 @@ export default async function Project({ params }) {
         />
       </div>
       {/* always works, even if YouTube won't play the video inside the page */}
-      <a className="video-link" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a className="video-link" href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer">Watch on YouTube â†—</a>
       </>
     : <div className="shot still">{placeholder}</div>;
 
@@ -139,7 +139,7 @@ export default async function Project({ params }) {
     return (
       <div className={`case case-${id}`} key={id}>
         <Menu />
-        <Link className="back back-float" href="/#works">‹ Back</Link>
+        <Link className="back back-float" href="/#works">â€¹ Back</Link>
 
         <TextReveal />
         <header className="wide-head">
@@ -154,7 +154,7 @@ export default async function Project({ params }) {
             <dl className="meta">
               <div><dt>Category</dt><dd>{project.tags[1]}</dd></div>
               <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
-              <div><dt>Timeline</dt><dd>Start – end</dd></div>
+              <div><dt>Timeline</dt><dd>Start â€“ end</dd></div>
               <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
               <div><dt>Tools</dt><dd>{project.tools ?? 'What you used'}</dd></div>
             </dl>
@@ -185,7 +185,7 @@ export default async function Project({ params }) {
     return (
       <div className={`case case-${id}`} key={id}>
         <Menu />
-        <Link className="back back-float" href="/#works">‹ Back</Link>
+        <Link className="back back-float" href="/#works">â€¹ Back</Link>
 
         <TextReveal />
         <div className="case-split">
@@ -197,7 +197,7 @@ export default async function Project({ params }) {
             <dl className="meta">
               <div><dt>Category</dt><dd>{project.tags[1]}</dd></div>
               <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
-              <div><dt>Timeline</dt><dd>Start – end</dd></div>
+              <div><dt>Timeline</dt><dd>Start â€“ end</dd></div>
               <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
               <div><dt>Tools</dt><dd>{project.tools ?? 'What you used'}</dd></div>
             </dl>
@@ -207,7 +207,7 @@ export default async function Project({ params }) {
           </aside>
 
           <main className="stack">
-            {project.firstImage
+            {project.video ? slot(project.video, 'Film still') : project.firstImage
               ? <div className="shot still image">
                   {project.firstImage.endsWith('.mp4')
                     ? <video src={project.firstImage} autoPlay muted loop playsInline preload="auto" aria-label={`${project.title} main menu`} />
@@ -216,9 +216,9 @@ export default async function Project({ params }) {
               : <div className="shot still">Film still</div>}
             <section id="overview">
               <h2 className="label">Project overview</h2>
-              <p>Describe what the game is, who it is for and what you set out to make.</p>
+              <p>{project.overviewText ?? 'Describe what the game is, who it is for and what you set out to make.'}</p>
             </section>
-            {project.showcase
+            {project.video2 ? slot(project.video2, 'Add a link', true) : project.showcase
               ? <div className="shot still video-file">
                   <video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} />
                 </div>
@@ -234,7 +234,7 @@ export default async function Project({ params }) {
   const facts = (
     <dl className="facts">
       <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
-      <div><dt>Timeline</dt><dd>Start – end</dd></div>
+      <div><dt>Timeline</dt><dd>Start â€“ end</dd></div>
       <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
       <div><dt>Tools</dt><dd>{project.tools ?? 'What you used'}</dd></div>
     </dl>
@@ -249,7 +249,7 @@ export default async function Project({ params }) {
       <div className="layout">
         <aside className="rail">
           <div className="rail-body">
-            <Link className="back" href="/#works">‹ Back</Link>
+            <Link className="back" href="/#works">â€¹ Back</Link>
             <nav>
               {SECTIONS.map(([anchor, label]) => <a key={anchor} href={`#${anchor}`}>{label}</a>)}
             </nav>

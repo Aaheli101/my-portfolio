@@ -245,3 +245,7 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 .case-03 .problems article { border-color: #eae1d4; transition: none; }
 .case-03 .problems article:hover { border-color: #eae1d4; transform: none; }
 .shot.still.image video { display: block; width: 100%; height: auto; }
+
+/* film page in the split layout: the two video blocks are 16:9 */
+.case-02 .stack .shot.still.video, .case-02 .stack .shot.still.video-card { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+.case-02 .stack .shot.still:not(.video):not(.video-card) { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
