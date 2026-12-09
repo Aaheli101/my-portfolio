@@ -13,7 +13,8 @@ export default function HomeEffects() {
   useEffect(() => {
     // a refresh always starts on the opening screen (not wherever the browser remembered)
     const nav = performance.getEntriesByType('navigation')[0];
-    if (nav && nav.type === 'reload') {
+    // (only right after the page itself loaded: later visits to home, e.g. the Back button on a project, keep their place)
+    if (nav && nav.type === 'reload' && performance.now() < 4000) {
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
