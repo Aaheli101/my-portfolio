@@ -412,6 +412,7 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 .fish-hint { margin-top: 14px; padding: 0 var(--pad); text-align: center; font-size: 15px; color: var(--lime); }
 .fish-hint .hint-touch { display: none; }
 @media (max-width: 860px) { .fish-hint { font-size: 12px; } .fish-hint .hint-wide { display: none; } .fish-hint .hint-touch { display: inline; } }
+@media (max-width: 560px) { .fish-hint { font-size: 10px; } }
 
 /* About me page */
 .about-page { min-height: 100vh; padding: 100px var(--pad) 80px; }
