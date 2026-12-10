@@ -282,3 +282,10 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 /* the small heading above each film sits close to its video */
 .stack .label.video-head { margin: 8px 0 -14px; }
 .stack .video-head + .shot { margin-top: 0; }
+
+/* Homefoodi and Doobycare: crossed placeholder thumbnails and 16:9 empty blocks */
+.thumb-04, .thumb-05 { background: var(--cross), #000; border: 1px solid #555; }
+.thumb.thumb-04::before, .thumb.thumb-05::before { display: none; }
+.case-04 .stack .shot.still, .case-05 .stack .shot.still { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+/* five projects: space between the first and second row of cards on desktop */
+@media (min-width: 861px) { .grid-3 .project:nth-child(n+4) { margin-top: 56px; } }
