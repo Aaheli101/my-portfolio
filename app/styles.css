@@ -665,3 +665,6 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
   100% { transform: translateX(0); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-lines path { animation: none !important; } }
+
+/* film making thumbnail: the Phool Mandi documentary's YouTube thumbnail */
+.thumb-02 { background: url(https://img.youtube.com/vi/FtXsUB6CJi0/maxresdefault.jpg) center / cover; }
