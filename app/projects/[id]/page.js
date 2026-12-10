@@ -7,6 +7,9 @@ import Menu from '@/components/Menu';
 import Tags from '@/components/Tags';
 import TextReveal from '@/components/TextReveal';
 import { PROJECTS } from '@/lib/projects';
+import stuckInTheHouse from '@/lib/stuckInTheHouse.json';
+
+const SCRIPTS = { stuckInTheHouse }; // one entry per paragraph; scene headings start with SCENE
 
 /* one template for every project: /projects/01 */
 export const dynamicParams = false;
@@ -50,6 +53,17 @@ export default async function Project({ params }) {
       <section id="problem">
         <h2 className="label">{project.problemsLabel ?? 'Problem'}</h2>
         {(project.problemsIntro ?? 'Explain how you found the problems.') && <p>{project.problemsIntro ?? 'Explain how you found the problems.'}</p>}
+        {project.script && (
+          <>
+            <h4>{project.script.title}</h4>
+            {/* long, so it scrolls inside its own box */}
+            <div className="script" tabIndex={0} role="region" aria-label={`Script of ${project.script.title}`}>
+              {SCRIPTS[project.script.text].map((line, i) => (
+                <div key={i} className={line.startsWith('SCENE ') ? 'scene' : 'line'}>{line}</div>
+              ))}
+            </div>
+          </>
+        )}
         {project.problems?.length !== 0 && (
           <div className="problems">
             {(project.problems ?? ['First', 'Second', 'Third', 'Fourth'].map((n) => ({ title: `${n} ${project.problemsNoun ?? 'problem'}` }))).map((p, i) => (
