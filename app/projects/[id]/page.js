@@ -31,7 +31,7 @@ export default async function Project({ params }) {
   // the case-study sections from Background down (shared by both layouts)
   const backgroundBlock = (anchor) => (
     <section id={anchor}>
-      <h2 className="label">{project.backgroundLabel ?? 'Background'}</h2>
+      {!project.hideBackgroundLabel && <h2 className="label">{project.backgroundLabel ?? 'Background'}</h2>}
       <p>{project.backgroundText ?? 'Describe the situation before the project began and why you were brought in.'}</p>
     </section>
   );
@@ -65,8 +65,11 @@ export default async function Project({ params }) {
         <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
         <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p><div className="shot sample-system">Image</div></div></div>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p><div className="shot thumb-01">Image</div></div></div>
-        <div className="step"><b>04</b><div><h4>Testing</h4><p>Who tried it and what you changed.</p>
+        <div className="step"><b>04</b><div><h4>Testing</h4>
+          {!project.testingEmpty && <>
+          <p>Who tried it and what you changed.</p>
           <blockquote>“A quote from a user or teammate goes here.”<cite>— Who said it</cite></blockquote>
+          </>}
         </div></div>
         </>}
       </section>}
