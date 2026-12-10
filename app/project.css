@@ -278,3 +278,7 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 .tiles .empty:nth-child(n),
 .shot.still:not(.image):not(.video):not(.video-card):not(.video-file) { background: var(--cross), #000; border: 1px solid #555; color: transparent; text-shadow: none; }
 .thumb.thumb-01::before { display: none; } /* no dot pattern over the cross */
+
+/* the small heading above each film sits close to its video */
+.stack .label.video-head { margin: 8px 0 -14px; }
+.stack .video-head + .shot { margin-top: 0; }

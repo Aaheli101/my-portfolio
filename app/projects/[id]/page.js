@@ -210,6 +210,7 @@ export default async function Project({ params }) {
 
           <main className="stack">
             {project.overviewFirst && overview}
+            {project.videoHeading && <h2 className="label video-head">{project.videoHeading}</h2>}
             {project.video ? slot(project.video, 'Film still') : project.firstImage
               ? <div className="shot still image">
                   {project.firstImage.endsWith('.mp4')
@@ -218,6 +219,7 @@ export default async function Project({ params }) {
                 </div>
               : <div className="shot still">{project.stillLabel ?? 'Film still'}</div>}
             {!project.overviewFirst && overview}
+            {project.video2Heading && <h2 className="label video-head">{project.video2Heading}</h2>}
             {project.video2 ? slot(project.video2, 'Add a link', true) : project.showcase
               ? <div className="shot still video-file">
                   <video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} />
