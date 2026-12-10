@@ -653,11 +653,19 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 
 @media (max-width: 560px) { .boxes { height: 30vh; min-height: 200px; } }
 
-/* menu icon: on hover the three lines ripple, each growing back from a different side */
-.menu-lines path { transform-box: fill-box; transform-origin: left; }
-.menu-lines path:nth-child(2) { transform-origin: right; }
-.site-brand:hover .menu-lines path, .site-brand:focus-visible .menu-lines path { animation: menu-ripple .6s cubic-bezier(.4, 0, .2, 1); }
-.site-brand:hover .menu-lines path:nth-child(2), .site-brand:focus-visible .menu-lines path:nth-child(2) { animation-delay: .08s; }
-.site-brand:hover .menu-lines path:nth-child(3), .site-brand:focus-visible .menu-lines path:nth-child(3) { animation-delay: .16s; }
-@keyframes menu-ripple { 50% { transform: scaleX(.4); } }
+/* menu icon: on hover the three lines swing like chimes, one after another, and slowly settle */
+.menu-lines { overflow: visible; }
+.menu-lines path { transform-box: fill-box; transform-origin: left center; }
+.site-brand:hover .menu-lines path, .site-brand:focus-visible .menu-lines path { animation: menu-chime 1.4s ease-in-out; }
+.site-brand:hover .menu-lines path:nth-child(2), .site-brand:focus-visible .menu-lines path:nth-child(2) { animation-delay: .1s; }
+.site-brand:hover .menu-lines path:nth-child(3), .site-brand:focus-visible .menu-lines path:nth-child(3) { animation-delay: .2s; }
+@keyframes menu-chime {
+  0%, 100% { transform: rotate(0); }
+  12% { transform: rotate(16deg); }
+  28% { transform: rotate(-13deg); }
+  44% { transform: rotate(9deg); }
+  60% { transform: rotate(-6deg); }
+  76% { transform: rotate(3deg); }
+  90% { transform: rotate(-1deg); }
+}
 @media (prefers-reduced-motion: reduce) { .menu-lines path { animation: none !important; } }
