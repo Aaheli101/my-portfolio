@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
 
 const SECTIONS = [
   ['brief', 'Brief'], ['background', 'Background'], ['problem', 'Problem'], ['process', 'Process'],
-  ['final', 'Final product'], ['impact', 'Impact'], ['reflections', 'Reflections'],
+  ['final', 'Final product'], ['reflections', 'Reflections'],
 ];
 
 export default async function Project({ params }) {
@@ -77,15 +77,6 @@ export default async function Project({ params }) {
               <video src={project.playthrough} controls playsInline preload="metadata" aria-label={`${project.title} playthrough`} />
             </div>
           : project.noBeforeAfter ? <div className="shot still">{project.finalPlaceholder ?? 'Final film'}</div> : <BeforeAfter />}
-      </section>
-
-      <section id="impact">
-        <h2 className="label">Impact</h2>
-        <p>Describe the outcome.</p>
-        <div className="stats">
-          <div><b>00</b><span>First measure</span></div>
-          <div><b>00</b><span>Second measure</span></div>
-        </div>
       </section>
 
       {reflectionsSection}
