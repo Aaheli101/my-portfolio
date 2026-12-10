@@ -31,8 +31,8 @@ export default async function Project({ params }) {
   // the case-study sections from Background down (shared by both layouts)
   const backgroundBlock = (anchor) => (
     <section id={anchor}>
-      <h2 className="label">Background</h2>
-      <p>Describe the situation before the project began and why you were brought in.</p>
+      <h2 className="label">{project.backgroundLabel ?? 'Background'}</h2>
+      <p>{project.backgroundText ?? 'Describe the situation before the project began and why you were brought in.'}</p>
     </section>
   );
   const backgroundSection = backgroundBlock('background');
@@ -50,14 +50,16 @@ export default async function Project({ params }) {
       <section id="problem">
         <h2 className="label">{project.problemsLabel ?? 'Problem'}</h2>
         {(project.problemsIntro ?? 'Explain how you found the problems.') && <p>{project.problemsIntro ?? 'Explain how you found the problems.'}</p>}
-        <div className="problems">
-          {(project.problems ?? ['First', 'Second', 'Third', 'Fourth'].map((n) => ({ title: `${n} ${project.problemsNoun ?? 'problem'}` }))).map((p, i) => (
-            <article key={i}><b>{i + 1}</b><h4>{p.title}</h4><p>{p.text ?? 'What it was and why it mattered.'}</p></article>
-          ))}
-        </div>
+        {project.problems?.length !== 0 && (
+          <div className="problems">
+            {(project.problems ?? ['First', 'Second', 'Third', 'Fourth'].map((n) => ({ title: `${n} ${project.problemsNoun ?? 'problem'}` }))).map((p, i) => (
+              <article key={i}><b>{i + 1}</b><h4>{p.title}</h4><p>{p.text ?? 'What it was and why it mattered.'}</p></article>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section id="process">
+      {!project.hideProcess && <section id="process">
         <h2 className="label">Process</h2>
         {!project.emptyProcess && <>
         <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
@@ -67,9 +69,9 @@ export default async function Project({ params }) {
           <blockquote>“A quote from a user or teammate goes here.”<cite>— Who said it</cite></blockquote>
         </div></div>
         </>}
-      </section>
+      </section>}
 
-      <section id="final">
+      {!project.hideFinal && <section id="final">
         <h2 className="label">Final product</h2>
         <p>Summarise the biggest change.</p>
         {project.playthrough
@@ -77,10 +79,16 @@ export default async function Project({ params }) {
               <video src={project.playthrough} controls playsInline preload="metadata" aria-label={`${project.title} playthrough`} />
             </div>
           : project.noBeforeAfter ? <div className="shot still">{project.finalPlaceholder ?? 'Final film'}</div> : <BeforeAfter />}
-      </section>
+      </section>}
 
       {reflectionsSection}
     </>
+  );
+  const overview = (
+    <section id="overview">
+      <h2 className="label">Project overview</h2>
+      <p>{project.overviewText ?? 'Describe what the game is, who it is for and what you set out to make.'}</p>
+    </section>
   );
   const body = <>{backgroundSection}{restBody}</>;
 
@@ -198,6 +206,7 @@ export default async function Project({ params }) {
           </aside>
 
           <main className="stack">
+            {project.overviewFirst && overview}
             {project.video ? slot(project.video, 'Film still') : project.firstImage
               ? <div className="shot still image">
                   {project.firstImage.endsWith('.mp4')
@@ -205,10 +214,7 @@ export default async function Project({ params }) {
                     : <img src={project.firstImage} alt={`${project.title} (main menu)`} />}
                 </div>
               : <div className="shot still">Film still</div>}
-            <section id="overview">
-              <h2 className="label">Project overview</h2>
-              <p>{project.overviewText ?? 'Describe what the game is, who it is for and what you set out to make.'}</p>
-            </section>
+            {!project.overviewFirst && overview}
             {project.video2 ? slot(project.video2, 'Add a link', true) : project.showcase
               ? <div className="shot still video-file">
                   <video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} />
