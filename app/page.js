@@ -116,7 +116,7 @@ export default function Home() {
           <div className="side sticky">
             <h3 className="heading">SIDE<br />QUESTS</h3>
             <a className="chip caps" href="#home">Back to top</a>
-            <p>A few of my projects I do with my free will :]</p>
+            <p>Other projects / personal projects I worked on</p>
           </div>
           <div className="tiles">
             {SIDE_QUESTS.map((quest) => (
