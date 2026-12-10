@@ -15,7 +15,7 @@ export default function SocialIcons({ className, onClick, names }) {
       {SOCIALS.filter(([name]) => !names || names.includes(name)).map(([name, href]) => (
         <li key={name}>
           {ICONS[name] ? (
-            <a href={href} onClick={onClick} aria-label={name} title={name} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+            <a href={href} onClick={onClick} aria-label={name} title={name} {...(/^(https?:|mailto:)/.test(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>
             </a>
           ) : (
