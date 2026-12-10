@@ -290,9 +290,14 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 /* five projects: space between the first and second row of cards on desktop */
 @media (min-width: 861px) { .grid-3 .project:nth-child(n+4) { margin-top: 56px; } }
 
-/* the design versions sheet under Process > Design */
-.design-shot { display: block; margin-top: 22px; border: 1px solid #333; border-radius: 10px; overflow: hidden; cursor: zoom-in; }
-.design-shot img { display: block; width: 100%; height: auto; }
+/* Process > Design: every version of the game with its two screens */
+.versions { display: grid; gap: 28px; list-style: none; margin: 24px 0 0; padding: 0; }
+.stack .version-name { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.version-name b { color: #eae1d4; margin-right: 8px; }
+.version-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.version-shots a { display: block; border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+.version-shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 560px) { .version-shots { grid-template-columns: 1fr; } }
 
 /* real images and videos have no outline (it showed as a thin pale line down their sides); crossed placeholders keep theirs */
 .shot.still.image, .shot.still.video-file, .shot.still.video, .shot.still.video-card, .design-shot, .shot.thumb-02, .shot.thumb-03 { border: 0; }

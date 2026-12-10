@@ -65,10 +65,27 @@ export default async function Project({ params }) {
         <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
         <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p><div className="shot sample-system">Image</div></div></div>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p>
-          {project.designImage
-            ? <a className="design-shot" href={project.designImage} target="_blank" rel="noopener noreferrer" aria-label="Open the design versions full size">
-                <img src={project.designImage} alt={project.designAlt ?? `${project.title} design`} width="1960" height="3440" loading="lazy" />
-              </a>
+          {project.designVersions
+            ? <ol className="versions">
+                {project.designVersions.map((name, i) => {
+                  const n = String(i + 1).padStart(2, '0');
+                  return (
+                    <li key={name}>
+                      <p className="version-name"><b>{n}</b> {name}</p>
+                      <div className="version-shots">
+                        {[['title', 'title screen'], ['choices', 'dialogue choices']].map(([kind, what]) => {
+                          const src = `/images/mercy-versions/${n}-${kind}.jpg`;
+                          return (
+                            <a key={kind} href={src} target="_blank" rel="noopener noreferrer">
+                              <img src={src} alt={`${name}: ${what}`} width="960" height="540" loading="lazy" />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             : <div className="shot thumb-01">Image</div>}</div></div>
         <div className="step"><b>04</b><div><h4>Testing</h4>
           {!project.testingEmpty && <>
