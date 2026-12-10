@@ -64,7 +64,12 @@ export default async function Project({ params }) {
         {!project.emptyProcess && <>
         <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
         <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p><div className="shot sample-system">Image</div></div></div>
-        <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p><div className="shot thumb-01">Image</div></div></div>
+        <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p>
+          {project.designImage
+            ? <a className="design-shot" href={project.designImage} target="_blank" rel="noopener noreferrer" aria-label="Open the design versions full size">
+                <img src={project.designImage} alt={project.designAlt ?? `${project.title} design`} width="1960" height="3440" loading="lazy" />
+              </a>
+            : <div className="shot thumb-01">Image</div>}</div></div>
         <div className="step"><b>04</b><div><h4>Testing</h4>
           {!project.testingEmpty && <>
           <p>Who tried it and what you changed.</p>

@@ -289,3 +289,7 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 .case-04 .stack .shot.still, .case-05 .stack .shot.still { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
 /* five projects: space between the first and second row of cards on desktop */
 @media (min-width: 861px) { .grid-3 .project:nth-child(n+4) { margin-top: 56px; } }
+
+/* the design versions sheet under Process > Design */
+.design-shot { display: block; margin-top: 22px; border: 1px solid #333; border-radius: 10px; overflow: hidden; cursor: zoom-in; }
+.design-shot img { display: block; width: 100%; height: auto; }
