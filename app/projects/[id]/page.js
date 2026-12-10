@@ -216,13 +216,13 @@ export default async function Project({ params }) {
                     ? <video src={project.firstImage} autoPlay muted loop playsInline preload="auto" aria-label={`${project.title} main menu`} />
                     : <img src={project.firstImage} alt={`${project.title} (main menu)`} />}
                 </div>
-              : <div className="shot still">Film still</div>}
+              : <div className="shot still">{project.stillLabel ?? 'Film still'}</div>}
             {!project.overviewFirst && overview}
             {project.video2 ? slot(project.video2, 'Add a link', true) : project.showcase
               ? <div className="shot still video-file">
                   <video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} />
                 </div>
-              : <div className="shot still">Film still</div>}
+              : <div className="shot still">{project.stillLabel ?? 'Film still'}</div>}
             {body}
           </main>
         </div>

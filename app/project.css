@@ -265,3 +265,6 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 @media (min-width: 861px) { .case-split { grid-template-columns: minmax(280px, 30%) minmax(0, 1fr); gap: 48px; } .info .meta > div { grid-template-columns: 90px minmax(0, 1fr); gap: 20px; } }
 
 .shot.thumb-02 { background: url(https://img.youtube.com/vi/FtXsUB6CJi0/maxresdefault.jpg) center / cover; }
+
+/* publication page: empty blocks are 16:9, like on the other project pages */
+.case-01 .stack .shot.still { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
