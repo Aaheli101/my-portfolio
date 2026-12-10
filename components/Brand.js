@@ -11,8 +11,9 @@ export default function Brand({ href, onClick, expanded }) {
 
   const content = (
     <>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+      {/* three separate lines, so they can move on hover (styles.css) */}
+      <svg className="menu-lines" viewBox="0 0 24 24" aria-hidden="true">
+        {['M3.5 6.5h17', 'M3.5 12h17', 'M3.5 17.5h17'].map((d) => <path key={d} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" d={d} />)}
       </svg>
       Aaheli
     </>
