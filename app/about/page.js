@@ -16,7 +16,7 @@ export default function AboutPage() {
       <Brand href="/" />
       <Link className="chip caps" href="/#about">‹ Back</Link>
       <PixelTitle className="heading about-title">ABOUT ME</PixelTitle>
-      <TypedText text="Currently a Communication Design student, learning how to build digital products aligning with users, making their experiences more immersive and creating brands to portray their identity!" />
+      <TypedText text="Communication Design student, learning to design digital experiences and to bring brand stories to life." />
     </main>
   );
 }

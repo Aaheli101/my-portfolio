@@ -75,7 +75,7 @@ export default function Home() {
         <section className="about" id="about">
           {/* opens the About me page (app/about) */}
           <Link className="chip caps" id="know-me" href="/about">Know more about me</Link>
-          <p>Currently a Communication Design student, learning how to build digital products aligning with users, making their experiences more immersive and creating brands to portray their identity!</p>
+          <p>Communication Design student, learning to design digital experiences and to bring brand stories to life.</p>
           <div className="socials">
             {/* links are set in lib/socials.js */}
             <SocialIcons className="socials-row" />
