@@ -16,7 +16,11 @@ export default function AboutPage() {
       <Brand href="/" />
       <Link className="chip caps" href="/#about">‹ Back</Link>
       <PixelTitle className="heading about-title">ABOUT ME</PixelTitle>
-      <TypedText text="Currently a Communication Design student, learning to design digital experiences and to bring brand stories to life." />
+      <div className="about-body">
+        <TypedText text="I am Aaheli Banerjee, a 3rd year communication student at IIAD (now UDIT). Completed my school education till 12th in MBSV. Right now, I am an aspiring designer who wants to design digital experiences and shape brands for people to connect to them :)" />
+        {/* space for a photo: put it in public/images and swap this block for <img className="about-photo" src="/images/…" alt="Aaheli" /> */}
+        <div className="about-photo">Image</div>
+      </div>
     </main>
   );
 }

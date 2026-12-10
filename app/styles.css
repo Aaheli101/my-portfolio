@@ -668,3 +668,9 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 
 /* film making thumbnail: the Phool Mandi documentary's YouTube thumbnail */
 .thumb-02 { background: url(https://img.youtube.com/vi/FtXsUB6CJi0/maxresdefault.jpg) center / cover; }
+
+/* About me: the text with a space for an image on its right (below it on phones and tablets) */
+.about-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 360px); gap: 60px; align-items: start; }
+.about-body p { margin-top: 0; }
+.about-photo { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid #333; border-radius: 10px; background: #111; color: #777; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
+@media (max-width: 860px) { .about-body { grid-template-columns: 1fr; gap: 32px; } .about-photo { max-width: 360px; } }
