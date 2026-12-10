@@ -268,3 +268,13 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 
 /* publication page: empty blocks are 16:9, like on the other project pages */
 .case-01 .stack .shot.still { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+
+/* ---------- placeholder images: black with a cross, wherever a real picture is still missing ----------
+   (loaded after styles.css, so it covers the home page and About me too) */
+:root { --cross:
+  linear-gradient(to top right, transparent calc(50% - 1px), #555 calc(50% - .5px), #555 calc(50% + .5px), transparent calc(50% + 1px)),
+  linear-gradient(to bottom right, transparent calc(50% - 1px), #555 calc(50% - .5px), #555 calc(50% + .5px), transparent calc(50% + 1px)); }
+.thumb-01, .shot.thumb-01, .shot.sample-wire, .shot.sample-system, .about-photo,
+.tiles .empty:nth-child(n),
+.shot.still:not(.image):not(.video):not(.video-card):not(.video-file) { background: var(--cross), #000; border: 1px solid #555; color: transparent; text-shadow: none; }
+.thumb.thumb-01::before { display: none; } /* no dot pattern over the cross */
