@@ -15,9 +15,12 @@ export default function AboutPage() {
       <Ticker />
       <Brand href="/" />
       <Link className="chip caps" href="/#about">‹ Back</Link>
-      <PixelTitle className="heading about-title">ABOUT ME</PixelTitle>
+      {/* title and text on the left, the image beside them */}
       <div className="about-body">
-        <TypedText text="I am Aaheli Banerjee, a 3rd year communication student at IIAD (now UDIT). Completed my school education till 12th in MBSV. Right now, I am an aspiring designer who wants to design digital experiences and shape brands for people to connect to them :)" />
+        <div>
+          <PixelTitle className="heading about-title">ABOUT ME</PixelTitle>
+          <TypedText text="I am Aaheli Banerjee, a 3rd year communication student at IIAD (now UDIT). Completed my school education till 12th in MBSV. Right now, I am an aspiring designer who wants to design digital experiences and shape brands for people to connect to them :)" />
+        </div>
         {/* space for a photo: put it in public/images and swap this block for <img className="about-photo" src="/images/…" alt="Aaheli" /> */}
         <div className="about-photo">Image</div>
       </div>

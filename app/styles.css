@@ -674,3 +674,8 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 .about-body p { margin-top: 0; }
 .about-photo { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid #333; border-radius: 10px; background: #111; color: #777; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
 @media (max-width: 860px) { .about-body { grid-template-columns: 1fr; gap: 32px; } .about-photo { max-width: 360px; } }
+
+/* About me: the image starts level with the "ABOUT ME" title */
+.about-body { margin-top: 48px; }
+.about-body .about-title { margin-top: 0; }
+@media (max-width: 860px) { .about-body .about-photo { margin-top: 0; } }
