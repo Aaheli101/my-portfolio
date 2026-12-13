@@ -8,7 +8,7 @@ const LINE = 0.835; // an image starts to focus when its front edge reaches 83.5
 const SHARP = 0.45; // fully sharp while its middle is within this many image-widths of the screen's middle
 const LEAVE = 0.34; // fully blurred again once its back edge is this share across from the left (bigger = blurs faster)
 
-export default function Carousel({ images, label, plain }) {
+export default function Carousel({ images, label, plain, bare }) {
   const root = useRef(null);
 
   // every slide gets --f (0 = sharp, 1 = blurred + grainy) from how far it is from the middle, so images
@@ -60,7 +60,7 @@ export default function Carousel({ images, label, plain }) {
     </div>
   );
   return (
-    <div className={plain ? 'carousel carousel-plain' : 'carousel'} role="region" aria-label={label} ref={root}>
+    <div className={plain ? `carousel carousel-plain${bare ? ' carousel-bare' : ''}` : 'carousel'} role="region" aria-label={label} ref={root}>
       <div className="loop-track">{set(false)}{set(true)}</div>
     </div>
   );

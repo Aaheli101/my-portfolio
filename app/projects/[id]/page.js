@@ -283,12 +283,19 @@ export default async function Project({ params }) {
             </section>
           )}
           {scriptUnderCarousel && problemSection}
-          <div className="fr-pair">
-            <div className="shot still">{project.stillLabel ?? 'Image'}</div>
-            <div className="shot still">{project.stillLabel ?? 'Image'}</div>
-          </div>
+          {!project.noStills && (
+            <div className="fr-pair">
+              <div className="shot still">{project.stillLabel ?? 'Image'}</div>
+              <div className="shot still">{project.stillLabel ?? 'Image'}</div>
+            </div>
+          )}
           {project.video2Heading && <h2 className="label video-head">{project.video2Heading}</h2>}
           {third}
+          {project.stills && (
+            <section className="fr-carousel fr-stills">
+              <Carousel plain bare images={project.stills.images} label={project.stills.label} />
+            </section>
+          )}
         </div>
         )}
 

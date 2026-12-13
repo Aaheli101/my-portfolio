@@ -446,3 +446,8 @@ html .pill:is(:hover, :focus-visible) span { color: #efefef !important; }
 html .script-wrap { grid-template-columns: 1fr 1fr; align-items: stretch; }
 html .script-wrap .script { max-height: none; height: 0; min-height: 100%; box-sizing: border-box; }
 @media (max-width: 860px) { html .script-wrap { grid-template-columns: 1fr; } html .script-wrap .script { height: 460px; min-height: 0; } }
+
+/* Phool Mandi stills: plain endless banner, no background strip, no zoom; hovering only pauses it */
+html .carousel-bare { background: transparent; padding: 0; }
+html .carousel-bare .carousel-slide { flex-basis: clamp(360px, 40vw, 720px); }
+html .carousel-bare .carousel-slide:hover { transform: none; }
