@@ -390,3 +390,5 @@ img, video, iframe { border: 0; }
 .carousel-plain .carousel-slide::after { display: none; }
 @media (max-width: 860px) { .carousel-plain .carousel-slide { flex-basis: 78vw; } }
 .carousel-plain { padding: 20px 0; }
+.carousel-plain { background: #fffbf0; padding: 36px 0; } /* cream strip (the brand's secondary colour) behind the animated logos; you typed #fffbfo, read as #fffbf0 */
+.carousel-plain .carousel-slide:hover { transform: none; }
