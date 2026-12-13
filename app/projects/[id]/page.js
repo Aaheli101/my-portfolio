@@ -205,6 +205,19 @@ export default async function Project({ params }) {
           </div>
         </header>
 
+        {project.rows ? (
+          <div className="fr-media fr-rows">
+            {project.rows.map((row, r) => (
+              <div key={r} className={row.length > 1 ? 'fr-pair fr-pair-auto' : 'fr-one'}>
+                {row.map((file) => (
+                  <div key={file} className="shot still image">
+                    <img src={`/images/dooby/${file}`} alt={`${project.title} brand identity`} loading={r < 2 ? 'eager' : 'lazy'} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        ) : (
         <div className="fr-media">
           {project.videoHeading && <h2 className="label video-head">{project.videoHeading}</h2>}
           {first}
@@ -215,6 +228,7 @@ export default async function Project({ params }) {
           {project.video2Heading && <h2 className="label video-head">{project.video2Heading}</h2>}
           {third}
         </div>
+        )}
 
         <main className="wide-body fr-body">{overview}{body}</main>
 

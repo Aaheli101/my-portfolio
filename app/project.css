@@ -339,3 +339,6 @@ img, video, iframe { border: 0; }
   .fr-media { gap: 28px; padding-top: 80px; }
   .fr-media .video-head { margin-bottom: -14px; }
 }
+.fr-rows .fr-pair-auto { align-items: start; }
+.fr-rows .fr-pair .shot.still.image { aspect-ratio: auto; }
+.fr-rows .shot.still.image img { width: 100%; height: auto; display: block; }
