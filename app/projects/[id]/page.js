@@ -216,6 +216,22 @@ export default async function Project({ params }) {
                   </section>
                 );
               }
+              if (entry.swatches) {
+                const block = (c) => (
+                  <div key={c.hex} className="swatch" style={{ background: c.hex, color: c.fg }}>
+                    <strong>{c.name}</strong>
+                    <span>{c.hex}</span>
+                  </div>
+                );
+                return (
+                  <section key={r} className="fr-labelled">
+                    <h2 className="label">{entry.label}</h2>
+                    <div className="swatches">
+                      {entry.swatches.map((c, i) => Array.isArray(c) ? <div key={i} className="swatch-stack">{c.map(block)}</div> : block(c))}
+                    </div>
+                  </section>
+                );
+              }
               if (entry.label && entry.files) {
                 return (
                   <section key={r} className="fr-labelled">

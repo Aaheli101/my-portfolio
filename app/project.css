@@ -424,3 +424,11 @@ html a.btn-dark:is(:hover, :focus-visible), html .px-btn:is(:hover, :focus-visib
   background: #1d1d1d !important; border-color: #1d1d1d !important; color: #efefef !important;
 }
 html .pill:is(:hover, :focus-visible) span { color: #efefef !important; }
+
+/* brand colour blocks (Dooby's Care): separate blocks with gaps, Averia Libre names and Fredoka codes like the brand sheet */
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-right: 0; min-height: clamp(260px, 30vw, 520px); }
+.swatch-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
+.swatch { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 24px; }
+.swatch strong { font-family: 'Averia Libre', serif; font-weight: 700; font-size: clamp(22px, 3vw, 52px); line-height: 1; }
+.swatch span { font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: clamp(18px, 2.6vw, 46px); line-height: 1; }
+@media (max-width: 860px) { .swatches { grid-template-columns: 1fr; padding-right: 20px; } }
