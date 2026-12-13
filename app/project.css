@@ -366,3 +366,13 @@ img, video, iframe { border: 0; }
 .carousel-name b, .carousel-name i { font: inherit; font-style: normal; color: inherit; }
 .carousel-name i { text-align: right; }
 .carousel-slide:hover .carousel-name { opacity: 1; }
+
+/* out of focus + grain at the sides, sharp in the middle (--f is set by components/Carousel.js, 0 sharp .. 1 soft) */
+.carousel-slide { --f: 1; overflow: hidden; }
+.carousel-slide img { filter: blur(calc(var(--f) * 9px)) brightness(calc(1 - var(--f) * .25)); transform: scale(calc(1 + var(--f) * .06)); }
+.carousel-slide::after { content: ""; position: absolute; inset: -20%; pointer-events: none; opacity: calc(var(--f) * .55); mix-blend-mode: overlay;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation: grain .5s steps(5) infinite; }
+.carousel-name { z-index: 2; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-6%, 4%); } 40% { transform: translate(5%, -7%); } 60% { transform: translate(-4%, -3%); } 80% { transform: translate(7%, 5%); } 100% { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { .carousel-slide::after { animation: none; } }
