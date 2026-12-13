@@ -1,44 +1,76 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-/* a swipeable row of images: scroll-snap + prev/next buttons. images: [{ src, alt }] */
+/* a looping carousel: the current slide sits in the middle, the ends wrap round.
+   Works with the arrow buttons, the arrow keys and by dragging/swiping. images: [{ src, alt }] */
 export default function Carousel({ images, label }) {
-  const track = useRef(null);
-  const [index, setIndex] = useState(0);
+  const n = images.length;
+  const items = [...images, ...images, ...images]; // three copies so there is always something on both sides
+  const view = useRef(null);
+  const [pos, setPos] = useState(n); // index in `items`; the middle copy is the real one
+  const [anim, setAnim] = useState(true);
+  const [size, setSize] = useState(null); // { view, slide, step }
+  const [drag, setDrag] = useState(0);
+  const start = useRef(null);
 
-  const go = (to) => {
-    const el = track.current;
-    if (!el) return;
-    const i = Math.max(0, Math.min(images.length - 1, to));
-    el.children[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    setIndex(i);
+  const measure = useCallback(() => {
+    const v = view.current;
+    const first = v?.querySelector('.carousel-slide');
+    if (!first) return;
+    const gap = parseFloat(getComputedStyle(first.parentElement).columnGap) || 0;
+    setSize({ view: v.clientWidth, slide: first.offsetWidth, step: first.offsetWidth + gap });
+  }, []);
+  useLayoutEffect(() => {
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [measure]);
+  useEffect(() => { if (!anim) { const t = requestAnimationFrame(() => setAnim(true)); return () => cancelAnimationFrame(t); } }, [anim]);
+
+  const move = (d) => { setAnim(true); setPos((p) => p + d); };
+  // after sliding into a copy, jump (without animating) back to the same slide in the middle copy
+  const settle = () => { if (pos < n || pos >= 2 * n) { setAnim(false); setPos(((pos % n) + n) % n + n); } };
+
+  const down = (e) => { start.current = e.clientX; e.currentTarget.setPointerCapture?.(e.pointerId); };
+  const dragMove = (e) => { if (start.current !== null) setDrag(e.clientX - start.current); };
+  const up = () => {
+    if (start.current === null) return;
+    const d = drag;
+    start.current = null; setDrag(0);
+    if (size && Math.abs(d) > size.step * 0.2) move(d < 0 ? 1 : -1);
   };
-  // keep the dots in step when the visitor swipes or scrolls
-  const onScroll = () => {
-    const el = track.current;
-    const mid = el.scrollLeft + el.clientWidth / 2;
-    let best = 0;
-    [...el.children].forEach((c, i) => {
-      if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(el.children[best].offsetLeft + el.children[best].offsetWidth / 2 - mid)) best = i;
-    });
-    setIndex(best);
-  };
+  const key = (e) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); };
+
+  const x = size ? size.view / 2 - size.slide / 2 - pos * size.step + drag : 0;
+  const current = ((pos % n) + n) % n;
 
   return (
-    <div className="carousel" role="region" aria-roledescription="carousel" aria-label={label}>
-      <div className="carousel-track" ref={track} onScroll={onScroll} tabIndex={0}>
-        {images.map((img, i) => (
-          <figure key={img.src} className="carousel-slide" aria-label={`${i + 1} of ${images.length}`}>
-            <img src={img.src} alt={img.alt} loading={i < 2 ? 'eager' : 'lazy'} draggable="false" />
-          </figure>
-        ))}
+    <div className="carousel" role="region" aria-roledescription="carousel" aria-label={label} tabIndex={0} onKeyDown={key}>
+      <div
+        className="carousel-view" ref={view}
+        onPointerDown={down} onPointerMove={dragMove} onPointerUp={up} onPointerCancel={up}
+        style={{ cursor: drag ? 'grabbing' : 'grab' }}
+      >
+        <div
+          className="carousel-track" onTransitionEnd={settle}
+          style={{ transform: `translateX(${x}px)`, transition: anim && !drag ? 'transform .6s cubic-bezier(.22,.8,.3,1)' : 'none', visibility: size ? 'visible' : 'hidden' }}
+        >
+          {items.map((img, i) => {
+            const real = i >= n && i < 2 * n;
+            return (
+              <figure key={i} className="carousel-slide" aria-hidden={real ? undefined : true}>
+                <img src={img.src} alt={real ? img.alt : ''} loading={i < 2 * n ? 'eager' : 'lazy'} draggable="false" />
+              </figure>
+            );
+          })}
+        </div>
       </div>
       <div className="carousel-bar">
-        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous image">←</button>
+        <button type="button" onClick={() => move(-1)} aria-label="Previous image">←</button>
         <span className="carousel-dots" aria-hidden="true">
-          {images.map((img, i) => <i key={img.src} className={i === index ? 'on' : undefined} />)}
+          {images.map((img, i) => <i key={img.src} className={i === current ? 'on' : undefined} />)}
         </span>
-        <button type="button" onClick={() => go(index + 1)} disabled={index === images.length - 1} aria-label="Next image">→</button>
+        <button type="button" onClick={() => move(1)} aria-label="Next image">→</button>
       </div>
     </div>
   );
