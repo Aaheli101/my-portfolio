@@ -421,8 +421,8 @@ html .video-link:hover { padding-inline: 6px; }
 /* ---------- film grain: a few carbon specks that flicker over the page (under the menu and the corner name) ---------- */
 body::after {
   content: ""; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; z-index: 8; pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .114  0 0 0 0 .114  0 0 0 0 .114  6 0 0 0 -4.05'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  background-size: 300px 300px; opacity: .55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .114  0 0 0 0 .114  0 0 0 0 .114  6 0 0 0 -4.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 600px 600px; opacity: .6;
   animation: film-grain .9s steps(1) infinite;
 }
 @keyframes film-grain {
