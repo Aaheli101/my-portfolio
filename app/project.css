@@ -392,3 +392,6 @@ img, video, iframe { border: 0; }
 .carousel-plain { padding: 20px 0; }
 .carousel-plain { background: #fffbf0; padding: 36px 0; } /* cream strip (the brand's secondary colour) behind the animated logos; you typed #fffbfo, read as #fffbf0 */
 .carousel-plain .carousel-slide:hover { transform: none; }
+/* Dooby's Care: the image rows run edge to edge across the screen (the padding of .fr-media is 48px, 20px on phones) */
+.fr-rows .fr-one, .fr-rows .fr-pair { margin-left: -48px; margin-right: -48px; }
+@media (max-width: 860px) { .fr-rows .fr-one, .fr-rows .fr-pair { margin-left: -20px; margin-right: -20px; } }
