@@ -343,3 +343,5 @@ img, video, iframe { border: 0; }
 .fr-rows .fr-pair .shot.still.image { aspect-ratio: auto; }
 .fr-rows .shot.still.image img { width: 100%; height: auto; display: block; }
 .fr-rows, .fr-rows .fr-pair { gap: 0; }
+/* per-project accent (accent: '#hex' in lib/projects.js): title + section headings, never "Up next" */
+.case[data-accent] h1.title, .case[data-accent] h2.label:not(.next h2.label) { color: var(--accent); }

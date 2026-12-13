@@ -185,7 +185,7 @@ export default async function Project({ params }) {
       : project.showcase ? <div className="shot still video-file"><video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} /></div>
       : <div className="shot still">{project.stillLabel ?? 'Image'}</div>;
     return (
-      <div className={`case fr case-${id}`} key={id}>
+      <div className={`case fr case-${id}`} key={id} data-accent={project.accent ? '' : undefined} style={project.accent ? { '--accent': project.accent } : undefined}>
         <Menu />
         <Link className="back back-float" href="/#works">‹ Back</Link>
         <TextReveal />
