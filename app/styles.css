@@ -277,9 +277,9 @@ a.back:hover, a.back:focus-visible { background: #1d1d1d; border-color: #1d1d1d;
 .hello { font-family: var(--display); font-weight: 400; letter-spacing: 0; font-synthesis: none; font-size: clamp(32px, 4.2vw, 80px); }
 .hello .name { font-family: "Big Shoulders Display", "Arial Narrow", sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 1.15em; }
 
-/* brand.js adds .on-light when the background is too light for white */
+/* brand.js adds .on-dark when the background behind the name is dark (platinum text then) */
 .site-brand { transition: color .2s; }
-.site-brand.on-light { color: #efefef; }
+.site-brand.on-dark { color: #efefef; }
 
 /* ASCII garden behind the lime footer; the buttons and clock sit on top of it */
 .site-footer { position: relative; }
