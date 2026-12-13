@@ -49,9 +49,10 @@ export default async function Project({ params }) {
       <p>What you would do next or differently.</p>
     </section>
   );
-  const restBody = (
-    <>
-      <section id="problem">
+  // Film Making: the script sits right under the cast carousel instead of in the text sections
+  const scriptUnderCarousel = !!project.script && !project.legacyLayout;
+  const problemSection = (
+    <section id="problem">
         <h2 className="label">{project.problemsLabel ?? 'Problem'}</h2>
         {(project.problemsIntro ?? 'Explain how you found the problems.') && <p>{project.problemsIntro ?? 'Explain how you found the problems.'}</p>}
         {project.script && (
@@ -73,7 +74,11 @@ export default async function Project({ params }) {
             ))}
           </div>
         )}
-      </section>
+    </section>
+  );
+  const restBody = (
+    <>
+      {!scriptUnderCarousel && problemSection}
 
       {!project.hideProcess && <section id="process">
         <h2 className="label">Process</h2>
@@ -266,6 +271,7 @@ export default async function Project({ params }) {
               <Carousel images={project.carousel.images} label={project.carousel.label} />
             </section>
           )}
+          {scriptUnderCarousel && problemSection}
           <div className="fr-pair">
             <div className="shot still">{project.stillLabel ?? 'Image'}</div>
             <div className="shot still">{project.stillLabel ?? 'Image'}</div>
