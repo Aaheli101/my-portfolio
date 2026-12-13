@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-/* a looping carousel: the current slide sits in the middle, the ends wrap round.
+/* a looping carousel that also advances by itself: the current slide sits in the middle, the ends wrap round.
    Works with the arrow buttons, the arrow keys and by dragging/swiping. images: [{ src, alt }] */
 export default function Carousel({ images, label }) {
   const n = images.length;
@@ -12,6 +12,7 @@ export default function Carousel({ images, label }) {
   const [size, setSize] = useState(null); // { view, slide, step }
   const [drag, setDrag] = useState(0);
   const start = useRef(null);
+  const [hold, setHold] = useState(false); // true while hovered or focused: autoplay waits
 
   const measure = useCallback(() => {
     const v = view.current;
@@ -26,6 +27,13 @@ export default function Carousel({ images, label }) {
     return () => window.removeEventListener('resize', measure);
   }, [measure]);
   useEffect(() => { if (!anim) { const t = requestAnimationFrame(() => setAnim(true)); return () => cancelAnimationFrame(t); } }, [anim]);
+
+  // moves on its own every 3s; waits while the cursor or keyboard focus is on it, while dragging, and for visitors who ask for less motion
+  useEffect(() => {
+    if (hold || drag || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => { if (!document.hidden) { setAnim(true); setPos((p) => p + 1); } }, 3000);
+    return () => clearInterval(t);
+  }, [hold, drag]);
 
   const move = (d) => { setAnim(true); setPos((p) => p + d); };
   // after sliding into a copy, jump (without animating) back to the same slide in the middle copy
@@ -45,7 +53,8 @@ export default function Carousel({ images, label }) {
   const current = ((pos % n) + n) % n;
 
   return (
-    <div className="carousel" role="region" aria-roledescription="carousel" aria-label={label} tabIndex={0} onKeyDown={key}>
+    <div className="carousel" role="region" aria-roledescription="carousel" aria-label={label} tabIndex={0} onKeyDown={key}
+      onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
       <div
         className="carousel-view" ref={view}
         onPointerDown={down} onPointerMove={dragMove} onPointerUp={up} onPointerCancel={up}
