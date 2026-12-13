@@ -293,6 +293,7 @@ export default async function Project({ params }) {
           {third}
           {project.stills && (
             <section className="fr-carousel fr-stills">
+              <h2 className="label">{project.stills.heading}</h2>
               <Carousel plain bare images={project.stills.images} label={project.stills.label} />
             </section>
           )}
