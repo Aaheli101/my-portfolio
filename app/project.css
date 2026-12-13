@@ -431,3 +431,10 @@ body::after {
   75% { transform: translate(5%, 12%); } 87% { transform: translate(-12%, -4%); }
 }
 @media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+
+/* buttons (Contact me, Back, chips): carbon with platinum text on hover */
+html .pill:is(:hover, :focus-visible), html a.back:is(:hover, :focus-visible), html a.chip:is(:hover, :focus-visible),
+html a.btn-dark:is(:hover, :focus-visible), html .px-btn:is(:hover, :focus-visible) {
+  background: #1d1d1d !important; border-color: #1d1d1d !important; color: #efefef !important;
+}
+html .pill:is(:hover, :focus-visible) span { color: #efefef !important; }
