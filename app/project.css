@@ -381,3 +381,12 @@ img, video, iframe { border: 0; }
 @property --k { syntax: '<number>'; inherits: true; initial-value: 1; }
 .carousel-slide { transition: transform .35s cubic-bezier(.22,.8,.3,1), --k .45s ease; }
 .carousel-slide:hover { --k: 0; }
+
+/* smoother blur: the browser keeps the blurred image on its own layer */
+.carousel-slide img { will-change: filter, transform; }
+/* plain carousel (animated logos): same moving banner, no blur, no grain, no caption */
+.carousel-plain .carousel-slide { flex-basis: clamp(320px, 36vw, 640px); }
+.carousel-plain .carousel-slide img { filter: none; transform: none; aspect-ratio: auto; height: auto; will-change: auto; }
+.carousel-plain .carousel-slide::after { display: none; }
+@media (max-width: 860px) { .carousel-plain .carousel-slide { flex-basis: 78vw; } }
+.carousel-plain { padding: 20px 0; }

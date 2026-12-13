@@ -209,6 +209,13 @@ export default async function Project({ params }) {
         {project.rows ? (
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
+              if (entry.carousel) {
+                return (
+                  <section key={r} className="fr-carousel">
+                    <Carousel plain label={entry.label} images={entry.carousel.map((file) => ({ src: `/images/dooby/${file}`, alt: `${project.title}: ${entry.label}` }))} />
+                  </section>
+                );
+              }
               const row = Array.isArray(entry) ? entry : entry.files;
               return (
                 <div key={r} className={`${row.length > 1 ? 'fr-pair fr-pair-auto' : 'fr-one'}${entry.join === true ? ' fr-join' : ''}`}>
