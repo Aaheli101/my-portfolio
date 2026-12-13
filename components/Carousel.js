@@ -22,7 +22,9 @@ export default function Carousel({ images, label }) {
         for (const s of slides) {
           const r = s.getBoundingClientRect();
           const d = Math.abs(r.left + r.width / 2 - mid) / r.width; // 0 at the centre, 1 = a whole slide away
-          const t = Math.min(1, Math.max(0, (d - 0.2) / 0.55));
+          // focusing starts the moment an image appears at the end of the screen (d at that moment) and is sharp by the middle
+          const edge = (box.width / 2 + r.width / 2) / r.width;
+          const t = Math.min(1, Math.max(0, (d - 0.15) / (edge - 0.15)));
           s.style.setProperty('--f', (t * t * (3 - 2 * t)).toFixed(3)); // smoothstep
         }
       }
