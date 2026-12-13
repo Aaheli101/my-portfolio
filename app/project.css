@@ -397,3 +397,9 @@ img, video, iframe { border: 0; }
 .fr-rows .fr-one, .fr-rows .fr-pair { margin-left: -48px; margin-right: -48px; }
 @media (max-width: 860px) { .fr-rows .fr-one, .fr-rows .fr-pair { margin-left: -20px; margin-right: -20px; } }
 .carousel-plain .loop-set { align-items: center; }
+
+/* an image with its heading beside it (Dooby's Care: Typography, Brand colour): heading left, image runs to the right edge */
+.case .fr-labelled { display: grid; grid-template-columns: minmax(180px, 22%) minmax(0, 1fr); align-items: start; margin: 0 -48px; padding: 0; }
+.fr-labelled .label { margin: 0; padding: 4px 0 0 48px; }
+.fr-labelled .shot.still.image { aspect-ratio: auto; }
+@media (max-width: 860px) { .case .fr-labelled { grid-template-columns: 1fr; margin: 0 -20px; row-gap: 14px; } .fr-labelled .label { padding-left: 20px; } }

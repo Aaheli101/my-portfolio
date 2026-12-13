@@ -216,6 +216,18 @@ export default async function Project({ params }) {
                   </section>
                 );
               }
+              if (entry.label && entry.files) {
+                return (
+                  <section key={r} className="fr-labelled">
+                    <h2 className="label">{entry.label}</h2>
+                    {entry.files.map((file) => (
+                      <div key={file} className="shot still image">
+                        <img src={`/images/dooby/${file}`} alt={`${project.title}: ${entry.label}`} loading="lazy" />
+                      </div>
+                    ))}
+                  </section>
+                );
+              }
               const row = Array.isArray(entry) ? entry : entry.files;
               return (
                 <div key={r} className={`${row.length > 1 ? 'fr-pair fr-pair-auto' : 'fr-one'}${entry.join === true ? ' fr-join' : ''}`}>
