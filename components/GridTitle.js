@@ -8,10 +8,10 @@ import { useEffect, useRef } from 'react';
    The look follows a Pinterest motion reference; it is drawn here from scratch. */
 
 // the site's palette
-const LIME = '#cfff04';
-const PINK = '#ff2e9a';
-const INDIGO = '#5d00ff';
-const RING = 'rgba(255, 46, 154, 0.6)';
+const LIME = '#1d1d1d';
+const PINK = '#1d1d1d';
+const INDIGO = '#1d1d1d';
+const RING = 'rgba(29, 29, 29, 0.6)';
 const COLORS = [LIME, PINK, INDIGO, PINK, LIME, INDIGO];
 const FADE_IN = 2.2;     // seconds for the whole word to fade in, dot by dot
 const DOT_FADE = 0.7;    // how long each dot takes
@@ -51,7 +51,7 @@ export default function GridTitle({ text }) {
       ink.height = rows * cell;
       const pen = ink.getContext('2d', { willReadFrequently: true });
       pen.font = font;
-      pen.fillStyle = pen.strokeStyle = '#fff';
+      pen.fillStyle = pen.strokeStyle = '#1d1d1d';
       pen.lineWidth = cell * 0.9;           // thickens the letters to about two cells
       pen.fillText(text, MARGIN * cell, MARGIN * cell + ascent);
       pen.strokeText(text, MARGIN * cell, MARGIN * cell + ascent);

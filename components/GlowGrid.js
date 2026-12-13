@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
    from scratch in the site's colours. */
 
 const CELL = 18;                                  // spacing of the grid
-const COLORS = ['#cfff04', '#ff2e9a', '#5d00ff'];
+const COLORS = ['#1d1d1d', '#1d1d1d', '#1d1d1d'];
 const KINDS = 4;                                  // solid square, hollow square, small dot, ring
 const SPRITE = CELL * 2;                          // room around each shape for its glow
 

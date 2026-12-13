@@ -16,8 +16,8 @@ const GRAVITY = 760;
 const JUMP = -260;
 
 const COLORS = {
-  '#': '#ececec', g: '#9a9a9a', e: '#000000', k: '#cfff04', p: '#ff2e9a',
-  n: '#9b6bff', N: '#e2d4ff', w: '#ff2e9a', o: '#ffb3d9', W: '#b01a64',
+  '#': '#1d1d1d', g: '#8a8a8a', e: '#efefef', k: '#1d1d1d', p: '#555555',
+  n: '#6b6b6b', N: '#c8c8c8', w: '#1d1d1d', o: '#9a9a9a', W: '#1d1d1d',
 };
 
 /* ---------- sprites ---------- */
@@ -205,27 +205,27 @@ export default function CatGame() {
         ctx.fillStyle = (Math.floor(clock * 2 + i) % 4 === 0) ? '#555' : '#9a9a9a';
         ctx.fillRect(Math.round(x), sy, s, s);
       });
-      ctx.fillStyle = '#ececec';
+      ctx.fillStyle = '#1d1d1d';
       for (let r = -4; r <= 4; r++) { const half = Math.round(Math.sqrt(25 - r * r)); ctx.fillRect(W - 40 - half, 24 + r, half * 2, 1); }
       ctx.fillStyle = '#9a9a9a'; ctx.fillRect(W - 42, 22, 2, 2); ctx.fillRect(W - 37, 26, 2, 1);
 
       // progress bar: a dotted track, a lime trail, the cat's head and the wool
       const track0 = 12, track1 = W - 16;
       const done = Math.min(1, scroll / (WOOL_AT - 24));
-      for (let x = track0; x < track1; x += 3) { ctx.fillStyle = x < track0 + (track1 - track0) * done ? '#cfff04' : '#2f2f2f'; ctx.fillRect(x, 5, 2, 1); }
+      for (let x = track0; x < track1; x += 3) { ctx.fillStyle = x < track0 + (track1 - track0) * done ? '#1d1d1d' : '#cfcfcf'; ctx.fillRect(x, 5, 2, 1); }
       const px = track0 + (track1 - track0) * done;
-      ctx.fillStyle = '#ececec'; ctx.fillRect(Math.round(px) - 1, 2, 4, 4);
-      ctx.fillStyle = '#000'; ctx.fillRect(Math.round(px) + 1, 3, 1, 1);
+      ctx.fillStyle = '#1d1d1d'; ctx.fillRect(Math.round(px) - 1, 2, 4, 4);
+      ctx.fillStyle = '#efefef'; ctx.fillRect(Math.round(px) + 1, 3, 1, 1);
       draw(ctx, ['.ww.', 'wwww', 'wwww', '.ww.'], track1 + 3, 2);
 
       // the line, with grass above it and little dashes below, all moving with the world
-      ctx.fillStyle = '#cfff04';
+      ctx.fillStyle = '#1d1d1d';
       ctx.fillRect(0, GROUND, W, 1);
       for (let i = 0; i < 60; i++) {
         const x = ((i * 47 + 9 - scroll) % 480 + 480) % 480 - 60;
         if (x < 0 || x > W) continue;
-        if (i % 3 === 0) { ctx.fillStyle = '#cfff04'; ctx.fillRect(Math.round(x), GROUND - 2, 1, 2); ctx.fillRect(Math.round(x) + 2, GROUND - 3, 1, 3); ctx.fillRect(Math.round(x) + 4, GROUND - 1, 1, 1); }
-        else if (i % 7 === 1) { ctx.fillStyle = '#ff2e9a'; ctx.fillRect(Math.round(x), GROUND - 4, 2, 2); ctx.fillStyle = '#cfff04'; ctx.fillRect(Math.round(x), GROUND - 2, 1, 2); }
+        if (i % 3 === 0) { ctx.fillStyle = '#1d1d1d'; ctx.fillRect(Math.round(x), GROUND - 2, 1, 2); ctx.fillRect(Math.round(x) + 2, GROUND - 3, 1, 3); ctx.fillRect(Math.round(x) + 4, GROUND - 1, 1, 1); }
+        else if (i % 7 === 1) { ctx.fillStyle = '#555555'; ctx.fillRect(Math.round(x), GROUND - 4, 2, 2); ctx.fillStyle = '#1d1d1d'; ctx.fillRect(Math.round(x), GROUND - 2, 1, 2); }
       }
 
       // needles
@@ -246,7 +246,7 @@ export default function CatGame() {
       const wx = WOOL_AT - scroll + CAT_X;
       if (wx < W + 40) {
         draw(ctx, WOOL, wx, GROUND - WOOL.length);
-        ctx.fillStyle = '#ff2e9a';
+        ctx.fillStyle = '#555555';
         for (let i = 1; i < 26; i++) ctx.fillRect(Math.round(wx - i), GROUND - 1 - (Math.sin(i / 2.2) > 0.4 ? 1 : 0), 1, 1);
       }
 

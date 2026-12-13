@@ -6,9 +6,9 @@ const CELL = 8;           // size of one pixel block
 const DURATION = 1700;    // milliseconds for the scan to cross the title
 const FRAME = 45;         // redraw this often, so it steps like a screen refreshing
 const SPREAD = 9;         // how ragged the scan edge is, in blocks
-const LIME = '#cfff04';
-const INDIGO = '#5d00ff';
-const PINK = '#ff2e9a';
+const LIME = '#1d1d1d';
+const INDIGO = '#1d1d1d';
+const PINK = '#1d1d1d';
 const GLYPHS = '01<>/\\#{}[]=+';
 const EVERY = 3500;       // once loaded, the title glitches again this often
 const READOUT = 26;       // room under the title for the loading counter
@@ -68,7 +68,7 @@ export default function PixelTitle({ className, children }) {
         f.clearRect(0, 0, fx.width, fx.height);
         f.font = `bold ${CELL + 4}px Consolas, monospace`;
         f.textBaseline = 'top';
-        m.fillStyle = '#000';
+        m.fillStyle = '#efefef';
         for (let row = 0; row < rows; row++) {
           for (let col = 0; col < cols; col++) {
             const age = front - col - lag[row * cols + col];   // blocks since the scan reached it
