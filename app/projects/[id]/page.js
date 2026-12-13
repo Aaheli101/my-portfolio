@@ -172,6 +172,63 @@ export default async function Project({ params }) {
     </section>
   );
 
+  /* layout 'framer' (every project): big title, brief + details row, full-width media, two half-width media,
+     another full-width media, the sections, then a huge "Next project" link. Add legacyLayout: true to a project to use the old formats. */
+  if (!project.legacyLayout) {
+    const ids = Object.keys(PROJECTS);
+    const nextId = ids[(ids.indexOf(id) + 1) % ids.length];
+    const media = (src, alt) => src.endsWith('.mp4')
+      ? <div className="shot still image"><video src={src} autoPlay muted loop playsInline preload="auto" aria-label={alt} /></div>
+      : <div className="shot still image"><img src={src} alt={alt} /></div>;
+    const first = project.video ? slot(project.video, 'Film still')
+      : project.firstImage ? media(project.firstImage, `${project.title} (main menu)`)
+      : <div className="shot still">{project.stillLabel ?? 'Image'}</div>;
+    const third = project.video2 ? slot(project.video2, 'Add a link', true)
+      : project.showcase ? <div className="shot still video-file"><video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} /></div>
+      : <div className="shot still">{project.stillLabel ?? 'Image'}</div>;
+    const next = PROJECTS[nextId];
+    return (
+      <div className={`case fr case-${id}`} key={id}>
+        <Menu />
+        <Link className="back back-float" href="/#works">‹ Back</Link>
+        <TextReveal />
+
+        <header className="fr-head">
+          <h1 className={`title t-${id}`}>{project.title}</h1>
+          <div className="fr-intro">
+            <p className="fr-brief">{brief}</p>
+            <dl className="fr-meta">
+              <div><dt>Client</dt><dd>{project.client ?? 'Client or context'}</dd></div>
+              <div><dt>Year</dt><dd>{project.year ?? 'Year'}</dd></div>
+              <div><dt>Deliverables</dt><dd>{project.tags.slice(1).join(', ')}</dd></div>
+              <div><dt>Role</dt><dd>{project.role ?? 'Your role'}</dd></div>
+              {project.team && <div><dt>Team</dt><dd>{project.team}</dd></div>}
+              {project.tools && <div><dt>Tools</dt><dd>{project.tools}</dd></div>}
+            </dl>
+          </div>
+        </header>
+
+        <div className="fr-media">
+          {project.videoHeading && <h2 className="label video-head">{project.videoHeading}</h2>}
+          {first}
+          <div className="fr-pair">
+            <div className="shot still">{project.stillLabel ?? 'Image'}</div>
+            <div className="shot still">{project.stillLabel ?? 'Image'}</div>
+          </div>
+          {project.video2Heading && <h2 className="label video-head">{project.video2Heading}</h2>}
+          {third}
+        </div>
+
+        <main className="wide-body fr-body">{overview}{body}</main>
+
+        <Link className="fr-next" href={`/projects/${nextId}`}>
+          <span>Next project</span>
+          <h2>{next.title}</h2>
+        </Link>
+      </div>
+    );
+  }
+
   /* layout 'wide' (trial, like the Gaston reference): big title, brief + details side by side, wide images.
      Set layout: 'split' (or remove it) in lib/projects.js to go back to the pinned side panel. */
   if (project.noRail && project.layout === 'wide') {
