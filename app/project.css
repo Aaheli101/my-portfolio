@@ -418,18 +418,18 @@ html .foot-icons a:is(:hover, :focus-visible) {
 }
 html .video-link:hover { padding-inline: 6px; }
 
-/* ---------- film grain: sparse carbon specks that drift slowly, like stars (under the menu and the corner name) ---------- */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 8; pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .114  0 0 0 0 .114  0 0 0 0 .114  6 0 0 0 -4.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .114  0 0 0 0 .114  0 0 0 0 .114  6 0 0 0 -4.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  background-size: 600px 600px, 900px 900px; background-position: 0 0, 200px 300px; opacity: .6;
+/* ---------- film grain: sparse carbon specks drifting sideways, only on the platinum background (content sits above them) ---------- */
+:root { --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .114  0 0 0 0 .114  0 0 0 0 .114  6 0 0 0 -4.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+html body, html .portfolio, html .layout {
+  background-image: var(--grain), var(--grain);
+  background-size: 600px 600px, 900px 900px; background-position: 0 0, 200px 300px; background-attachment: fixed;
   animation: film-drift 90s linear infinite;
 }
 /* moves by whole tile sizes, so the loop has no visible jump */
 @keyframes film-drift {
-  to { background-position: 600px 1200px, -700px 2100px; }
+  to { background-position: 1200px 0, -1500px 300px; }
 }
-@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html body, html .portfolio, html .layout { animation: none; } }
 
 /* buttons (Contact me, Back, chips): carbon with platinum text on hover */
 html .pill:is(:hover, :focus-visible), html a.back:is(:hover, :focus-visible), html a.chip:is(:hover, :focus-visible),
