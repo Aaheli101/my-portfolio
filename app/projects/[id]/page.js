@@ -173,10 +173,8 @@ export default async function Project({ params }) {
   );
 
   /* layout 'framer' (every project): big title, brief + details row, full-width media, two half-width media,
-     another full-width media, the sections, then a huge "Next project" link. Add legacyLayout: true to a project to use the old formats. */
+     another full-width media, the sections, then the original "Up next" cards. Add legacyLayout: true to a project to use the old formats. */
   if (!project.legacyLayout) {
-    const ids = Object.keys(PROJECTS);
-    const nextId = ids[(ids.indexOf(id) + 1) % ids.length];
     const media = (src, alt) => src.endsWith('.mp4')
       ? <div className="shot still image"><video src={src} autoPlay muted loop playsInline preload="auto" aria-label={alt} /></div>
       : <div className="shot still image"><img src={src} alt={alt} /></div>;
@@ -186,7 +184,6 @@ export default async function Project({ params }) {
     const third = project.video2 ? slot(project.video2, 'Add a link', true)
       : project.showcase ? <div className="shot still video-file"><video src={project.showcase} autoPlay muted loop controls playsInline preload="auto" aria-label={`${project.title} showcase`} /></div>
       : <div className="shot still">{project.stillLabel ?? 'Image'}</div>;
-    const next = PROJECTS[nextId];
     return (
       <div className={`case fr case-${id}`} key={id}>
         <Menu />
@@ -221,10 +218,7 @@ export default async function Project({ params }) {
 
         <main className="wide-body fr-body">{overview}{body}</main>
 
-        <Link className="fr-next" href={`/projects/${nextId}`}>
-          <span>Next project</span>
-          <h2>{next.title}</h2>
-        </Link>
+        <div className="case-next">{upNext}</div>
       </div>
     );
   }
