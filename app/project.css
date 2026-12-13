@@ -345,3 +345,7 @@ img, video, iframe { border: 0; }
 .fr-rows, .fr-rows .fr-pair { gap: 0; }
 /* per-project accent (accent: '#hex' in lib/projects.js): title + section headings, never "Up next" */
 .case[data-accent] h1.title, .case[data-accent] h2.label:not(.next h2.label) { color: var(--accent); }
+/* gaps between the brand-sheet rows; images inside a row stay tight; .fr-join rows sit tight under the row above */
+.fr-rows { gap: 50px; }
+.fr-rows .fr-join { margin-top: -50px; }
+@media (max-width: 860px) { .fr-rows { gap: 28px; } .fr-rows .fr-join { margin-top: -28px; } }

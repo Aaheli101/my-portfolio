@@ -207,15 +207,18 @@ export default async function Project({ params }) {
 
         {project.rows ? (
           <div className="fr-media fr-rows">
-            {project.rows.map((row, r) => (
-              <div key={r} className={row.length > 1 ? 'fr-pair fr-pair-auto' : 'fr-one'}>
-                {row.map((file) => (
-                  <div key={file} className="shot still image">
-                    <img src={`/images/dooby/${file}`} alt={`${project.title} brand identity`} loading={r < 2 ? 'eager' : 'lazy'} />
-                  </div>
-                ))}
-              </div>
-            ))}
+            {project.rows.map((entry, r) => {
+              const row = Array.isArray(entry) ? entry : entry.files;
+              return (
+                <div key={r} className={`${row.length > 1 ? 'fr-pair fr-pair-auto' : 'fr-one'}${entry.join === true ? ' fr-join' : ''}`}>
+                  {row.map((file) => (
+                    <div key={file} className="shot still image">
+                      <img src={`/images/dooby/${file}`} alt={`${project.title} brand identity`} loading={r < 2 ? 'eager' : 'lazy'} />
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         ) : (
         <div className="fr-media">
