@@ -22,7 +22,7 @@ export default function Carousel({ images, label }) {
         for (const s of slides) {
           const r = s.getBoundingClientRect();
           const d = Math.abs(r.left + r.width / 2 - mid) / r.width; // 0 at the centre, 1 = a whole slide away
-          const t = Math.min(1, Math.max(0, (d - 0.25) / 0.75));
+          const t = Math.min(1, Math.max(0, (d - 0.2) / 0.55));
           s.style.setProperty('--f', (t * t * (3 - 2 * t)).toFixed(3)); // smoothstep
         }
       }
