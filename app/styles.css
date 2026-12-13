@@ -360,7 +360,7 @@ a.back:hover, a.back:focus-visible { background: #1d1d1d; border-color: #1d1d1d;
   background: linear-gradient(#1d1d1d, #1d1d1d) left / 0% 100% no-repeat;
 }
 .hello .name.old { font-family: var(--display); font-weight: 400; font-size: 1em; line-height: 1.15; letter-spacing: 0; } /* same line height as after */
-.hello .name.selected { background-size: 100% 100%; color: #1d1d1d; transition: background-size .45s ease; }
+.hello .name.selected { background-size: 100% 100%; color: #efefef; transition: background-size .45s ease; }
 
 /* menu: a panel that slides in from the left, then its options slide in one after another */
 .menu { right: auto; width: min(560px, 88vw); border-right: 1px solid var(--line); overflow-y: auto; animation: menu-slide .5s cubic-bezier(.7, 0, .2, 1) both; }
