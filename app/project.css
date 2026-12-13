@@ -342,3 +342,4 @@ img, video, iframe { border: 0; }
 .fr-rows .fr-pair-auto { align-items: start; }
 .fr-rows .fr-pair .shot.still.image { aspect-ratio: auto; }
 .fr-rows .shot.still.image img { width: 100%; height: auto; display: block; }
+.fr-rows, .fr-rows .fr-pair { gap: 0; }
