@@ -682,6 +682,3 @@ a.back:hover, a.back:focus-visible { background: #1d1d1d; border-color: #1d1d1d;
 
 /* project 05 thumbnail = first brand-sheet page (home cards + Up next) */
 .thumb.thumb-05 { background: url(/images/dooby/page-01.jpg) center / cover; border: 0; }
-
-/* B&W trial: every picture and video goes grey too (remove this line to bring photo colour back) */
-html { filter: grayscale(1); }
