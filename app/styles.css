@@ -679,3 +679,6 @@ a.back:hover, a.back:focus-visible { background: #5d00ff; border-color: #5d00ff;
 .about-body { margin-top: 48px; }
 .about-body .about-title { margin-top: 0; }
 @media (max-width: 860px) { .about-body .about-photo { margin-top: 0; } }
+
+/* project 05 thumbnail = first brand-sheet page (home cards + Up next) */
+.thumb.thumb-05 { background: url(/images/dooby/page-01.jpg) center / cover; border: 0; }
