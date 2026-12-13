@@ -275,7 +275,7 @@ export default async function Project({ params }) {
         </div>
         )}
 
-        <main className="wide-body fr-body">{overview}{body}</main>
+        {!project.noText && <main className="wide-body fr-body">{overview}{body}</main>}
 
         <div className="case-next">{upNext}</div>
       </div>
