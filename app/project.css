@@ -410,10 +410,10 @@ html .video-link:is(:hover, :focus-visible),
 html .socials a:is(:hover, :focus, :active),
 html .socials-row a:is(:hover, :focus-visible),
 html .reach-icons a:is(:hover, :focus-visible) {
-  background: #1d1d1d; color: #efefef; border-color: #1d1d1d; outline-color: #1d1d1d; border-radius: 4px;
+  background: #1d1d1d !important; color: #efefef !important; border-color: #1d1d1d; outline-color: #1d1d1d; border-radius: 4px;
 }
 html .menu .menu-socials a:is(:hover, :focus-visible),
 html .foot-icons a:is(:hover, :focus-visible) {
-  background: #efefef; color: #1d1d1d; border-color: #efefef; border-radius: 4px;
+  background: #efefef !important; color: #1d1d1d !important; border-color: #efefef; border-radius: 4px;
 }
 html .video-link:hover { padding-inline: 6px; }
