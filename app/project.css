@@ -403,3 +403,28 @@ img, video, iframe { border: 0; }
 .fr-labelled .label { margin: 0; padding: 4px 0 0 48px; }
 .fr-labelled .shot.still.image { aspect-ratio: auto; }
 @media (max-width: 860px) { .case .fr-labelled { grid-template-columns: 1fr; margin: 0 -20px; row-gap: 14px; } .fr-labelled .label { padding-left: 20px; } }
+
+/* ---------- hover: a link or icon becomes a box that swaps with its background ----------
+   on platinum: carbon box, platinum text/icon.  on carbon (menu, footer): platinum box, carbon text/icon. */
+html .video-link:is(:hover, :focus-visible),
+html .rail nav a:is(:hover, :focus-visible),
+html .scroll-cue:is(:hover, :focus-visible),
+html .socials a:is(:hover, :focus, :active),
+html .socials-row a:is(:hover, :focus-visible),
+html .tool-icons li:hover,
+html .sound-button:is(:hover, :focus-visible),
+html .wide-next:hover h2,
+html .fr-next:hover h2,
+html .reach-icons a:is(:hover, :focus-visible) {
+  background: #1d1d1d; color: #efefef; border-color: #1d1d1d; outline-color: #1d1d1d; border-radius: 4px;
+}
+html .sound-button:is(:hover, :focus-visible) svg { color: #efefef; }
+html .menu a:is(:hover, :focus-visible),
+html .menu .menu-close:hover,
+html .menu .menu-socials a:is(:hover, :focus-visible),
+html .menu.menu-pink a:hover small,
+html .foot-icons a:is(:hover, :focus-visible) {
+  background: #efefef; color: #1d1d1d; border-color: #efefef; border-radius: 4px;
+}
+html .menu a:hover small { color: #1d1d1d; }
+html .video-link:hover, html .rail nav a:hover { padding-inline: 6px; }
