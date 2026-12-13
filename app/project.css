@@ -356,7 +356,7 @@ img, video, iframe { border: 0; }
 .carousel { overflow: hidden; padding: 40px 0; }
 .carousel .loop-track { animation-duration: 45s; }
 .carousel:hover .loop-track { animation-play-state: paused; }
-.carousel-slide { flex: 0 0 clamp(300px, 30vw, 520px); margin: 0 16px 0 0; position: relative; transition: transform .35s cubic-bezier(.22,.8,.3,1); }
+.carousel-slide { flex: 0 0 clamp(360px, 42vw, 760px); margin: 0 16px 0 0; position: relative; transition: transform .35s cubic-bezier(.22,.8,.3,1); }
 .carousel-slide:hover { transform: scale(1.08); z-index: 2; }
 .carousel-slide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0; user-select: none; }
-@media (max-width: 860px) { .case .fr-carousel { margin: 0 -20px; } .fr-carousel .label { padding-left: 20px; } .carousel-slide { flex-basis: 72vw; } }
+@media (max-width: 860px) { .case .fr-carousel { margin: 0 -20px; } .fr-carousel .label { padding-left: 20px; } .carousel-slide { flex-basis: 84vw; } }
