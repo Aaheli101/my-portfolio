@@ -349,3 +349,19 @@ img, video, iframe { border: 0; }
 .fr-rows { gap: 50px; }
 .fr-rows .fr-join { margin-top: -50px; }
 @media (max-width: 860px) { .fr-rows { gap: 28px; } .fr-rows .fr-join { margin-top: -28px; } }
+
+/* carousel (components/Carousel.js) */
+.case .fr-carousel { padding: 0; }
+.fr-carousel .label { margin: 0 0 18px; }
+.carousel-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { flex: 0 0 min(78%, 1100px); margin: 0; scroll-snap-align: center; background: #000; }
+.carousel-slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 0; user-select: none; }
+.carousel-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.carousel-bar button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #555; background: transparent; color: #fff; font-size: 20px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.carousel-bar button:hover:not(:disabled), .carousel-bar button:focus-visible { background: var(--accent, #ffbf00); border-color: var(--accent, #ffbf00); color: #000; }
+.carousel-bar button:disabled { opacity: .3; cursor: default; }
+.carousel-dots { display: flex; gap: 8px; }
+.carousel-dots i { width: 8px; height: 8px; border-radius: 50%; background: #444; transition: background .2s; }
+.carousel-dots i.on { background: #fff; }
+@media (max-width: 860px) { .carousel-slide { flex-basis: 88%; } }

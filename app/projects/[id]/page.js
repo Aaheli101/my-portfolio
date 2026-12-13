@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import BeforeAfter from '@/components/BeforeAfter';
 import Brand from '@/components/Brand';
 import CaseEffects from '@/components/CaseEffects';
+import Carousel from '@/components/Carousel';
 import Menu from '@/components/Menu';
 import Tags from '@/components/Tags';
 import TextReveal from '@/components/TextReveal';
@@ -224,6 +225,12 @@ export default async function Project({ params }) {
         <div className="fr-media">
           {project.videoHeading && <h2 className="label video-head">{project.videoHeading}</h2>}
           {first}
+          {project.carousel && (
+            <section className="fr-carousel">
+              <h2 className="label">{project.carousel.heading}</h2>
+              <Carousel images={project.carousel.images} label={project.carousel.label} />
+            </section>
+          )}
           <div className="fr-pair">
             <div className="shot still">{project.stillLabel ?? 'Image'}</div>
             <div className="shot still">{project.stillLabel ?? 'Image'}</div>
