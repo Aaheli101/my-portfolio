@@ -441,3 +441,8 @@ html .pill:is(:hover, :focus-visible) span { color: #efefef !important; }
 .script-page { display: block; width: 100%; border: 1px solid #1d1d1d33; }
 .script-page img { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) { .script-wrap { grid-template-columns: 1fr; } .script-page { max-width: 320px; } }
+
+/* script box and PDF page take equal width and the same height (the box scrolls inside) */
+html .script-wrap { grid-template-columns: 1fr 1fr; align-items: stretch; }
+html .script-wrap .script { max-height: none; height: 0; min-height: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { html .script-wrap { grid-template-columns: 1fr; } html .script-wrap .script { height: 460px; min-height: 0; } }
