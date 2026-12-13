@@ -13,7 +13,7 @@
 
 .rail nav { display: grid; gap: 12px; }
 .rail nav a { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #7a7a7a; }
-.rail nav a:hover { color: #1d1d1d; }
+.rail nav a:hover { color: #838383; }
 .rail nav a.active { color: var(--lime); }
 
 .column { width: min(680px, 100% - 40px); margin: 0 auto; padding: 40px 0 100px; }
@@ -38,7 +38,7 @@
 
 .problems { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
 .problems article { border: 1px solid var(--line); border-radius: 10px; padding: 22px; transition: border-color .2s, transform .2s; }
-.problems article:hover { border-color: var(--pink); transform: translateY(-3px); }
+.problems article:hover { border-color: #838383; transform: translateY(-3px); }
 .problems b, .step > b { color: var(--lime); font-weight: 500; }
 .problems h4 { margin-top: 18px; }
 .problems p { font-size: 15px; margin-top: 8px !important; }
@@ -146,7 +146,7 @@ cite { display: block; margin-top: 10px; font-size: 13px; font-style: normal; co
 .wide-next { display: block; text-align: center; padding: 200px 20px 160px; }
 .wide-next h2 { font: 700 clamp(56px, 9vw, 150px)/1 var(--display); text-transform: uppercase; color: #1d1d1d; transition: color .25s; }
 .wide-next span { display: block; margin-top: 14px; font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: #1d1d1d; }
-.wide-next:hover h2 { color: #1d1d1d; }
+.wide-next:hover h2 { color: #838383; }
 @media (max-width: 860px) {
   .wide-head, .wide-stills, .wide-body { padding-left: 20px; padding-right: 20px; }
   .wide-intro, .wide-pair, .wide-body section { grid-template-columns: 1fr; gap: 28px; }
@@ -155,8 +155,8 @@ cite { display: block; margin-top: 10px; font-size: 13px; font-style: normal; co
 /* pink menu with black text, white on hover */
 .menu.menu-pink { background: var(--pink); border-right-color: var(--pink); }
 .menu.menu-pink a, .menu.menu-pink small, .menu.menu-pink .menu-close, .menu.menu-pink .menu-socials a { color: #efefef; }
-.menu.menu-pink a:hover, .menu.menu-pink a:focus-visible, .menu.menu-pink .menu-close:hover, .menu.menu-pink .menu-socials a:hover, .menu.menu-pink .menu-socials a:focus-visible { color: #1d1d1d; }
-.menu.menu-pink a:hover small { color: #1d1d1d; }
+.menu.menu-pink a:hover, .menu.menu-pink a:focus-visible, .menu.menu-pink .menu-close:hover, .menu.menu-pink .menu-socials a:hover, .menu.menu-pink .menu-socials a:focus-visible { color: #838383; }
+.menu.menu-pink a:hover small { color: #838383; }
 /* glowing status dot on Project 02 */
 .case-02 .info .tags .status::before, .project.p-02 .tags .status::before { box-shadow: 0 0 6px 2px rgba(29, 29, 29, .75), 0 0 14px 4px rgba(29, 29, 29, .35); }
 h1.t-02 { color: #1d1d1d; } /* amber on the project page title; home cards stay white */
@@ -180,12 +180,12 @@ h1.t-02 { color: #1d1d1d; } /* amber on the project page title; home cards stay 
 
 /* side list: more room between items; lime on hover, pink for the section being read */
 .rail nav { gap: 24px; }
-.rail nav a:hover { color: var(--lime); }
+.rail nav a:hover { color: #838383; }
 .rail nav a.active { color: var(--pink); }
 
 /* section sub-headings in pink; problem boxes light up lime */
 .label { color: var(--pink); }
-.problems article:hover { border-color: var(--lime); }
+.problems article:hover { border-color: #838383; }
 
 /* body text is in capitals, site-wide (delete this block to go back to sentence case) */
 p, dd, blockquote { text-transform: uppercase; }
@@ -212,7 +212,7 @@ p, dd, blockquote { text-transform: uppercase; }
 .shot.video { display: block; overflow: hidden; padding: 0; background: #efefef; }
 .shot.video iframe { display: block; width: 100%; height: 100%; border: 0; }
 .video-link { display: block; width: max-content; margin-top: 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color .2s; }
-.video-link:hover { color: #1d1d1d; }
+.video-link:hover { color: #838383; }
 
 /* poster card: thumbnail + play button, opens the video on YouTube */
 .shot.video-card { position: relative; display: block; overflow: hidden; padding: 0; background: #efefef; cursor: pointer; }
@@ -243,7 +243,7 @@ h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .probl
 
 /* project 03, Expected results: boxes outlined in the project's cream accent, no hover effect */
 .case-03 .problems article { border-color: #1d1d1d; transition: none; }
-.case-03 .problems article:hover { border-color: #1d1d1d; transform: none; }
+.case-03 .problems article:hover { border-color: #838383; transform: none; }
 .shot.still.image video { display: block; width: 100%; height: auto; }
 
 /* film page in the split layout: the two video blocks are 16:9 */
@@ -332,7 +332,7 @@ img, video, iframe { border: 0; }
 .fr-next { display: block; text-align: center; padding: 200px 20px 160px; }
 .fr-next span { display: block; font-size: 12px; text-transform: uppercase; color: #707070; margin-bottom: 14px; }
 .fr-next h2 { font: 700 clamp(48px, 8vw, 120px)/1 var(--display); text-transform: uppercase; color: #1d1d1d; transition: color .25s; }
-.fr-next:hover h2 { color: var(--pink); }
+.fr-next:hover h2 { color: #838383; }
 @media (max-width: 860px) {
   .fr-head, .fr-media, .fr-body { padding-left: 20px; padding-right: 20px; }
   .fr-intro, .fr-pair { grid-template-columns: 1fr; gap: 28px; }
