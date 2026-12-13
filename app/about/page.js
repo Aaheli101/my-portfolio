@@ -14,7 +14,7 @@ export default function AboutPage() {
       {/* the glowing grid behind the page is switched off: add <GlowGrid /> back to bring it back */}
       <Ticker />
       <Brand href="/" />
-      <Link className="chip caps" href="/#about">‹ Back</Link>
+      <Link className="chip caps no-arrow" href="/#about">‹ Back</Link>
       {/* title and text on the left, the image beside them */}
       <div className="about-body">
         <div>

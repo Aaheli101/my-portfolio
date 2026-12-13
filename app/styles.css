@@ -199,7 +199,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .chip, .btn-dark, .back { transition: background-color .2s, border-color .2s, color .2s; }
 a.chip:hover, a.chip:focus-visible,
 a.btn-dark:hover, a.btn-dark:focus-visible,
-a.back:hover, a.back:focus-visible { background: #1d1d1d; border-color: #1d1d1d; color: #2a2a2a; }
+a.back:hover, a.back:focus-visible { background: #1d1d1d; border-color: #1d1d1d; color: #efefef; }
 
 /* ---------- "Contact me here" pill with a light sweeping across the text ---------- */
 .pill {
@@ -682,3 +682,6 @@ a.back:hover, a.back:focus-visible { background: #1d1d1d; border-color: #1d1d1d;
 
 /* project 05 thumbnail = first brand-sheet page (home cards + Up next) */
 .thumb.thumb-05 { background: url(/images/dooby/page-01.jpg) center / cover; border: 0; }
+
+/* a chip that goes back (not somewhere new) has no arrow */
+.chip.no-arrow::after { display: none; }
