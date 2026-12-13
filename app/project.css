@@ -395,3 +395,4 @@ img, video, iframe { border: 0; }
 /* Dooby's Care: the image rows run edge to edge across the screen (the padding of .fr-media is 48px, 20px on phones) */
 .fr-rows .fr-one, .fr-rows .fr-pair { margin-left: -48px; margin-right: -48px; }
 @media (max-width: 860px) { .fr-rows .fr-one, .fr-rows .fr-pair { margin-left: -20px; margin-right: -20px; } }
+.carousel-plain .loop-set { align-items: center; }
