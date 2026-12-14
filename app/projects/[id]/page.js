@@ -232,7 +232,7 @@ export default async function Project({ params }) {
                       const n = Number(file.match(/\d+/)[0]);
                       const src = `${project.imageDir}/${file}`;
                       return (
-                        <a key={file} className={entry.big.includes(n) ? 'big' : undefined} href={src} target="_blank" rel="noopener noreferrer">
+                        <a key={file} href={src} target="_blank" rel="noopener noreferrer">
                           <img src={src} alt={`${project.title}, spread ${n}`} loading="lazy" />
                         </a>
                       );

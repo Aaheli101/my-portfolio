@@ -452,10 +452,9 @@ html .carousel-bare { background: transparent !important; padding: 0 !important;
 html .carousel-bare .carousel-slide { flex-basis: clamp(360px, 40vw, 720px); }
 html .carousel-bare .carousel-slide:hover { transform: none; }
 
-/* publication collage: tiles of one shape, some at double size, edge to edge like the other rows */
-html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 6px; margin: 0 -48px; }
+/* publication collage: equal tiles in page order, edge to edge like the other rows */
+html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 0 -48px; }
 .fr-collage a { display: block; overflow: hidden; }
-.fr-collage a.big { grid-column: span 2; grid-row: span 2; }
 .fr-collage img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 842 / 632; transition: transform .35s ease; }
 .fr-collage a:hover img { transform: scale(1.04); }
-@media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: repeat(2, 1fr); margin: 0 -20px; } }
+@media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: 1fr; margin: 0 -20px; } }
