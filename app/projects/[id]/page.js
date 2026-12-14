@@ -154,7 +154,7 @@ export default async function Project({ params }) {
   );
   const overview = (
     <section id="overview">
-      <h2 className="label">Project overview</h2>
+      <h2 className="label">{project.overviewLabel ?? 'Project overview'}</h2>
       {[project.overviewText ?? 'Describe what the game is, who it is for and what you set out to make.'].flat().map((text) => <p key={text}>{text}</p>)}
     </section>
   );
@@ -224,11 +224,13 @@ export default async function Project({ params }) {
             <p className="fr-brief">{brief}</p>
             <dl className="fr-meta">
               <div><dt>Client</dt><dd>{project.client ?? 'Client or context'}</dd></div>
-              <div><dt>Year</dt><dd>{project.year ?? 'Year'}</dd></div>
-              <div><dt>Deliverables</dt><dd>{project.tags.slice(1).join(', ')}</dd></div>
-              <div><dt>Role</dt><dd>{project.role ?? 'Your role'}</dd></div>
+              <div><dt>{project.yearLabel ?? 'Year'}</dt><dd>{project.year ?? 'Year'}</dd></div>
+              {project.noDeliverables
+                ? <div><dt>Tools</dt><dd>{project.tools}</dd></div>
+                : <div><dt>Deliverables</dt><dd>{project.tags.slice(1).join(', ')}</dd></div>}
+              <div><dt>{project.roleLabel ?? 'Role'}</dt><dd>{project.role ?? 'Your role'}</dd></div>
               {project.team && <div><dt>Team</dt><dd>{project.team}</dd></div>}
-              {project.tools && <div><dt>Tools</dt><dd>{project.tools}</dd></div>}
+              {project.tools && !project.noDeliverables && <div><dt>Tools</dt><dd>{project.tools}</dd></div>}
             </dl>
           </div>
         </header>
@@ -237,8 +239,15 @@ export default async function Project({ params }) {
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
               if (entry.overview) return <div key={r} className="wide-body fr-body fr-inline">{overview}</div>;
-              if (entry.style) return <DilliStyle key={r} />;
-              if (entry.book) return <BookViewer key={r} pages={entry.book} dir={project.imageDir} title={project.title} />;
+              if (entry.style) return <DilliStyle key={r} note={project.typeNote} />;
+              if (entry.book) {
+                return (
+                  <section key={r} className="fr-book">
+                    {entry.heading && <h2 className="label">{entry.heading}</h2>}
+                    <BookViewer pages={entry.book} dir={project.imageDir} title={project.title} />
+                  </section>
+                );
+              }
               if (entry.video) {
                 return (
                   <div key={r} className="fr-one">

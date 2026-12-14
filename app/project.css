@@ -612,3 +612,7 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 
 /* several paragraphs in Project overview */
 #overview p + p { margin-top: 1.1em; }
+
+.case .fr-media .fr-book { margin: 0; padding: 0; }
+.case .fr-media .fr-book > .label { margin: 24px 0 18px; }
+.case .fr-media .dp-note { margin: 0 0 8px; max-width: 70ch; }
