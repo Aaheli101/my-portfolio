@@ -478,21 +478,8 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 
 /* the book viewer: pages turn inside the mockup */
 .book { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.book-stage { position: relative; width: min(100%, 1180px, calc((100vh - 240px) * 4 / 3)); min-width: min(100%, 320px); aspect-ratio: 4 / 3; overflow: hidden; perspective: 5500px; cursor: pointer; background: #cbcbcb; user-select: none; }
-.book-stage > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.book-flat.left { clip-path: inset(0 50% 0 0); }
-.book-flat.right { clip-path: inset(0 0 0 50%); }
-.book-flat.away { opacity: 0; }
-.book-closed { animation: book-in .35s ease; }
-.book-leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; z-index: 2; will-change: transform; }
-.book-leaf.turn-next { left: 50%; transform-origin: left center; animation: book-next .75s cubic-bezier(.4, .1, .3, 1) both; }
-.book-leaf.turn-prev { left: 0; transform-origin: right center; animation: book-prev .75s cubic-bezier(.4, .1, .3, 1) both; }
-.book-leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.book-leaf .face.back { transform: rotateY(180deg); }
-.book-leaf .face img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-@keyframes book-next { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
-@keyframes book-prev { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
-@keyframes book-in { from { opacity: .2; } to { opacity: 1; } }
+.book-stage { display: block; width: min(100%, 1180px, calc((100vh - 240px) * 4 / 3)); min-width: min(100%, 320px); aspect-ratio: 4 / 3; cursor: grab; background: #cbcbcb; touch-action: pan-y; user-select: none; }
+.book-stage:active { cursor: grabbing; }
 .book-bar { display: flex; align-items: center; justify-content: center; gap: 24px; }
 .book-bar button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #1d1d1d; background: none; color: #1d1d1d; font-size: 18px; cursor: pointer; }
 .book-bar button:hover:not(:disabled) { background: #1d1d1d; color: #efefef; }
@@ -506,7 +493,3 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .book-marks button.first:not(:first-child) { margin-left: 14px; }
 .book-marks button.on::before { opacity: 1; height: 3px; }
 .book-hint { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; opacity: .55; }
-/* shade on the turning page: a fixed gradient over the page area that only fades in and out */
-.book-leaf .face::after { content: ''; position: absolute; inset: 11% 9% 10% 0; pointer-events: none; opacity: 0; will-change: opacity; animation: book-shade .75s ease both; background: linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(255, 255, 255, .16) 45%, rgba(0, 0, 0, .06)); }
-.book-leaf.turn-next .face.back::after, .book-leaf.turn-prev .face.front::after { inset: 11% 0 10% 9%; transform: scaleX(-1); }
-@keyframes book-shade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
