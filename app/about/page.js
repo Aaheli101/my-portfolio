@@ -24,7 +24,7 @@ export default function AboutPage() {
         {/* the photo drawn in text characters */}
         <img className="about-photo about-ascii" src="/images/about-ascii.webp" alt="Aaheli, drawn in text characters" width="1000" height="1250" />
       </div>
-      <p className="credit">© Aaheli Banerjee</p>
+      <p className="credit">© 2026 Aaheli Banerjee</p>
     </main>
   );
 }

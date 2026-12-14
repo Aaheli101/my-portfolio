@@ -119,11 +119,15 @@ export default function Home() {
             <p>Other projects / personal projects I worked on</p>
           </div>
           <div className="tiles">
-            {SIDE_QUESTS.map((quest) => (
-              <div key={quest.title} className="empty">
-                <span className="thumb-bar"><b>{quest.title}</b><i>( {quest.tags.join(', ')} )</i></span>
-              </div>
-            ))}
+            {/* a quest with a link opens it in a new tab; the rest are still empty places */}
+            {SIDE_QUESTS.map((quest) => {
+              const Tile = quest.href ? 'a' : 'div';
+              return (
+                <Tile key={quest.title} className="empty" {...(quest.href && { href: quest.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${quest.title} (PDF)`, style: { backgroundImage: `url(${quest.image})` } })}>
+                  <span className="thumb-bar"><b>{quest.title}</b><i>( {quest.tags.join(', ')} )</i></span>
+                </Tile>
+              );
+            })}
           </div>
         </section>
 
@@ -141,7 +145,7 @@ export default function Home() {
           {/* background of tiny ASCII flowers that bloom on a loop (lib/garden.js) */}
           <canvas id="garden" aria-hidden="true" />
           <div className="foot-me">
-            <span className="foot-name">© Aaheli Banerjee</span>
+            <span className="foot-name">© 2026 Aaheli Banerjee</span>
             <SocialIcons className="foot-icons" names={['Resume']} />
           </div>
           <Clock />
