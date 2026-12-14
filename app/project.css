@@ -627,14 +627,10 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 /* same look as the Project overview text */
 .case .fr-media .dp-note { max-width: 640px; line-height: 1.55; color: var(--muted); }
 
-/* intro, every project: title | brief across the top, a hairline, then the details in one row */
-.case .fr-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 48px; align-items: center; }
-.case .fr-head .title { margin: 0; max-width: min(760px, 52vw); padding: 28px 48px 28px 0; border-right: 1px solid var(--line); }
-.case .fr-head .fr-intro { display: contents; }
-.case .fr-head .fr-brief { justify-self: end; width: 100%; max-width: 600px; }
-.case .fr-head .fr-meta { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); align-items: start; }
+/* intro, every project: title, the brief under it, a hairline, then the details in one row */
+.case .fr-head .fr-intro { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.case .fr-head .fr-brief { max-width: 600px; }
+.case .fr-head .fr-meta { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); align-items: start; }
 @media (max-width: 860px) {
-  .case .fr-head { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .case .fr-head .title { max-width: none; padding: 0 0 24px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .case .fr-head .fr-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 0; }
+  .case .fr-head .fr-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
 }
