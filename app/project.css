@@ -570,3 +570,17 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
   .mb-early-note { font-size: 0; }
   .mb-grid figcaption { font-size: 8px; letter-spacing: -.02em; }
 }
+
+/* Mercy in Her Wounds is a carbon black page with platinum type: the site's two colours, swapped */
+body:has(.case-03) { --ink: #1d1d1d; --paper: #efefef; --pink: #efefef; --red: #efefef; --lime: #efefef; --muted: #a9a9a9; --line: #3d3d3d; background: #1d1d1d; color: #efefef; }
+body:has(.case-03) :is(h1.t-03, .case-03 .label, .case-03 .meta dt, .case-03 .facts dt, .case-03 .problems b, .case-03 .step > b) { color: #efefef; }
+.case-03 .fr-body #process .char-stage-name { color: #efefef; border-bottom-color: #efefef; }
+.case-03 .fr-body #process .mb-row, .case-03 .fr-body #process .mb-row .label { color: #efefef; }
+.case-03 .fr-body #process .mb-board, .case-03 .fr-body #process .mb-type { border: 1px solid #3d3d3d; }
+
+body:has(.case-03) .case-03 :is(.fr-brief, .fr-brief *, dd, dd *, .step > b, .version-name b, li.status, .fr-tags li, .chip, .status) { color: #efefef; }
+body:has(.case-03) .case-03 :is(.fr-tags li, li.status, .chip) { border-color: #6b6b6b; }
+body:has(.case-03) .case-03 :is(.shot, .shot-wire, .sample-wire):not(:has(img, video, iframe)) { background-color: #262626; border-color: #3d3d3d; color: #a9a9a9; }
+body:has(.case-03) .case-03 video { background: #141013; }
+body:has(.case-03) .case-03 .shot:not(:has(img, video, iframe)), body:has(.case-03) .case-03 .thumb { background-color: #262626 !important; }
+body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }

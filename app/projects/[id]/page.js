@@ -125,6 +125,7 @@ export default async function Project({ params }) {
             <h5 className="explore-title">Character explorations</h5>
             <MercyBoard stages={project.characters} />
           </>}</div></div>
+        {!project.shortProcess && <>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p>
           {!project.versions && <div className="shot thumb-01">Image</div>}</div></div>
         <div className="step"><b>04</b><div><h4>Testing</h4>
@@ -133,6 +134,7 @@ export default async function Project({ params }) {
           <blockquote>“A quote from a user or teammate goes here.”<cite>— Who said it</cite></blockquote>
           </>}
         </div></div>
+        </>}
         </>}
       </section>}
 
