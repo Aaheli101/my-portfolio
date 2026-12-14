@@ -689,7 +689,7 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .case.fr:not(.case-04) .wide-body :is(#overview, #reflection):has(> p + p) > p { justify-self: stretch; margin-bottom: 1.1em; }
 
 /* numbered cards, like the Home2Home features */
-.case.fr:not(.case-04) .problems { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; width: 100%; text-align: left; }
+.case.fr:not(.case-04) .problems { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; width: 100%; text-align: left; }
 .case.fr:not(.case-04) .problems article { border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px; }
 .case.fr:not(.case-04) .problems b { display: block; font: 700 72px/1 var(--display); }
 
@@ -725,7 +725,8 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 
 @media (max-width: 860px) {
   .case.fr:not(.case-04) .wide-body :is(#overview, #reflection):has(> p + p), .case.fr:not(.case-04) .dp-reasons { grid-template-columns: minmax(0, 1fr); }
-  .case.fr:not(.case-04) .problems, .case.fr:not(.case-04) .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .case.fr:not(.case-04) .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .case.fr:not(.case-04) .problems { gap: 10px; }
   .case.fr:not(.case-04) .fr-media .shot, .case.fr:not(.case-04) .problems article { border-radius: 12px; }
   .case.fr:not(.case-04) .dp-swatches { gap: 6px; }
   .case.fr:not(.case-04) .dp-swatches > span { padding: 4px; }
