@@ -158,7 +158,13 @@ export default async function Project({ params }) {
       {[project.overviewText ?? 'Describe what the game is, who it is for and what you set out to make.'].flat().map((text) => <p key={text}>{text}</p>)}
     </section>
   );
-  const body = <>{backgroundSection}{restBody}</>;
+  const body = <>{!project.noOverview && backgroundSection}{restBody}</>;
+  // a short description under one of the videos (Film Making has one per film)
+  const about = (text) => text && (
+    <div className="wide-body fr-body fr-inline">
+      <section><h2 className="label">About the film</h2><p>{text}</p></section>
+    </div>
+  );
 
   // a 16:9 slot that plays a YouTube video, or shows a placeholder until a link is added
   const slot = (videoId, placeholder, asCard) => videoId && asCard
@@ -331,6 +337,7 @@ export default async function Project({ params }) {
         <div className="fr-media">
           {project.videoHeading && <h2 className="label video-head">{project.videoHeading}</h2>}
           {first}
+          {about(project.aboutFilm)}
           {project.overviewAfterFirst && <div className="wide-body fr-body fr-inline">{overview}{backgroundSection}</div>}
           {project.carousel && (
             <section className="fr-carousel">
@@ -347,6 +354,7 @@ export default async function Project({ params }) {
           )}
           {project.video2Heading && <h2 className="label video-head">{project.video2Heading}</h2>}
           {third}
+          {about(project.aboutFilm2)}
           {project.stills && (
             <section className="fr-carousel fr-stills">
               <h2 className="label">{project.stills.heading}</h2>
@@ -356,7 +364,7 @@ export default async function Project({ params }) {
         </div>
         )}
 
-        {!project.noText && <main className="wide-body fr-body">{project.overviewAfterFirst ? restBody : <>{overview}{body}</>}</main>}
+        {!project.noText && <main className="wide-body fr-body">{project.overviewAfterFirst ? restBody : <>{!project.noOverview && overview}{body}</>}</main>}
 
         <div className="case-next">{upNext}</div>
       </div>
