@@ -249,12 +249,9 @@ export default async function Project({ params }) {
             <dl className="fr-meta">
               <div><dt>Client</dt><dd>{project.client ?? 'Client or context'}</dd></div>
               <div><dt>{project.yearLabel ?? 'Year'}</dt><dd>{project.year ?? 'Year'}</dd></div>
-              {project.noDeliverables
-                ? <div><dt>Tools</dt><dd>{project.tools}</dd></div>
-                : <div><dt>Deliverables</dt><dd>{project.tags.join(', ')}</dd></div>}
+              <div><dt>Tools</dt><dd>{project.tools ?? 'What you used'}</dd></div>
               <div><dt>{project.roleLabel ?? 'Role'}</dt><dd>{project.role ?? 'Your role'}</dd></div>
               {project.team && <div><dt>Team</dt><dd>{project.team}</dd></div>}
-              {project.tools && !project.noDeliverables && <div><dt>Tools</dt><dd>{project.tools}</dd></div>}
             </dl>
           </div>
         </header>
