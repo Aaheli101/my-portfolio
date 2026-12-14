@@ -687,4 +687,4 @@ a.back:hover, a.back:focus-visible { background: #838383; border-color: #838383;
 .chip.no-arrow::after { display: none; }
 
 /* Dilli Personified thumbnail: the back cover and front cover side by side */
-.thumb.thumb-01, .shot.thumb.thumb-01 { background: url(/images/publication/thumb.webp) center / cover; border: 0; }
+.thumb.thumb-01, .shot.thumb.thumb-01 { background: url(/images/publication/thumb-covers.webp) center / cover; border: 0; }
