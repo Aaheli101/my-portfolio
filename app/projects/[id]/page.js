@@ -161,7 +161,7 @@ export default async function Project({ params }) {
   const body = <>{!project.noOverview && backgroundSection}{restBody}</>;
   // a short description under one of the videos (Film Making has one per film)
   const about = (text) => text && (
-    <div className="wide-body fr-body fr-inline">
+    <div className="wide-body fr-body fr-inline fr-about">
       <section><h2 className="label">About the film</h2><p>{text}</p></section>
     </div>
   );

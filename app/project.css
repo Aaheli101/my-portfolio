@@ -637,3 +637,28 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 }
 /* bigger colour squares, same two rows of five */
 @media (min-width: 901px) { .case .fr-media .dp-palette { grid-template-columns: minmax(0, 1fr) minmax(0, 780px); } .dp-palette .dp-swatches { max-width: 780px; gap: 12px; } .dp-palette .dp-swatches > span { font-size: 14px; } }
+
+/* ---------- one spacing between sections, on every project ---------- */
+.case { --sec: 110px; }
+@media (max-width: 860px) { .case { --sec: 72px; } }
+.case .fr-media, .case .fr-media.fr-rows { row-gap: var(--sec); }
+.case .fr-rows .fr-join { margin-top: calc(-1 * var(--sec)); }
+.case .fr-media .video-head { margin: 0 0 calc(28px - var(--sec)); }
+.case .fr-media .video-link { margin-top: calc(14px - var(--sec)); }
+.case .fr-body { padding-top: 0; }
+.case .fr-body section { padding-top: var(--sec); }
+.case .fr-media .fr-inline section { padding-top: 0; }
+.case .fr-media .fr-about { margin-top: calc(52px - var(--sec)); } /* stays with the film above it */
+.case .dp { gap: var(--sec); padding-top: 0; }
+.case .fr-media .fr-book > .label { margin: 0 0 28px; }
+.case-03 .fr-body #process .mb-row { padding-top: var(--sec); }
+
+/* ---------- section headings a bit bigger ---------- */
+.case .label { font-size: 16px; }
+.case .fr-body h4 { font-size: 21px; }
+.case-03 .fr-body #process .mb-row .label { font-size: 16px; }
+.case-03 .fr-body #process .explore-title, .case-03 .fr-body #process .char-stage-name { font-size: 22px; }
+.case-03 .fr-body #process .version-grid .version-name { font-size: 13px; }
+/* the script block and the cast strip carried extra padding of their own */
+.case .fr-media > section { padding-top: 0; }
+.case .carousel:not(.carousel-plain) { padding: 16px 0; }
