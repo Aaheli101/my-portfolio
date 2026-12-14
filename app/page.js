@@ -41,12 +41,13 @@ export default function Home() {
           </div>
 
           <footer className="intro-bottom">
-            <p className="home-credit">© 2026 Aaheli Banerjee</p>
             <a className="scroll-cue" href="#home">
               Scroll <svg viewBox="0 0 18 17" aria-hidden="true"><path d="M1 1.5 9 8.5l8-7M1 8.5l8 7 8-7" /></svg>
             </a>
           </footer>
         </div>
+
+        <p className="home-credit start-credit">© 2026 Aaheli Banerjee</p>
 
         <div className="intro-art" aria-hidden="true">
           <canvas id="halftone" />

@@ -828,5 +828,6 @@ html :is(.case, .about-page) > p.credit, html .case p.credit { display: block; m
 .case.fr.side-quest .shot.image img { display: block; width: 100%; height: auto; }
 /* the credit line on the start screen and in the home footer */
 html p.home-credit { margin: 0; font-family: var(--body); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-html .intro-bottom p.home-credit { margin-bottom: 14px; }
-html .site-footer p.foot-credit { flex-basis: 100%; grid-column: 1 / -1; width: 100%; text-align: center; }
+html .intro { position: relative; }
+html .intro p.start-credit { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 2; text-align: center; white-space: nowrap; pointer-events: none; }
+html .site-footer p.foot-credit { flex-basis: 100%; grid-column: 1 / -1; width: fit-content; max-width: 100%; margin-inline: auto; text-align: center; padding: 6px 12px; border-radius: 6px; background: #1d1d1d; color: #efefef; }
