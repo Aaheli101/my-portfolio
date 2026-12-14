@@ -787,3 +787,5 @@ body:has(.case-03) .case.fr .fr-body .download-link:hover, body:has(.case-03) .c
 .case.fr .wide-body #reflections:has(> p + p) > .label { column-span: all; }
 .case.fr .wide-body #reflections:has(> p + p) > p { break-inside: avoid; margin: 0 0 1.1em; max-width: none; text-align: left; }
 @media (max-width: 860px) { .case.fr .wide-body #reflections:has(> p + p) { columns: 1; } }
+/* Home2Home thumbnail: the icon and name with two screens (home cards + Up next) */
+.thumb.thumb-04, .shot.thumb.thumb-04 { background: url(/images/home2home/thumb.jpg) center / cover, #ffb618; border: 0; }
