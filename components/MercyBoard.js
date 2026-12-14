@@ -125,7 +125,6 @@ export default function MercyBoard({ stages }) {
         </div>
       </div>
 
-      <div className="mb-pair">
       <section className="mb-row">
         <h2 className="label">Typography</h2>
         <div className="mb-type">
@@ -152,7 +151,6 @@ export default function MercyBoard({ stages }) {
           {PALETTE.map((hex) => <span key={hex} className={isLight(hex) ? 'light' : undefined} style={{ background: hex }}>{hex}</span>)}
         </div>
       </section>
-      </div>
 
       <section className="mb-row">
         <h2 className="label">Backgrounds</h2>
