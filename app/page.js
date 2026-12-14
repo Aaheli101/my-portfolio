@@ -12,8 +12,8 @@ import ToolIcons from '@/components/ToolIcons';
 import { PROJECTS, SIDE_QUESTS } from '@/lib/projects';
 
 const SERVICES = [
-  ['UI/UX Design', 'User flows, wireframes and prototypes for apps and games that are easy to find your way around.'],
-  ['Brand Visual Design', 'Logos, colour, type and layouts that give a brand one clear voice, in print and on screen.'],
+  ['UI/UX Design', 'Thoughtful experiences, shaped around the people who use them.'],
+  ['Brand Visual Design', 'Considered identities with a clear and lasting point of view.'],
   ['Product Design', 'Tools I usually use', true], // true: wide card with the tool icons
 ];
 
