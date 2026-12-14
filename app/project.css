@@ -158,7 +158,7 @@ cite { display: block; margin-top: 10px; font-size: 13px; font-style: normal; co
 .menu.menu-pink a:hover, .menu.menu-pink a:focus-visible, .menu.menu-pink .menu-close:hover, .menu.menu-pink .menu-socials a:hover, .menu.menu-pink .menu-socials a:focus-visible { color: #838383; }
 .menu.menu-pink a:hover small { color: #838383; }
 /* glowing status dot on Project 02 */
-.case-02 .info .tags .status::before, .project.p-02 .tags .status::before { box-shadow: 0 0 4px 1px rgba(29, 29, 29, .4), 0 0 9px 2px rgba(29, 29, 29, .15); }
+.case-02 .info .tags .status::before, .project.p-02 .tags .status::before, .project.p-01 .tags .status::before { box-shadow: 0 0 4px 1px rgba(29, 29, 29, .4), 0 0 9px 2px rgba(29, 29, 29, .15); }
 h1.t-02 { color: #1d1d1d; } /* amber on the project page title; home cards stay white */
 
 
