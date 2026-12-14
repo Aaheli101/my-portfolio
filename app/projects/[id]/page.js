@@ -93,6 +93,22 @@ export default async function Project({ params }) {
         {!project.emptyProcess && <>
         <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
         <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p>
+          {project.versions && (
+            <ol className="versions version-grid">
+              {project.versions.map(([n, name, shots]) => (
+                <li key={n} className={shots.length > 1 ? 'two' : undefined}>
+                  <p className="version-name"><b>{n}</b> {name}</p>
+                  <div className="version-shots">
+                    {shots.map(([kind, what]) => (
+                      <a key={kind} href={`/images/mercy-versions/${n}-${kind}.jpg`} target="_blank" rel="noopener noreferrer">
+                        <img src={`/images/mercy-versions/${n}-${kind}.jpg`} alt={`${name}: ${what}`} width="960" height="540" loading="lazy" />
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
           {project.uiScreens
             ? <div className="version-shots ui-shots">
                 {project.uiScreens.map((what, i) => (
@@ -103,28 +119,7 @@ export default async function Project({ params }) {
               </div>
             : <div className="shot sample-system">Image</div>}</div></div>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p>
-          {project.designVersions
-            ? <ol className="versions">
-                {project.designVersions.map((name, i) => {
-                  const n = String(i + 1).padStart(2, '0');
-                  return (
-                    <li key={name}>
-                      <p className="version-name"><b>{n}</b> {name}</p>
-                      <div className="version-shots">
-                        {[['choices', 'dialogue choices'], ['scene', 'later scene']].map(([kind, what]) => {
-                          const src = `/images/mercy-versions/${n}-${kind}.jpg`;
-                          return (
-                            <a key={kind} href={src} target="_blank" rel="noopener noreferrer">
-                              <img src={src} alt={`${name}: ${what}`} width="960" height="540" loading="lazy" />
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            : <div className="shot thumb-01">Image</div>}</div></div>
+          {!project.versions && <div className="shot thumb-01">Image</div>}</div></div>
         <div className="step"><b>04</b><div><h4>Testing</h4>
           {!project.testingEmpty && <>
           <p>Who tried it and what you changed.</p>
