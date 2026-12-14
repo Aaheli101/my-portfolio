@@ -310,6 +310,7 @@ export default async function Project({ params }) {
               if (entry.swatches) {
                 const block = (c) => (
                   <div key={c.hex} className="swatch" style={{ background: c.hex, color: c.fg }}>
+                    {c.role && <em>{c.role}</em>}
                     <strong>{c.name}</strong>
                     <span>{c.hex}</span>
                   </div>
