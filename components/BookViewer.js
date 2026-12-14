@@ -31,6 +31,7 @@ function drawSheet(ctx, sheet, p, way, front, back) {
   const g = sheet.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, sheet.width, sheet.height);
+  g.imageSmoothingQuality = 'high';
   g.setTransform(sheet.width / W, 0, 0, sheet.height / H, 0, 0);
 
   const lift = Math.sin(Math.PI * p);
@@ -90,12 +91,18 @@ export default function BookViewer({ pages, dir, title }) {
     return { full: `${folder}/${id}.webp`, l: `${folder}/${id}-l.webp`, r: `${folder}/${id}-r.webp` };
   }, [pages, folder]);
 
-  // download and decode ahead of time, so nothing has to load while a page is moving
+  // download and unpack ahead of time into bitmaps, so nothing has to be decoded while a page is moving
   const load = useCallback((url) => {
     if (!loading.current.has(url)) {
-      const img = new Image();
-      img.src = url;
-      loading.current.set(url, img.decode().then(() => { images.current.set(url, img); }).catch(() => { loading.current.delete(url); }));
+      const job = fetch(url)
+        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(url))))
+        .then(createImageBitmap)
+        .then((bitmap) => {
+          if (loading.current.get(url) === job) images.current.set(url, bitmap);
+          else bitmap.close(); // let go of while it was loading
+        })
+        .catch(() => { loading.current.delete(url); });
+      loading.current.set(url, job);
     }
     return loading.current.get(url);
   }, []);
@@ -108,6 +115,7 @@ export default function BookViewer({ pages, dir, title }) {
     const ctx = el.getContext('2d');
     const k = el.width / VIEW.w;
     ctx.setTransform(k, 0, 0, k, -VIEW.x * k, -VIEW.y * k);
+    ctx.imageSmoothingQuality = 'high';
     const t = turn.current;
     if (!t) {
       const img = pic(rest.current);
@@ -157,8 +165,11 @@ export default function BookViewer({ pages, dir, title }) {
       turn.current = { from, to, way, p: 0 };
       run(1);
     }
+    // these pictures are large, so let go of the ones far from where the reader is
+    const near = new Set([from, to - 1, to, after(to, 1), to + 2].filter((i) => pages[i]).flatMap((i) => Object.values(files(i))));
+    for (const url of loading.current.keys()) if (!near.has(url)) { loading.current.delete(url); images.current.get(url)?.close(); images.current.delete(url); }
     loadPages(after(to, 1), to - 1, to + 2);
-  }, [pages, loadPages, settle, run, after]);
+  }, [pages, files, loadPages, settle, run, after]);
   const step = useCallback((by) => go(after(wanted.current, by), by), [go, after]);
 
   // size the canvas to its box, and draw the first picture
@@ -166,7 +177,8 @@ export default function BookViewer({ pages, dir, title }) {
     sheet.current = document.createElement('canvas');
     const el = canvas.current;
     const size = () => {
-      const width = Math.min(VIEW.w, Math.round(el.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
+      // one canvas pixel per screen pixel, up to what the pictures hold (1.5 per drawing unit)
+      const width = Math.min(VIEW.w * 1.5, Math.round(el.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
       if (!width) return;
       el.width = width; el.height = Math.round((width * VIEW.h) / VIEW.w);
       sheet.current.width = Math.round((W * width) / VIEW.w); sheet.current.height = Math.round((H * width) / VIEW.w);
