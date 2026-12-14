@@ -463,3 +463,12 @@ html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(6, 1fr)
 /* the script block is narrower than the text column it sits in */
 html .script-wrap { width: 100%; max-width: 620px; margin-left: 0; margin-right: auto; gap: 20px; }
 html .script-wrap .script { font-size: 12px; padding: 16px 18px; }
+
+/* script block: the full width in two halves, one fixed height; the PDF page shows from its top */
+html .script-wrap { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 600px; gap: 32px; margin-top: 22px; }
+html .script-wrap .script { height: 100%; min-height: 0; font-size: 14px; padding: 22px 26px; }
+html .script-pdf { min-height: 0; align-items: stretch; }
+html .script-pdf .video-link { align-self: flex-start; }
+html .script-page { flex: 1; min-height: 0; overflow: hidden; background: #fff; }
+html .script-page img { height: 100%; object-fit: cover; object-position: top; }
+@media (max-width: 860px) { html .script-wrap { grid-template-columns: 1fr; grid-template-rows: 420px 480px; } }
