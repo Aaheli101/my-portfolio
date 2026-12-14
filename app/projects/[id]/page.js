@@ -139,18 +139,19 @@ export default async function Project({ params }) {
         </>}
       </section>}
 
-      {project.flows?.map(([name, file, pieces]) => (
-        <section key={file} className="flow">
-          <h2 className="label">{name}</h2>
-          {/* the chart cut into enlarged pieces, read top to bottom; a click opens the whole thing */}
-          <a className="flow-pieces" href={`/images/mercy-flow/${file}.webp`} target="_blank" rel="noopener noreferrer" aria-label={`Open the whole ${name.toLowerCase()} chart`}>
-            {pieces.map(([width, height], i) => (
-              <img key={i} src={`/images/mercy-flow/${file}-${i + 1}.webp`} width={width} height={height} alt={`${project.title} ${name.toLowerCase()}, part ${i + 1} of ${pieces.length}`} loading="lazy" />
-            ))}
-          </a>
-          <p className="flow-hint">Click to open the whole chart ↗</p>
-        </section>
-      ))}
+      {project.flows?.map(([name, file, width, height]) => {
+        const src = `/images/mercy-flow/${file}.webp`;
+        return (
+          <section key={file} className="flow">
+            <h2 className="label">{name}</h2>
+            {/* a top-to-bottom chart; a click opens it at full size */}
+            <a className="flow-chart" href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${name.toLowerCase()} chart at full size`}>
+              <img src={src} width={width} height={height} alt={`${project.title} ${name.toLowerCase()} chart`} loading="lazy" />
+            </a>
+            <p className="flow-hint">Click to open at full size ↗</p>
+          </section>
+        );
+      })}
 
       {!project.hideFinal && <section id="final">
         <h2 className="label">Final product</h2>
