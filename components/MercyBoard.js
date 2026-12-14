@@ -107,9 +107,6 @@ export default function MercyBoard({ stages }) {
         </div>
       </div>
 
-      <div className="char-stage-name">Cut from the game</div>
-      <div className="mb-board mb-cut"><Early person={by(before, 'doctor')} /></div>
-
       <div className="char-stage-name">Game elements</div>
       <div className="mb-board">
         <div className="mb-card mb-elements">
@@ -132,12 +129,18 @@ export default function MercyBoard({ stages }) {
         <h2 className="label">Typography</h2>
         <div className="mb-type">
           <span className="mb-aa">Aa</span>
+          <span className="mb-face">Courier Prime</span>
           <div>
-            <span className="mb-face">Courier Prime</span>
+            <small>Regular</small>
             <span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
-            <span>abcdefghijklmnopqrstuvwxyz 0123456789</span>
+            <span>abcdefghijklmnopqrstuvwxyz</span>
+            <span>0123456789</span>
+          </div>
+          <div>
+            <small>Bold</small>
             <b>ABCDEFGHIJKLMNOPQRSTUVWXYZ</b>
-            <b>abcdefghijklmnopqrstuvwxyz 0123456789</b>
+            <b>abcdefghijklmnopqrstuvwxyz</b>
+            <b>0123456789</b>
           </div>
         </div>
       </section>
