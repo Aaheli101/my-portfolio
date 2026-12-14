@@ -48,10 +48,12 @@ export default async function Project({ params }) {
   const reflectionsSection = (
     <section id="reflections">
       <h2 className="label">Reflections</h2>
+      {project.reflections ? project.reflections.map((text) => <p key={text}>{text}</p>) : <>
       <h4>Something you learned</h4>
       <p>A few sentences about it.</p>
       <h4>Something still open</h4>
       <p>What you would do next or differently.</p>
+      </>}
     </section>
   );
   // Film Making: the script sits right under the cast carousel instead of in the text sections

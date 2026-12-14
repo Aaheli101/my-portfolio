@@ -782,3 +782,5 @@ body:has(.case-03) .case.fr .fr-body .download-link { color: #efefef; }
 .case.fr .fr-body .download-link { transition: background-color .2s, color .2s; }
 body:has(.case-03) .case.fr .fr-body .download-link:hover, body:has(.case-03) .case.fr .fr-body .download-link:focus-visible { background: #efefef !important; border-color: #efefef; color: #1d1d1d !important; border-radius: 999px; padding-inline: 28px; } /* inverted; beats the site-wide dark box */
 .case.fr.case-03 .fr-body #process .mb-desc { justify-self: center; max-width: 80ch; margin: -12px 0 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--muted); font-family: var(--body); }
+.case.fr .wide-body #reflections:has(> p + p) > p { max-width: 80ch; margin: 0 auto 1.1em; text-align: justify; text-align-last: center; }
+@media (max-width: 860px) { .case.fr .wide-body #reflections:has(> p + p) > p { text-align: left; text-align-last: auto; } }
