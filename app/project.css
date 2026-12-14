@@ -459,3 +459,7 @@ html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(6, 1fr)
 .fr-collage img { display: block; width: 100%; height: auto; aspect-ratio: 842 / 632; transition: transform .35s ease; }
 .fr-collage a:hover img { transform: scale(1.04); }
 @media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: 1fr; margin: 0 -20px; } html .fr-collage a:nth-child(n) { grid-column: 1; } }
+
+/* the script block is narrower than the text column it sits in */
+html .script-wrap { width: 100%; max-width: 620px; margin-left: auto; margin-right: auto; gap: 20px; }
+html .script-wrap .script { font-size: 12px; padding: 16px 18px; }
