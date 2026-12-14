@@ -452,10 +452,10 @@ html .carousel-bare { background: transparent !important; padding: 0 !important;
 html .carousel-bare .carousel-slide { flex-basis: clamp(360px, 40vw, 720px); }
 html .carousel-bare .carousel-slide:hover { transform: none; }
 
-/* publication collage: cut-out open books in page order, three in a row */
-html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 16px; width: calc(100% + 64px); max-width: 1640px; margin-left: 50%; transform: translateX(-50%); }
-.fr-collage a { display: block; }
-.fr-collage a:last-child:nth-child(3n + 1) { grid-column: 2; } /* a lone last spread sits in the middle */
-.fr-collage img { display: block; width: 100%; height: auto; aspect-ratio: 1854 / 1329; filter: drop-shadow(0 8px 10px rgba(29, 29, 29, .22)); transition: transform .35s ease; }
+/* publication collage: rows of two large then three small, read in page order (22 spreads end flush) */
+html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 -48px; }
+.fr-collage a { display: block; overflow: hidden; grid-column: span 2; }
+.fr-collage a:nth-child(5n + 1), .fr-collage a:nth-child(5n + 2) { grid-column: span 3; }
+.fr-collage img { display: block; width: 100%; height: auto; aspect-ratio: 842 / 632; transition: transform .35s ease; }
 .fr-collage a:hover img { transform: scale(1.04); }
-@media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: 1fr; width: 100%; } .fr-collage a:last-child:nth-child(3n + 1) { grid-column: 1; } }
+@media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: 1fr; margin: 0 -20px; } html .fr-collage a:nth-child(n) { grid-column: 1; } }
