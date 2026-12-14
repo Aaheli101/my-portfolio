@@ -478,7 +478,7 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 
 /* the book viewer: pages turn inside the mockup */
 .book { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.book-stage { position: relative; width: min(100%, 1180px, calc((100vh - 240px) * 4 / 3)); min-width: min(100%, 320px); aspect-ratio: 4 / 3; overflow: hidden; perspective: 2600px; cursor: pointer; background: #cbcbcb; user-select: none; }
+.book-stage { position: relative; width: min(100%, 1180px, calc((100vh - 240px) * 4 / 3)); min-width: min(100%, 320px); aspect-ratio: 4 / 3; overflow: hidden; perspective: 5500px; cursor: pointer; background: #cbcbcb; user-select: none; }
 .book-stage > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .book-flat.left { clip-path: inset(0 50% 0 0); }
 .book-flat.right { clip-path: inset(0 0 0 50%); }
