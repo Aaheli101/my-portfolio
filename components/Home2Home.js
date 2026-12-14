@@ -40,7 +40,7 @@ const WEIGHTS = [['Regular', 400], ['Medium', 500], ['Semi Bold', 600], ['Bold',
 // every screen of the app, in order (public/images/home2home/screens)
 const SCREENS = [
   'Opening screen', 'Location permission', 'Create your profile', 'Home', 'Categories', 'Tiffin services', 'Home chefs', 'Catering', 'Search', 'Filters', 'Kitchen page', 'Send enquiry', 'Choose your plan', 'Plan confirmed', 'My plan', 'Delivery tracking', 'Account', 'Choose your service', 'Your kitchen', 'Your listing',
-].map((name, i) => ({ src: `/images/home2home/screens/${String(i + 1).padStart(2, '0')}.webp`, alt: `Home2Home screen: ${name}` }));
+].map((name, i) => ({ src: `/images/home2home/screens/${String(i + 1).padStart(2, '0')}.webp`, alt: `Home 2 Home screen: ${name}` }));
 const FEATURES = [
   ['01', 'Find it.', 'Home chefs, tiffin services and caterers near you, with veg and non-veg clearly marked.', 'amber'],
   ['02', 'Subscribe. Pause.', 'Take a weekly or monthly plan, pause a meal when you are away, or cancel it yourself.', 'ink'],
@@ -57,8 +57,8 @@ export default function Home2Home() {
           <p className="hh-kicker">UI/UX CASE STUDY</p>
         </div>
         <div className="hh-cover-phones">
-          <Phone name="home" alt="Home2Home home screen" width={802} height={1732} />
-          <Phone name="tracking" alt="Home2Home delivery tracking screen" width={696} height={1504} />
+          <Phone name="home" alt="Home 2 Home home screen" width={802} height={1732} />
+          <Phone name="tracking" alt="Home 2 Home delivery tracking screen" width={696} height={1504} />
         </div>
       </section>
 
@@ -67,7 +67,7 @@ export default function Home2Home() {
         <h2>Home-cooked food, made <br />easy to find, order and repeat.</h2>
         <div className="hh-cols">
           <div><p className="hh-label">Problem</p><p>People far from home want regular home-style meals. Small kitchens are hard to discover, and monthly tiffin arrangements are usually managed over calls and chats.</p></div>
-          <div><p className="hh-label">Solution</p><p>Home2Home brings home chefs, tiffin services and caterers into one app, with meal plans you can pause or cancel yourself and a clear delivery status.</p></div>
+          <div><p className="hh-label">Solution</p><p>Home 2 Home brings home chefs, tiffin services and caterers into one app, with meal plans you can pause or cancel yourself and a clear delivery status.</p></div>
           <div><p className="hh-label">Design goal</p><p>Keep it simple enough for someone who is not used to apps: big cards, plain words, few choices on each screen and large buttons.</p></div>
         </div>
       </section>
@@ -109,7 +109,7 @@ export default function Home2Home() {
         </div>
         <div className="hh-state ink">
           <h2>COOKED AT A HOME.<br />EATEN AT A HOME.</h2>
-          <Phone name="splash" alt="Home2Home opening screen" width={506} height={680} />
+          <Phone name="splash" alt="Home 2 Home opening screen" width={506} height={680} />
         </div>
       </section>
 
@@ -146,7 +146,7 @@ export default function Home2Home() {
             </ul>
           </div>
           <div>
-            <h3>Home2Home palette</h3>
+            <h3>Home 2 Home palette</h3>
             <ul className="hh-swatches">
               {PALETTE.map(([name, hex, ink]) => <li key={hex} style={{ background: hex, color: ink }}><span>{name}</span><span>{hex}</span></li>)}
             </ul>
