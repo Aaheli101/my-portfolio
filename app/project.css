@@ -452,9 +452,10 @@ html .carousel-bare { background: transparent !important; padding: 0 !important;
 html .carousel-bare .carousel-slide { flex-basis: clamp(360px, 40vw, 720px); }
 html .carousel-bare .carousel-slide:hover { transform: none; }
 
-/* publication collage: equal tiles in page order, narrower than the video */
-html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; max-width: 1040px; margin: 0 auto; }
-.fr-collage a { display: block; overflow: hidden; }
-.fr-collage img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 842 / 632; transition: transform .35s ease; }
+/* publication collage: flat spreads in page order, three in a row */
+html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; max-width: 1240px; margin: 0 auto; }
+.fr-collage a { display: block; overflow: hidden; box-shadow: 0 1px 8px rgba(29, 29, 29, .14); }
+.fr-collage a:last-child:nth-child(3n + 1) { grid-column: 2; } /* a lone last spread sits in the middle */
+.fr-collage img { display: block; width: 100%; height: auto; aspect-ratio: 839 / 595; transition: transform .35s ease; }
 .fr-collage a:hover img { transform: scale(1.04); }
-@media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: 1fr; } .fr-collage a:last-child:nth-child(3n + 1) { grid-column: 1; } }
