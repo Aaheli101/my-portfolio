@@ -7,6 +7,9 @@ const ICONS = {
   Email: <path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" />,
 };
 
+// web pages and PDFs open in a new tab
+const newTab = (href) => (/^https?:|\.pdf$/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
 /* social links for the menu, "Reach me" and the footer; an icon's name is read out and shown on hover.
    `names` picks which links to show (all of them if left out) */
 export default function SocialIcons({ className, onClick, names }) {
@@ -20,11 +23,11 @@ export default function SocialIcons({ className, onClick, names }) {
               {href}
             </span>
           ) : ICONS[name] ? (
-            <a href={href} onClick={onClick} aria-label={name} title={name} {...(/^https?:/.test(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
+            <a href={href} onClick={onClick} aria-label={name} title={name} {...newTab(href)}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>
             </a>
           ) : (
-            <a className="text-link" href={href} onClick={onClick}>{name}</a>
+            <a className="text-link" href={href} onClick={onClick} {...newTab(href)}>{name}</a>
           )}
         </li>
       ))}
