@@ -102,7 +102,7 @@ export default async function Project({ params }) {
                     <li key={name}>
                       <p className="version-name"><b>{n}</b> {name}</p>
                       <div className="version-shots">
-                        {[['title', 'title screen'], ['choices', 'dialogue choices']].map(([kind, what]) => {
+                        {[['choices', 'dialogue choices'], ['scene', 'later scene']].map(([kind, what]) => {
                           const src = `/images/mercy-versions/${n}-${kind}.jpg`;
                           return (
                             <a key={kind} href={src} target="_blank" rel="noopener noreferrer">
