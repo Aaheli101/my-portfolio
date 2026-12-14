@@ -666,5 +666,5 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 /* user flow and game flow: top-to-bottom charts in the game's colours, between Research and Exploration */
 .case .flow { margin-top: var(--sec); min-width: 0; }
 .case-03 .fr-body #process .flow .explore-title { margin: 0 0 18px; }
-.case .flow-chart { display: block; margin: 0; border: 1px solid #3d3d3d; border-radius: 8px; overflow: hidden; background: #2b2327; cursor: zoom-in; }
+.case .flow-chart { display: block; margin: 0; cursor: zoom-in; }
 .flow-chart img { display: block; width: 100%; height: auto; }
