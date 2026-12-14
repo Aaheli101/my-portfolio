@@ -73,7 +73,7 @@ function drawSheet(ctx, sheet, p, way, front, back) {
 }
 
 export default function BookViewer({ pages, dir, title }) {
-  const [at, setAt] = useState(0); // what the caption shows; first and last are the closed book
+  const [at, setAt] = useState(0); // the spread the caption shows; 0 is the contents
   const box = useRef(null);
   const canvas = useRef(null);
   const sheet = useRef(null);
@@ -87,8 +87,7 @@ export default function BookViewer({ pages, dir, title }) {
 
   const files = useCallback((i) => {
     const id = pages[i].file.match(/\d+/)[0];
-    const full = `${folder}/${id}.webp`;
-    return pages[i].closed ? { full } : { full, l: `${folder}/${id}-l.webp`, r: `${folder}/${id}-r.webp` };
+    return { full: `${folder}/${id}.webp`, l: `${folder}/${id}-l.webp`, r: `${folder}/${id}-r.webp` };
   }, [pages, folder]);
 
   // download and decode ahead of time, so nothing has to load while a page is moving
@@ -142,7 +141,8 @@ export default function BookViewer({ pages, dir, title }) {
     t.frame = requestAnimationFrame(tick);
   }, [paint, settle]);
 
-  const go = useCallback(async (to) => {
+  // way: which side the sheet comes from (1 forwards, -1 backwards)
+  const go = useCallback(async (to, way = to > wanted.current ? 1 : -1) => {
     if (to < 0 || to >= pages.length || to === wanted.current) return;
     const from = wanted.current;
     wanted.current = to;
@@ -150,15 +150,16 @@ export default function BookViewer({ pages, dir, title }) {
     setAt(to);
     await loadPages(from, to);
     if (wanted.current !== to || turn.current) return;
-    const flat = pages[from].closed || pages[to].closed || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (flat) settle(to);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) settle(to);
     else {
-      turn.current = { from, to, way: to > from ? 1 : -1, p: 0 };
+      turn.current = { from, to, way, p: 0 };
       run(1);
     }
-    loadPages(to + 1, to - 1, to + 2);
-  }, [pages, loadPages, settle, run]);
-  const step = useCallback((by) => go(wanted.current + by), [go]);
+    loadPages(after(to, 1), to - 1, to + 2);
+  }, [pages, loadPages, settle, run, after]);
+  // past the last spread, the next page is the contents again
+  const after = useCallback((i, by) => (by > 0 && i === pages.length - 1 ? 0 : i + by), [pages]);
+  const step = useCallback((by) => go(after(wanted.current, by), by), [go, after]);
 
   // size the canvas to its box, and draw the first picture
   useEffect(() => {
@@ -206,9 +207,9 @@ export default function BookViewer({ pages, dir, title }) {
     if (!d.moved) {
       if (Math.abs(d.x - e.clientX) < 6) return;
       d.moved = true;
-      const from = wanted.current, to = from + d.way;
+      const from = wanted.current, to = after(from, d.way);
       if (turn.current) settle(turn.current.to);
-      if (pulled > 0 && pages[to] && !pages[to].closed && !pages[from].closed && pic(to) && pic(to, 'l') && pic(from, 'r')) {
+      if (pulled > 0 && pages[to] && pic(to) && pic(to, 'l') && pic(to, 'r') && pic(from, 'l') && pic(from, 'r')) {
         turn.current = { from, to, way: d.way, p: 0 };
         d.sheet = turn.current;
       }
@@ -224,10 +225,8 @@ export default function BookViewer({ pages, dir, title }) {
       if (over) { wanted.current = d.sheet.to; setAt(d.sheet.to); loadPages(d.sheet.to + 1, d.sheet.to - 1); }
       run(over ? 1 : 0);
     } else if (e.type !== 'pointercancel') {
-      const now = wanted.current;
-      if (pages[now].closed) step(now === 0 ? 1 : -1);
-      else if (!d.moved) step(d.way);
-      else if ((d.x - e.clientX) * d.way > 40) step(d.way); // swipes that could not be dragged, e.g. onto a cover
+      if (!d.moved) step(d.way);
+      else if ((d.x - e.clientX) * d.way > 40) step(d.way); // a swipe made before the pictures were ready
     }
   };
 
@@ -239,12 +238,11 @@ export default function BookViewer({ pages, dir, title }) {
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
 
       <div className="book-bar">
-        <button type="button" onClick={() => step(-1)} disabled={at === 0} aria-label="Previous page">←</button>
+        <button type="button" onClick={() => step(-1)} disabled={at === 0} aria-label="Previous page">&lt;</button>
         <div className="book-caption" aria-live="polite">
-          <strong>{shown.title}</strong>
           <span>{shown.where}</span>
         </div>
-        <button type="button" onClick={() => step(1)} disabled={at === pages.length - 1} aria-label="Next page">→</button>
+        <button type="button" onClick={() => step(1)} aria-label={at === pages.length - 1 ? 'Back to the contents' : 'Next page'}>&gt;</button>
       </div>
       <div className="book-marks">
         {pages.map((p, i) => (
@@ -252,7 +250,7 @@ export default function BookViewer({ pages, dir, title }) {
             onClick={() => go(i)} aria-label={`${p.title}, ${p.where}`} aria-current={i === at ? 'true' : undefined} />
         ))}
       </div>
-      <p className="book-hint">{shown.closed && at === 0 ? 'Click the book to open it' : 'Drag or click a page, or use ← →'}</p>
+      <p className="book-hint">Drag or click a page, or use ← →</p>
     </section>
   );
 }

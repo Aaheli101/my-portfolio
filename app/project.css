@@ -485,7 +485,6 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .book-bar button:hover:not(:disabled) { background: #1d1d1d; color: #efefef; }
 .book-bar button:disabled { opacity: .25; cursor: default; }
 .book-caption { display: flex; flex-direction: column; gap: 6px; min-width: min(420px, 56vw); text-align: center; color: #1d1d1d; }
-.book-caption strong { font-weight: 500; font-size: 18px; text-transform: uppercase; letter-spacing: .08em; }
 .book-caption span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .65; }
 .book-marks { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
 .book-marks button { width: 22px; height: 18px; padding: 0; border: 0; background: none; cursor: pointer; }
