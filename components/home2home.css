@@ -228,6 +228,10 @@
 .case .hh .hh-screens .carousel-slide img { width: 100%; height: auto; }
 @media (max-width: 860px) { .case .hh .hh-screens .carousel { margin-inline: -20px; } }
 
+/* reflection: two columns under the heading */
+.case .hh .hh-reflect > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 60px; margin-top: 28px; text-align: left; }
+@media (max-width: 860px) { .case .hh .hh-reflect > div { grid-template-columns: minmax(0, 1fr); } }
+
 /* narrow screens: one column, and type that stays readable */
 @container (max-width: 700px) {
   .case .hh .hh-cover { grid-template-columns: minmax(0, 1fr); }
