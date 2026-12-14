@@ -455,3 +455,10 @@ html .script-page { display: block; align-self: start; border: 1px solid #1d1d1d
 html .script-page img { display: block; width: 100%; height: auto; aspect-ratio: 595 / 842; }
 html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none; height: 0; min-height: 100%; }
 @media (max-width: 860px) { html .script-wrap { grid-template-columns: 1fr 1fr; gap: 12px; } html .script-wrap .script { grid-column: 1 / -1; height: 420px; min-height: 0; } }
+
+/* Mercy in Her Wounds: Process uses the full width, heading on top (not the right half only) */
+.case-03 .fr-body #process { grid-template-columns: minmax(0, 1fr); }
+.case-03 .fr-body #process > .label, .case-03 .fr-body #process > :not(.label) { grid-column: 1; grid-row: auto; }
+.case-03 .fr-body #process .step > div > .shot { max-width: 720px; }
+.case-03 .fr-body #process .versions { gap: 44px; }
+.case-03 .fr-body #process .version-shots { gap: 16px; }
