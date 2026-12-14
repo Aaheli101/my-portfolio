@@ -58,23 +58,20 @@ export default async function Project({ params }) {
         {project.script && (
           <>
             <h4>{project.script.title}</h4>
+            {project.script.pdf && <a className="video-link script-link" href={project.script.pdf} target="_blank" rel="noopener noreferrer">View script (PDF) ↗</a>}
+            {/* pages of the PDF on the left, the full text on the right */}
             <div className="script-wrap">
+              {project.script.previews?.map((src, i) => (
+                <a key={src} className="script-page" href={project.script.pdf} target="_blank" rel="noopener noreferrer" aria-label={`Open the script PDF (page ${i + 1} shown)`}>
+                  <img src={src} alt={`Page ${i + 1} of the ${project.script.title} script`} loading="lazy" />
+                </a>
+              ))}
               {/* long, so it scrolls inside its own box */}
               <div className="script" tabIndex={0} role="region" aria-label={`Script of ${project.script.title}`}>
                 {SCRIPTS[project.script.text].map((line, i) => (
                   <div key={i} className={line.startsWith('SCENE ') ? 'scene' : 'line'}>{line}</div>
                 ))}
               </div>
-              {project.script.pdf && (
-                <div className="script-pdf">
-                  <a className="video-link" href={project.script.pdf} target="_blank" rel="noopener noreferrer">View script (PDF) ↗</a>
-                  {project.script.preview && (
-                    <a className="script-page" href={project.script.pdf} target="_blank" rel="noopener noreferrer" aria-label="Open the script PDF">
-                      <img src={project.script.preview} alt={`First page of the ${project.script.title} script`} loading="lazy" />
-                    </a>
-                  )}
-                </div>
-              )}
             </div>
           </>
         )}

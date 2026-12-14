@@ -434,18 +434,8 @@ html .pill:is(:hover, :focus-visible) span { color: #efefef !important; }
 @media (max-width: 860px) { .swatches { grid-template-columns: 1fr; padding-right: 20px; } }
 
 /* script box with the first page of the PDF beside it, the link above that page */
-.script-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 24%); gap: 28px; align-items: start; }
-.script-wrap .script { margin: 0; }
-.script-pdf { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.script-pdf .video-link { margin-top: 0; }
-.script-page { display: block; width: 100%; border: 1px solid #1d1d1d33; }
-.script-page img { display: block; width: 100%; height: auto; }
-@media (max-width: 860px) { .script-wrap { grid-template-columns: 1fr; } .script-page { max-width: 320px; } }
 
 /* script box and PDF page take equal width and the same height (the box scrolls inside) */
-html .script-wrap { grid-template-columns: 1fr 1fr; align-items: stretch; }
-html .script-wrap .script { max-height: none; height: 0; min-height: 100%; box-sizing: border-box; }
-@media (max-width: 860px) { html .script-wrap { grid-template-columns: 1fr; } html .script-wrap .script { height: 460px; min-height: 0; } }
 
 /* Phool Mandi stills: plain endless banner, no background strip, no zoom; hovering only pauses it */
 html .carousel-bare { background: transparent !important; padding: 0 !important; }
@@ -460,15 +450,10 @@ html .fr-rows .fr-collage { display: grid; grid-template-columns: repeat(6, 1fr)
 .fr-collage a:hover img { transform: scale(1.04); }
 @media (max-width: 860px) { html .fr-rows .fr-collage { grid-template-columns: 1fr; margin: 0 -20px; } html .fr-collage a:nth-child(n) { grid-column: 1; } }
 
-/* the script block is narrower than the text column it sits in */
-html .script-wrap { width: 100%; max-width: 620px; margin-left: 0; margin-right: auto; gap: 20px; }
-html .script-wrap .script { font-size: 12px; padding: 16px 18px; }
-
-/* script block: the full width in two halves, one fixed height; the PDF page shows from its top */
-html .script-wrap { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 600px; gap: 32px; margin-top: 22px; }
-html .script-wrap .script { height: 100%; min-height: 0; font-size: 14px; padding: 22px 26px; }
-html .script-pdf { min-height: 0; align-items: stretch; }
-html .script-pdf .video-link { align-self: flex-start; }
-html .script-page { flex: 1; min-height: 0; overflow: hidden; background: #fff; }
-html .script-page img { height: 100%; object-fit: cover; object-position: top; }
-@media (max-width: 860px) { html .script-wrap { grid-template-columns: 1fr; grid-template-rows: 420px 480px; } }
+/* script block: two PDF pages, then the scrolling text, in three equal columns of one height */
+html .script-link { display: inline-block; margin-top: 16px; }
+html .script-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; margin-top: 14px; }
+html .script-page { display: block; align-self: start; border: 1px solid #1d1d1d33; background: #fff; }
+html .script-page img { display: block; width: 100%; height: auto; aspect-ratio: 595 / 842; }
+html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none; height: 0; min-height: 100%; }
+@media (max-width: 860px) { html .script-wrap { grid-template-columns: 1fr 1fr; gap: 12px; } html .script-wrap .script { grid-column: 1 / -1; height: 420px; min-height: 0; } }
