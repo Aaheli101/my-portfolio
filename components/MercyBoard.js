@@ -127,6 +127,7 @@ export default function MercyBoard({ stages }) {
 
       <section className="mb-row">
         <h2 className="label">Typography</h2>
+        <p className="mb-desc">Courier Prime evokes typed statements and case files while staying readable.</p>
         <div className="mb-type">
           <span className="mb-aa">Aa</span>
           <div>
@@ -141,6 +142,7 @@ export default function MercyBoard({ stages }) {
 
       <section className="mb-row">
         <h2 className="label">Colour palette</h2>
+        <p className="mb-desc">A near-black plum and soil palette builds a noir / night city atmosphere.</p>
         <div className="mb-swatches">
           {PALETTE.map((hex) => <span key={hex} className={isLight(hex) ? 'light' : undefined} style={{ background: hex }}>{hex}</span>)}
         </div>
