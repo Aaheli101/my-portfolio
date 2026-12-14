@@ -518,10 +518,7 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .mb-portrait { width: 100%; height: 100%; min-height: 260px; object-fit: cover; background: #302a2e; border: 1px solid rgba(163, 154, 148, .3); box-sizing: border-box; }
 .mb-court { aspect-ratio: 16 / 7; }
 .mb-cut { display: block; max-width: 520px; padding: 10px; }
-.mb-elements { grid-column: span 7; }
-.mb-type { grid-column: span 5; }
-.mb-palette { grid-column: 1 / -1; gap: 14px; }
-.mb-place { grid-column: span 4; position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.mb-card.mb-elements { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; grid-auto-flow: column; gap: 10px 24px; }
 .mb-scene { position: relative; overflow: hidden; container-type: inline-size; }
 .mb-bg { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .mb-figure { position: absolute; left: 59%; bottom: 20%; height: 44%; width: auto; }
@@ -554,22 +551,28 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .mb-bubble .mb-line { position: relative; }
 .mb-pointer { position: absolute; top: 16px; right: 100%; width: 14px; height: 24px; background: #a39a94; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
 .mb-pointer::after { content: ''; position: absolute; inset: 2px 0 2px 2px; background: #261f22; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
-.mb-type { gap: 10px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-.mb-aa { font-size: 76px; line-height: 1; }
-.mb-face { font-size: 20px; }
-.mb-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 6px; }
-.mb-swatches > span { display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; min-width: 0; }
-.mb-swatches i { height: 40px; margin-bottom: 4px; background: var(--c); border: 1px solid rgba(163, 154, 148, .45); }
-.mb-swatches small { font-size: 10px; color: #a39a94; }
-
+.case-03 .fr-body #process .mb-row { display: grid; grid-template-columns: minmax(150px, 22%) minmax(0, 1fr); gap: 16px; align-items: start; margin: 0; padding: 70px 0 0; color: #1d1d1d; }
+.case-03 .fr-body #process .mb-row .label { margin: 0; padding: 4px 0 0; font: 500 12px/1.5 'Azeret Mono', ui-monospace, 'Courier New', monospace; letter-spacing: 1.44px; text-transform: uppercase; color: #1d1d1d; }
+.mb-type { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding: 36px; border-radius: 10px; background: #141013; color: #e3d8c3; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.mb-type > div { display: flex; flex-direction: column; flex: 1 1 300px; min-width: 0; }
+.mb-aa { font-size: clamp(90px, 11vw, 170px); line-height: 1; }
+.mb-face { margin-bottom: 8px; font-size: 26px; }
+.mb-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.mb-swatches > span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 6px; color: #e3d8c3; font-size: clamp(11px, 1.2vw, 18px); text-transform: uppercase; }
+.mb-swatches > span.light { color: #141013; }
+.mb-places { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mb-place { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; }
+.mb-cabin { grid-column: 1 / -1; aspect-ratio: 1600 / 833; }
 .mb-window { position: absolute; left: 54.2%; top: 51%; width: 3.4%; height: auto; image-rendering: pixelated; }
-.mb-place figcaption { position: absolute; left: 8px; bottom: 8px; padding: 3px 9px; background: rgba(43, 35, 39, .9); border: 1px solid rgba(163, 154, 148, .55); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 
 @media (max-width: 1100px) {
-  .mb-earlier, .mb-now, .mb-elements, .mb-type { grid-column: 1 / -1; }
+  .mb-earlier, .mb-now { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
-  .mb-place { grid-column: 1 / -1; }
+  .mb-card.mb-elements, .case-03 .fr-body #process .mb-row, .mb-places { grid-template-columns: 1fr; }
+  .mb-card.mb-elements { grid-auto-flow: row; grid-template-rows: none; }
+  .mb-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mb-type { padding: 22px; font-size: 13px; }
   .mb-court { aspect-ratio: 4 / 3; }
   .mb-woman-row { grid-template-columns: 1fr; }
   .mb-early-note { font-size: 0; }
