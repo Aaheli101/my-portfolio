@@ -616,3 +616,10 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .case .fr-media .fr-book { margin: 0; padding: 0; }
 .case .fr-media .fr-book > .label { margin: 24px 0 18px; }
 .case .fr-media .dp-note { margin: 0 0 8px; max-width: 70ch; }
+
+.case .fr-media .fr-book > .label { display: block; width: 100%; text-align: center; }
+/* colour palette: heading and the reasons on the left, the squares on the right */
+.case .fr-media .dp-palette { grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 40px; }
+.case .fr-media .dp-palette .label { margin-bottom: 18px; }
+.case .fr-media .dp-palette .dp-note + .dp-note { margin-top: 1.1em; }
+@media (max-width: 900px) { .case .fr-media .dp-palette { grid-template-columns: minmax(0, 1fr); gap: 20px; } }

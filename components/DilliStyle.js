@@ -13,7 +13,7 @@ const PALETTE = [
 ];
 const DARK_TEXT = ['#fbd506', '#e1aa39', '#a8a29e', '#ffffff'];
 
-export default function DilliStyle({ note }) {
+export default function DilliStyle({ note, paletteNotes }) {
   return (
     <div className="dp">
       <section className="dp-row dp-stack">
@@ -25,8 +25,11 @@ export default function DilliStyle({ note }) {
           ))}
         </div>
       </section>
-      <section className="dp-row">
-        <h2 className="label">Colour palette</h2>
+      <section className="dp-row dp-palette">
+        <div>
+          <h2 className="label">Colour palette</h2>
+          {paletteNotes?.map((text) => <p key={text} className="dp-note">{text}</p>)}
+        </div>
         <div className="dp-swatches">
           {PALETTE.map((hex) => <span key={hex} style={{ background: hex, color: DARK_TEXT.includes(hex) ? '#1d1d1d' : '#efefef' }}>{hex}</span>)}
         </div>
