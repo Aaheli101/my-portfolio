@@ -12,8 +12,8 @@ import ToolIcons from '@/components/ToolIcons';
 import { PROJECTS, SIDE_QUESTS } from '@/lib/projects';
 
 const SERVICES = [
-  ['UI/UX Design', 'Describe this service in a sentence or two.'],
-  ['Brand Visual Design', 'Describe this service in a sentence or two.'],
+  ['UI/UX Design', 'User flows, wireframes and prototypes for apps and games that are easy to find your way around.'],
+  ['Brand Visual Design', 'Logos, colour, type and layouts that give a brand one clear voice, in print and on screen.'],
   ['Product Design', 'Tools I usually use', true], // true: wide card with the tool icons
 ];
 
@@ -83,7 +83,7 @@ export default function Home() {
         </section>
 
         <section className="works" id="works">
-          <h3 className="heading">RECENT WORKS</h3>
+          <h3 className="heading">SELECTED WORKS</h3>
           <div className="grid-3">
             {Object.entries(PROJECTS).map(([id, project]) => (
               <Link key={id} className={`project p-${id}`} href={`/projects/${id}`}>
