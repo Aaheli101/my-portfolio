@@ -212,7 +212,6 @@ export default function Home2Home() {
       <section className="hh-sheet hh-close">
         <Icon />
         <Wordmark tone="ink" />
-        <p>Thank you</p>
       </section>
     </div>
   );

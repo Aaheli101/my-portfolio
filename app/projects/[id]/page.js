@@ -386,6 +386,7 @@ export default async function Project({ params }) {
 
         {!project.noText && <main className="wide-body fr-body">{project.overviewAfterFirst ? restBody : <>{!project.noOverview && overview}{body}</>}</main>}
 
+        <div className="thank-you">Thank you</div>
         <div className="case-next">{upNext}</div>
       </div>
     );

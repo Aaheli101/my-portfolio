@@ -775,3 +775,5 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 /* long single paragraphs under a centred heading: even edges on both sides, last line centred */
 .case.fr:not(.case-04) .wide-body section:not(:has(> p + p)) > p { text-align: justify; text-align-last: center; }
 @media (max-width: 860px) { .case.fr:not(.case-04) .wide-body section:not(:has(> p + p)) > p { text-align: left; text-align-last: auto; } }
+/* the sign-off at the end of every project */
+.thank-you { padding: var(--sec, 110px) 20px; text-align: center; font-family: var(--display); font-weight: 700; font-size: clamp(40px, 4.7vw, 68px); line-height: 1; text-transform: uppercase; color: var(--muted); }
