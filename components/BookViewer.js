@@ -141,6 +141,8 @@ export default function BookViewer({ pages, dir, title }) {
     t.frame = requestAnimationFrame(tick);
   }, [paint, settle]);
 
+  // past the last spread, the next page is the contents again
+  const after = useCallback((i, by) => (by > 0 && i === pages.length - 1 ? 0 : i + by), [pages]);
   // way: which side the sheet comes from (1 forwards, -1 backwards)
   const go = useCallback(async (to, way = to > wanted.current ? 1 : -1) => {
     if (to < 0 || to >= pages.length || to === wanted.current) return;
@@ -157,8 +159,6 @@ export default function BookViewer({ pages, dir, title }) {
     }
     loadPages(after(to, 1), to - 1, to + 2);
   }, [pages, loadPages, settle, run, after]);
-  // past the last spread, the next page is the contents again
-  const after = useCallback((i, by) => (by > 0 && i === pages.length - 1 ? 0 : i + by), [pages]);
   const step = useCallback((by) => go(after(wanted.current, by), by), [go, after]);
 
   // size the canvas to its box, and draw the first picture
