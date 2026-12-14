@@ -29,6 +29,8 @@ export default function HomeEffects() {
       startGarden(document.getElementById('garden')),
       growFade(document.querySelector('.portfolio'), 220),
     ];
+    // no 3D cat (no WebGL): show the flat star in its place
+    if (!document.querySelector('.art-cat')) document.querySelector('.art-star')?.classList.add('art-show');
     return () => { window.removeEventListener('beforeunload', keepTop); history.scrollRestoration = 'auto'; stops.forEach((stop) => stop()); };
   }, []);
   return null;

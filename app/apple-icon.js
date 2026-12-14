@@ -10,7 +10,7 @@ export default async function AppleIcon() {
   const pixel = await readFile(path.join(process.cwd(), 'assets', 'fonts', 'Silkscreen-Bold.ttf'));
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000', color: '#ff2e9a', fontFamily: 'Silkscreen', fontSize: 130 }}>A</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000', color: '#efefef', fontFamily: 'Silkscreen', fontSize: 130 }}>A</div>
     ),
     { ...size, fonts: [{ name: 'Silkscreen', data: pixel, weight: 700, style: 'normal' }] },
   );

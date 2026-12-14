@@ -833,3 +833,5 @@ html .intro p.start-credit { position: absolute; left: var(--pad); bottom: clamp
 html .site-footer p.foot-credit { flex-basis: 100%; grid-column: 1 / -1; width: fit-content; max-width: 100%; margin-inline: auto; text-align: center; padding: 6px 12px; border-radius: 6px; background: #1d1d1d; color: #efefef; }
 /* phones: the scroll cue sits in the middle of that row, so the credit goes on the line below */
 @media (max-width: 860px) { html .intro p.start-credit { left: 18px; bottom: 18px; } }
+/* the stand-in star must not flash while the page is still loading */
+.intro-art svg.art-star:not(.art-show) { visibility: hidden; }
