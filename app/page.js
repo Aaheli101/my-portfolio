@@ -13,7 +13,7 @@ import { PROJECTS, SIDE_QUESTS } from '@/lib/projects';
 
 const SERVICES = [
   ['UI/UX Design', 'Thoughtful experiences, shaped around the people who use them.'],
-  ['Brand Visual Design', 'Considered identities with a clear and lasting point of view.'],
+  ['Brand Identity Design', 'Visually communicating and storytelling about a brand to the audience.'],
   ['Product Design', 'Tools I usually use', true], // true: wide card with the tool icons
 ];
 
