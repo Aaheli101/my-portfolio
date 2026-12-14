@@ -462,3 +462,8 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .case-03 .fr-body #process .step > div > .shot { max-width: 720px; }
 .case-03 .fr-body #process .versions { gap: 44px; }
 .case-03 .fr-body #process .version-shots { gap: 16px; }
+
+/* in-game UI screens under Exploration: three across, two on narrower screens */
+.case-03 .fr-body #process .ui-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
+@media (max-width: 860px) { .case-03 .fr-body #process .ui-shots { grid-template-columns: 1fr 1fr; gap: 8px; } }
+@media (max-width: 560px) { .case-03 .fr-body #process .ui-shots { grid-template-columns: 1fr; } }
