@@ -358,7 +358,7 @@ export default async function Project({ params }) {
           {project.videoHeading && <h2 className="label video-head">{project.videoHeading}</h2>}
           {first}
           {about(project.aboutFilm)}
-          {project.overviewAfterFirst && <div className="wide-body fr-body fr-inline">{overview}{backgroundSection}</div>}
+          {project.overviewAfterFirst && <div className="wide-body fr-body fr-inline">{overview}{project.backgroundText && backgroundSection}</div>}
           {project.carousel && (
             <section className="fr-carousel">
               <h2 className="label">{project.carousel.heading}</h2>
