@@ -789,3 +789,27 @@ body:has(.case-03) .case.fr .fr-body .download-link:hover, body:has(.case-03) .c
 @media (max-width: 860px) { .case.fr .wide-body #reflections:has(> p + p) { columns: 1; } }
 /* Home2Home thumbnail: the icon and name with two screens (home cards + Up next) */
 .thumb.thumb-04, .shot.thumb.thumb-04 { background: url(/images/home2home/thumb-v3.jpg) center / cover, #ffb618; border: 0; }
+/* Dooby's Care tone of voice (components/ToneOfVoice.js) */
+.case.fr .tone h3 { margin: 0; text-align: center; font-family: var(--body); font-size: 16px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.case.fr .tone :is(ul, li, h4) { margin: 0; padding: 0; list-style: none; }
+.tone-words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 100%; max-width: 1100px; justify-self: center; }
+.tone-words > div { padding: 24px 20px; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, .15); }
+.case.fr .tone-words h4 { margin-bottom: 18px; text-align: center; font-size: 16px; font-weight: 500; text-transform: uppercase; }
+.case.fr .tone-words ul { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.case.fr .tone-words li { width: min(100%, 220px); padding: 14px 8px; border-radius: 8px; text-align: center; font-size: 15px; text-transform: uppercase; }
+.case.fr .tone-is li { background: #b7d29f; color: #562e0a; }
+.case.fr .tone-not li { background: #913b23; color: #fffbf0; }
+.case.fr .tone-unsure li { background: #fffbf0; color: #913b23; box-shadow: inset 0 0 0 1px rgba(145, 59, 35, .25); }
+.case.fr .tone-scale { display: grid; gap: 14px; width: 100%; max-width: 1100px; justify-self: center; }
+.case.fr .tone-scale li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; align-items: center; gap: 24px; }
+.tone-scale li > span:not(.tone-line) { padding: 14px 8px; border-radius: 8px; background: #fffbf0; color: #562e0a; text-align: center; font-size: 15px; text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(86, 46, 10, .15); }
+.tone-line { position: relative; height: 2px; margin: 0 12px; background: #562e0a; }
+.tone-line i { position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: #913b23; transform: translate(-50%, -50%); }
+@media (max-width: 860px) {
+  .tone-words { gap: 8px; }
+  .tone-words > div { padding: 14px 6px; border-radius: 12px; }
+  .case.fr .tone-words h4, .case.fr .tone-words li { font-size: 11px; }
+  .case.fr .tone-scale li { grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 6px; }
+  .tone-scale li > span:not(.tone-line) { padding: 10px 2px; font-size: 11px; }
+  .tone-line i { width: 16px; height: 16px; }
+}

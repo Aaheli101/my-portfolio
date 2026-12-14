@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import BeforeAfter from '@/components/BeforeAfter';
 import BookViewer from '@/components/BookViewer';
 import BrandRules from '@/components/BrandRules';
+import ToneOfVoice from '@/components/ToneOfVoice';
 import DilliStyle from '@/components/DilliStyle';
 import MercyBoard from '@/components/MercyBoard';
 import Home2Home from '@/components/Home2Home';
@@ -312,6 +313,7 @@ export default async function Project({ params }) {
                 );
               }
               if (entry.rules) return <BrandRules key={r} />;
+              if (entry.tone) return <ToneOfVoice key={r} />;
               if (entry.swatches) {
                 const block = (c) => (
                   <div key={c.hex} className="swatch" style={{ background: c.hex, color: c.fg }}>
