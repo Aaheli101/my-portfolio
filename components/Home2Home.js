@@ -1,6 +1,7 @@
 // The Home2Home case study, built as real page elements (text, cards, swatches, steps).
 // Only the app screens, logo artwork and the user-flow chart are pictures (public/images/home2home),
 // cut from home2home-case-study-pages.pdf.
+import Carousel from './Carousel';
 import H2HWireframes from './H2HWireframes';
 import './home2home.css';
 
@@ -36,6 +37,10 @@ const PALETTE = [
   ['White', '#FFFFFF', '#121212'], ['Veg green', '#2E7D32', '#FFFFFF'], ['Non-veg red', '#A12622', '#FFFFFF'],
 ];
 const WEIGHTS = [['Regular', 400], ['Medium', 500], ['Semi Bold', 600], ['Bold', 700], ['Extra Bold', 800]];
+// every screen of the app, in order (public/images/home2home/screens)
+const SCREENS = [
+  'Opening screen', 'Location permission', 'Create your profile', 'Home', 'Categories', 'Tiffin services', 'Home chefs', 'Catering', 'Search', 'Filters', 'Kitchen page', 'Send enquiry', 'Choose your plan', 'Plan confirmed', 'My plan', 'Delivery tracking', 'Account', 'Choose your service', 'Your kitchen', 'Your listing',
+].map((name, i) => ({ src: `/images/home2home/screens/${String(i + 1).padStart(2, '0')}.webp`, alt: `Home2Home screen: ${name}` }));
 const FEATURES = [
   ['01', 'Find it.', 'Home chefs, tiffin services and caterers near you, with veg and non-veg clearly marked.', 'amber'],
   ['02', 'Subscribe. Pause.', 'Take a weekly or monthly plan, pause a meal when you are away, or cancel it yourself.', 'ink'],
@@ -205,8 +210,14 @@ export default function Home2Home() {
         <p className="hh-label">User flow</p>
         <h2>Two journeys, one app</h2>
         <a className="hh-flow" href={src('user-flow')} target="_blank" rel="noopener noreferrer" aria-label="Open the user flow chart at full size">
-          <img src={src('user-flow')} alt="User flow and vendor workflow chart" width="3960" height="1278" loading="lazy" />
+          <img src={src('user-flow')} alt="User flow and vendor workflow chart" width="3882" height="1050" loading="lazy" />
         </a>
+      </section>
+
+      <section className="hh-sheet hh-centred hh-screens">
+        <p className="hh-label">Screens</p>
+        <h2>The whole app</h2>
+        <Carousel plain bare images={SCREENS} label="All the app screens" />
       </section>
 
       <section className="hh-sheet hh-close">

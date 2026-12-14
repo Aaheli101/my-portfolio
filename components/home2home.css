@@ -221,6 +221,13 @@
 .wf-choice { padding-block: calc(13 * var(--p)); }
 .wf-drop { justify-content: flex-start; padding: calc(10 * var(--p)) calc(9 * var(--p)); border: calc(1 * var(--p)) dashed var(--mid); border-radius: calc(9 * var(--p)); }
 
+/* every screen, sliding past */
+.case .hh .hh-screens .carousel { margin: calc(40 * var(--u)) -48px 0; padding: 10px 0; }
+.case .hh .hh-screens .loop-track { animation-duration: 100s; }
+.case .hh .hh-screens .carousel-slide { flex: 0 0 max(190px, calc(300 * var(--u))); margin-right: max(16px, calc(36 * var(--u))); }
+.case .hh .hh-screens .carousel-slide img { width: 100%; height: auto; }
+@media (max-width: 860px) { .case .hh .hh-screens .carousel { margin-inline: -20px; } }
+
 /* narrow screens: one column, and type that stays readable */
 @container (max-width: 700px) {
   .case .hh .hh-cover { grid-template-columns: minmax(0, 1fr); }
