@@ -225,6 +225,7 @@ export default async function Project({ params }) {
         {project.rows ? (
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
+              if (entry.heading) return <h2 key={r} className="label fr-chapter">{entry.heading}</h2>;
               if (entry.carousel) {
                 return (
                   <section key={r} className="fr-carousel">
@@ -265,7 +266,7 @@ export default async function Project({ params }) {
                 <div key={r} className={`${row.length > 1 ? 'fr-pair fr-pair-auto' : 'fr-one'}${entry.join === true ? ' fr-join' : ''}`}>
                   {row.map((file) => (
                     <div key={file} className="shot still image">
-                      <img src={`/images/dooby/${file}`} alt={`${project.title} brand identity`} loading={r < 2 ? 'eager' : 'lazy'} />
+                      <img src={`${project.imageDir ?? '/images/dooby'}/${file}`} alt={project.imageDir ? `${project.title}, ${file.replace(/\.\w+$/, '').replace('-', ' ')}` : `${project.title} brand identity`} loading={r < 2 ? 'eager' : 'lazy'} />
                     </div>
                   ))}
                 </div>

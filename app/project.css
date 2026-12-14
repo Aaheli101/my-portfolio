@@ -451,3 +451,6 @@ html .script-wrap .script { max-height: none; height: 0; min-height: 100%; box-s
 html .carousel-bare { background: transparent !important; padding: 0 !important; }
 html .carousel-bare .carousel-slide { flex-basis: clamp(360px, 40vw, 720px); }
 html .carousel-bare .carousel-slide:hover { transform: none; }
+
+/* chapter heading between groups of spreads */
+html .fr-rows .fr-chapter { margin: 30px 0 -26px; }
