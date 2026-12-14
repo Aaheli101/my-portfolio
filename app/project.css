@@ -738,3 +738,6 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .case.fr:not(.case-04) .fr-media > #problem > :is(h4, .script-link) { display: block; text-align: center; }
 .case.fr:not(.case-04) .step > div > p { margin-inline: auto; max-width: 80ch; }
 .case.fr:not(.case-04) .fr-media > #problem > .script-link { margin: 16px auto 0; width: fit-content; } /* not a video link: no pull-up */
+/* one body text on every project: capitals, same size and line spacing */
+.case.fr .fr-head .fr-brief { font-size: 16px; font-weight: 400; line-height: 1.55; max-width: 720px; }
+.case.fr:not(.case-04) .fr-media .wide-body p, .case.fr:not(.case-04) .wide-body.fr-body p { font-size: 16px; line-height: 1.55; }
