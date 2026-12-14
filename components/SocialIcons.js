@@ -3,7 +3,7 @@ import { SOCIALS } from '@/lib/socials';
 // Resume has no icon, so it stays as text
 const ICONS = {
   LinkedIn: <path d="M3.5 3.5h17v17h-17zM8 10.5V17M8 7.2v.1M11.8 17v-6.5M11.8 13.2c0-3.4 5-3.6 5 0V17" />,
-  Behance: <path d="M2.5 5.5h5a3 3 0 0 1 0 6h-5zM2.5 11.5h5.5a3.5 3.5 0 0 1 0 7H2.5zM14 14.5h7.5a3.75 4 0 1 0-1 2.8M15 6.5h5.5" />,
+  Phone: <path d="M6.5 3.5h3l1.8 4.6-2.2 1.6a12 12 0 0 0 5.2 5.2l1.6-2.2 4.6 1.8v3a2 2 0 0 1-2 2C10.6 19.5 4.500 13.4 4.5 5.5a2 2 0 0 1 2-2z" />,
   Email: <path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" />,
 };
 
@@ -15,8 +15,9 @@ export default function SocialIcons({ className, onClick, names }) {
       {SOCIALS.filter(([name]) => !names || names.includes(name)).map(([name, href]) => (
         <li key={name}>
           {ICONS[name] ? (
-            <a href={href} onClick={onClick} aria-label={name} title={name} {...(/^https?:/.test(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
+            <a className={name === 'Phone' ? 'phone-link' : undefined} href={href} onClick={onClick} aria-label={name === 'Phone' ? `Call ${href.slice(-10)}` : name} title={name} {...(/^https?:/.test(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>
+              {name === 'Phone' && <span>{href.slice(-10)}</span>}
             </a>
           ) : (
             <a className="text-link" href={href} onClick={onClick}>{name}</a>

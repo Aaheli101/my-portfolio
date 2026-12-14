@@ -78,7 +78,7 @@ export default function Home() {
           <p>Currently a Communication Design student, learning to design digital experiences and to bring brand stories to life.</p>
           <div className="socials">
             {/* links are set in lib/socials.js */}
-            <SocialIcons className="socials-row" />
+            <SocialIcons className="socials-row" names={['Resume', 'LinkedIn', 'Email']} />
           </div>
         </section>
 
@@ -132,7 +132,7 @@ export default function Home() {
             <h3 className="heading">REACH ME</h3>
           </div>
           <div className="reach-body">
-            <SocialIcons className="reach-icons" names={['LinkedIn', 'Behance', 'Email']} />
+            <SocialIcons className="reach-icons" names={['LinkedIn', 'Phone', 'Email']} />
             <CatGame />
           </div>
         </section>
