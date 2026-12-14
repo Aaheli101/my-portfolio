@@ -792,24 +792,34 @@ body:has(.case-03) .case.fr .fr-body .download-link:hover, body:has(.case-03) .c
 /* Dooby's Care tone of voice (components/ToneOfVoice.js) */
 .case.fr .tone h3 { margin: 0; text-align: center; font-family: var(--body); font-size: 16px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 .case.fr .tone :is(ul, li, h4) { margin: 0; padding: 0; list-style: none; }
-.tone-words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 100%; max-width: 1100px; justify-self: center; }
-.tone-words > div { padding: 24px 20px; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, .15); }
+.tone-words { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); gap: 60px; justify-content: center; width: 100%; }
 .case.fr .tone-words h4 { margin-bottom: 18px; text-align: center; font-size: 16px; font-weight: 500; text-transform: uppercase; }
-.case.fr .tone-words ul { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.case.fr .tone-words li { width: min(100%, 220px); padding: 14px 8px; border-radius: 8px; text-align: center; font-size: 15px; text-transform: uppercase; }
+.case.fr .tone-words ul { display: flex; flex-direction: column; gap: 12px; }
+.case.fr .tone-words li { padding: 14px 8px; border-radius: 8px; text-align: center; font-size: 15px; text-transform: uppercase; }
 .case.fr .tone-is li { background: #b7d29f; color: #562e0a; }
 .case.fr .tone-not li { background: #913b23; color: #fffbf0; }
-.case.fr .tone-unsure li { background: #fffbf0; color: #913b23; box-shadow: inset 0 0 0 1px rgba(145, 59, 35, .25); }
-.case.fr .tone-scale { display: grid; gap: 14px; width: 100%; max-width: 1100px; justify-self: center; }
-.case.fr .tone-scale li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; align-items: center; gap: 24px; }
-.tone-scale li > span:not(.tone-line) { padding: 14px 8px; border-radius: 8px; background: #fffbf0; color: #562e0a; text-align: center; font-size: 15px; text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(86, 46, 10, .15); }
-.tone-line { position: relative; height: 2px; margin: 0 12px; background: #562e0a; }
-.tone-line i { position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: #913b23; transform: translate(-50%, -50%); }
+/* the spectrum as cards, a smaller version of the Home 2 Home feature cards */
+.case.fr .tone ul.tone-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 1200px; justify-self: center; }
+.case.fr .tone li.tone-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 270px; padding: 22px 20px 28px; border-radius: 20px; }
+.tone-num { font-family: var(--display); font-weight: 700; font-size: 64px; line-height: 1; }
+.tone-card img { position: absolute; top: 24px; right: 20px; width: 36px; height: auto; }
+.tone-ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 13px; font-weight: 500; text-transform: uppercase; }
+.tone-line { display: block; position: relative; height: 2px; margin: 18px 9px 0; background: currentColor; }
+.tone-line i { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: currentColor; transform: translate(-50%, -50%); }
+.case.fr .tone li.c1, .case.fr .tone li.c4 { background: #913b23; color: #fffbf0; }
+.case.fr .tone li.c2 { background: #562e0a; color: #b7d29f; }
+.case.fr .tone li.c3 { color: #562e0a; box-shadow: inset 0 0 0 1px rgba(86, 46, 10, .3); }
+.case.fr .tone li.c5 { background: #b7d29f; color: #562e0a; }
+/* the dog mark is drawn in black: tint it to suit each card */
+.tone-card.c1 img, .tone-card.c4 img { filter: invert(1); }
+.tone-card.c2 img { filter: invert(.82) sepia(.4) hue-rotate(45deg); }
+@media (max-width: 1100px) { .case.fr .tone ul.tone-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
-  .tone-words { gap: 8px; }
-  .tone-words > div { padding: 14px 6px; border-radius: 12px; }
-  .case.fr .tone-words h4, .case.fr .tone-words li { font-size: 11px; }
-  .case.fr .tone-scale li { grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 6px; }
-  .tone-scale li > span:not(.tone-line) { padding: 10px 2px; font-size: 11px; }
-  .tone-line i { width: 16px; height: 16px; }
+  .tone-words { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case.fr .tone-words h4, .case.fr .tone-words li { font-size: 12px; }
+  .case.fr .tone ul.tone-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .case.fr .tone li.tone-card { min-height: 200px; padding: 16px 12px 22px; border-radius: 12px; }
+  .tone-num { font-size: 44px; }
+  .tone-card img { top: 16px; right: 12px; width: 28px; }
+  .tone-ends { font-size: 11px; }
 }

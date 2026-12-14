@@ -215,7 +215,7 @@ export default async function Project({ params }) {
       <div id="up-next">
         {Object.entries(PROJECTS).filter(([other]) => other !== id).map(([other, next]) => (
           <Link key={other} className={`project p-${other}`} href={`/projects/${other}`}>
-            <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(1, 3).join(', ')} )</i></span></div>
+            <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(0, 2).join(', ')} )</i></span></div>
             <h4>{next.title}</h4>
             <Tags tags={next.tags} />
           </Link>
@@ -251,7 +251,7 @@ export default async function Project({ params }) {
               <div><dt>{project.yearLabel ?? 'Year'}</dt><dd>{project.year ?? 'Year'}</dd></div>
               {project.noDeliverables
                 ? <div><dt>Tools</dt><dd>{project.tools}</dd></div>
-                : <div><dt>Deliverables</dt><dd>{project.tags.slice(1).join(', ')}</dd></div>}
+                : <div><dt>Deliverables</dt><dd>{project.tags.join(', ')}</dd></div>}
               <div><dt>{project.roleLabel ?? 'Role'}</dt><dd>{project.role ?? 'Your role'}</dd></div>
               {project.team && <div><dt>Team</dt><dd>{project.team}</dd></div>}
               {project.tools && !project.noDeliverables && <div><dt>Tools</dt><dd>{project.tools}</dd></div>}
@@ -416,7 +416,7 @@ export default async function Project({ params }) {
               <p className="lead">{brief}</p>
             </div>
             <dl className="meta">
-              <div><dt>Category</dt><dd>{project.tags[1]}</dd></div>
+              <div><dt>Category</dt><dd>{project.tags[0]}</dd></div>
               <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
               <div><dt>Timeline</dt><dd>Start – end</dd></div>
               <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
@@ -459,7 +459,7 @@ export default async function Project({ params }) {
             <Tags tags={project.tags} />
 
             <dl className="meta">
-              <div><dt>Category</dt><dd>{project.tags[1]}</dd></div>
+              <div><dt>Category</dt><dd>{project.tags[0]}</dd></div>
               <div><dt>My role</dt><dd>{project.role ?? 'Your role'}</dd></div>
               <div><dt>Timeline</dt><dd>Start – end</dd></div>
               <div><dt>Team</dt><dd>{project.team ?? 'Who you worked with'}</dd></div>
@@ -539,7 +539,7 @@ export default async function Project({ params }) {
             <div id="up-next">
               {Object.entries(PROJECTS).filter(([other]) => other !== id).map(([other, next]) => (
                 <Link key={other} className={`project p-${other}`} href={`/projects/${other}`}>
-                  <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(1, 3).join(', ')} )</i></span></div>
+                  <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(0, 2).join(', ')} )</i></span></div>
                   <h4>{next.title}</h4>
                   <Tags tags={next.tags} />
                 </Link>

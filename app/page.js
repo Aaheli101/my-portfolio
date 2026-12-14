@@ -89,7 +89,7 @@ export default function Home() {
               <Link key={id} className={`project p-${id}`} href={`/projects/${id}`}>
                 <h4 className={`t-${id}`}>{project.title}</h4>
                 <Tags tags={project.tags} />
-                <div className={`thumb thumb-${id}`}><span className="thumb-bar"><b>{project.title}</b><i>( {project.tags.slice(1, 3).join(', ')} )</i></span></div>
+                <div className={`thumb thumb-${id}`}><span className="thumb-bar"><b>{project.title}</b><i>( {project.tags.slice(0, 2).join(', ')} )</i></span></div>
               </Link>
             ))}
           </div>

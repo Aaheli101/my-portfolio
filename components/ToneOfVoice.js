@@ -1,9 +1,8 @@
 /* Dooby's Care tone of voice: what the brand is and is not, and where it sits between pairs of words. */
 
 const WORDS = [
-  ['is', 'Is', ['Reliable', 'Calm', 'Innocent', 'Fun', 'Subtle']],
-  ['not', 'Is not', ['Loud', 'Energetic', 'Serious', 'Aggressive']],
-  ['unsure', 'Not sure', ['Quiet', 'Laidback', 'Simple']],
+  ['is', 'It is', ['Reliable', 'Calm', 'Innocent', 'Fun', 'Subtle']],
+  ['not', 'It is not', ['Loud', 'Energetic', 'Serious', 'Aggressive']],
 ];
 // left word, right word, where the dot sits (0 = left, 100 = right)
 const SPECTRUM = [
@@ -28,12 +27,15 @@ export default function ToneOfVoice() {
         ))}
       </div>
       <h3>Brand personality spectrum</h3>
-      <ul className="tone-scale">
-        {SPECTRUM.map(([left, right, at]) => (
-          <li key={left} aria-label={`Between ${left} and ${right}: nearer ${at > 50 ? right : left}`}>
-            <span>{left}</span>
-            <span className="tone-line"><i style={{ left: `${at}%` }} /></span>
-            <span>{right}</span>
+      <ul className="tone-cards">
+        {SPECTRUM.map(([left, right, at], i) => (
+          <li key={left} className={`tone-card c${i + 1}`} aria-label={`Between ${left} and ${right}: nearer ${at > 50 ? right : left}`}>
+            <span className="tone-num">{String(i + 1).padStart(2, '0')}</span>
+            <img src="/images/dooby/logo-dog.png" alt="" />
+            <div>
+              <span className="tone-ends"><span>{left}</span><span>{right}</span></span>
+              <span className="tone-line"><i style={{ left: `${at}%` }} /></span>
+            </div>
           </li>
         ))}
       </ul>

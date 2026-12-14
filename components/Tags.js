@@ -1,7 +1,7 @@
 export default function Tags({ tags }) {
   return (
     <ul className="tags">
-      {tags.map((tag, i) => <li key={i} className={i ? undefined : 'status'}>{tag}</li>)}
+      {tags.map((tag) => <li key={tag}>{tag}</li>)}
     </ul>
   );
 }
