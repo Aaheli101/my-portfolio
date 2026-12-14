@@ -771,3 +771,6 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
   .avoid path { stroke-width: 2; }
   .case.fr .brand-rules figcaption { font-size: 12px; margin-top: 8px; }
 }
+/* long single paragraphs under a centred heading: even edges on both sides, last line centred */
+.case.fr:not(.case-04) .wide-body section:not(:has(> p + p)) > p { text-align: justify; text-align-last: center; }
+@media (max-width: 860px) { .case.fr:not(.case-04) .wide-body section:not(:has(> p + p)) > p { text-align: left; text-align-last: auto; } }
