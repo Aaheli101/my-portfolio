@@ -94,7 +94,7 @@ export default async function Project({ params }) {
       {!project.hideProcess && <section id="process">
         <h2 className="label">Process</h2>
         {!project.emptyProcess && <>
-        <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p>{!project.researchText && <div className="shot sample-wire">Image</div>}</div></div>
+        {!project.hideResearch && <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p>{!project.researchText && <div className="shot sample-wire">Image</div>}</div></div>}
         {/* top-to-bottom charts, between Research and Exploration; a click opens one at full size */}
         {project.flows?.map(([name, file, width, height]) => {
           const src = `/images/mercy-flow/${file}.webp`;
@@ -107,7 +107,7 @@ export default async function Project({ params }) {
             </div>
           );
         })}
-        <div className="step"><b>02</b><div><h4>Exploration</h4>
+        <div className="step"><b>{project.hideResearch ? '01' : '02'}</b><div><h4>Exploration</h4>
           {project.characters ? <h5 className="explore-title">Interface explorations</h5> : <p>The directions you tried.</p>}
           {project.uiScreens
             ? <div className="version-shots ui-shots">
