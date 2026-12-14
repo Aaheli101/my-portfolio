@@ -5,7 +5,7 @@ const WORDS = [
   ['not', 'It is not', ['Loud', 'Energetic', 'Serious', 'Aggressive']],
 ];
 // what the brand leans towards, pair by pair
-const LEANS = ['Calm', 'Quiet', 'Simple', 'Laidback', 'Expensive'];
+const LEANS = ['Calm', 'Quiet', 'Simple', 'Laidback'];
 
 export default function ToneOfVoice() {
   return (
