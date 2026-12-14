@@ -1,6 +1,7 @@
 // The Home2Home case study, built as real page elements (text, cards, swatches, steps).
 // Only the app screens, logo artwork and the user-flow chart are pictures (public/images/home2home),
 // cut from home2home-case-study-pages.pdf.
+import H2HWireframes from './H2HWireframes';
 import './home2home.css';
 
 const src = (name) => `/images/home2home/${name}.webp`;
@@ -11,14 +12,18 @@ const Phone = ({ name, alt, width = 654, height = 1412, className = '' }) => (
 const Icon = ({ className = '' }) => <img className={`hh-icon ${className}`} src={src('icon')} alt="" width="510" height="510" loading="lazy" />;
 const Wordmark = ({ tone }) => <img className="hh-wordmark" src={src(`wordmark-${tone}`)} alt="Home 2 Home. From a home, to a home." width="1800" height="294" loading="lazy" />;
 
+const TABS = [
+  ['Home', <path key="p" fill="currentColor" d="M12 3 3.5 10.2V20a1 1 0 0 0 1 1H9v-6h6v6h4.5a1 1 0 0 0 1-1v-9.8Z" />],
+  ['Categories', <g key="p" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="7" cy="7" r="3.2" /><circle cx="17" cy="7" r="3.2" /><circle cx="7" cy="17" r="3.2" /><circle cx="17" cy="17" r="3.2" /></g>],
+  ['Account', <g key="p" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" /></g>],
+];
 const STEPS = [
   ['Study', 'Looking at how food and tiffin apps work'],
   ['User flow', 'Mapping the customer and vendor journeys'],
   ['Wireframes', 'Greyscale screens for every step'],
-  ['Branding', 'Logo, colour and type'],
   ['Prototype', 'A clickable Figma prototype'],
+  ['Branding', 'Logo, colour and type'],
 ];
-const WIRES = ['splash', 'home screen', 'catering list', 'filters', 'kitchen page', 'choose your plan', 'my plan', 'delivery tracking', 'choose service', 'your kitchen'];
 const PALETTE = [
   ['Amber Flame', '#FFB618', '#121212'], ['Ink', '#121212', '#FFFFFF'], ['Soft amber', '#FFF1CF', '#121212'],
   ['White', '#FFFFFF', '#121212'], ['Veg green', '#2E7D32', '#FFFFFF'], ['Non-veg red', '#A12622', '#FFFFFF'],
@@ -56,15 +61,17 @@ export default function Home2Home() {
       </section>
 
       <section className="hh-sheet hh-tiles white">
-        <div className="hh-tile off t-bowl"><img src={src('bowl')} alt="" width="618" height="591" loading="lazy" /></div>
         <div className="hh-tile amber t-icon"><Icon /></div>
         <ul className="hh-tile off t-status" aria-label="Order status labels">
           <li className="soft">Cooked</li><li className="solid">On the way</li><li className="done">Delivered</li><li className="paused">Paused</li>
         </ul>
         <div className="hh-tile amber t-phone"><Phone name="home" alt="" width={802} height={1732} /></div>
         <div className="hh-tile ink t-word"><Wordmark tone="white" /></div>
-        <ul className="hh-tile off t-nav" aria-label="Bottom navigation"><li className="on">Home</li><li>Categories</li><li>Account</li></ul>
-        <div className="hh-tile ink t-pause"><p>Pause a meal in one tap.</p><img src={src('bowl')} alt="" width="618" height="591" loading="lazy" /></div>
+        <ul className="hh-tile off t-nav" aria-label="Bottom navigation">
+          {TABS.map(([name, path], i) => (
+            <li key={name} className={i ? undefined : 'on'}><svg viewBox="0 0 24 24" aria-hidden="true">{path}</svg>{name}</li>
+          ))}
+        </ul>
       </section>
 
       <section className="hh-sheet hh-hero off">
@@ -103,9 +110,7 @@ export default function Home2Home() {
         <p className="hh-label">Wireframes</p>
         <h2>Planned in greyscale first</h2>
         <p className="hh-sub">Layout and steps were worked out with simple shapes before any colour or photos.</p>
-        <div className="hh-wires">
-          {WIRES.map((what, i) => <img key={what} src={src(`wire-${i + 1}`)} alt={`Wireframe: ${what}`} width="440" height="908" loading="lazy" />)}
-        </div>
+        <H2HWireframes />
       </section>
 
       <section className="hh-sheet hh-type white">
