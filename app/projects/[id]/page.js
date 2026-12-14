@@ -322,6 +322,7 @@ export default async function Project({ params }) {
                 return (
                   <section key={r} className="fr-labelled">
                     <h2 className="label">{entry.label}</h2>
+                    {entry.text && <p className="why">{entry.text}</p>}
                     <div className="swatches">
                       {entry.swatches.map((c, i) => Array.isArray(c) ? <div key={i} className="swatch-stack">{c.map(block)}</div> : block(c))}
                     </div>
@@ -332,6 +333,7 @@ export default async function Project({ params }) {
                 return (
                   <section key={r} className="fr-labelled">
                     <h2 className="label">{entry.label}</h2>
+                    {entry.text && <p className="why">{entry.text}</p>}
                     {(() => {
                       const shots = entry.files.map((file) => (
                         <div key={file} className="shot still image">
