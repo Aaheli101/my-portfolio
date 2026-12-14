@@ -584,3 +584,27 @@ body:has(.case-03) .case-03 :is(.shot, .shot-wire, .sample-wire):not(:has(img, v
 body:has(.case-03) .case-03 video { background: #141013; }
 body:has(.case-03) .case-03 .shot:not(:has(img, video, iframe)), body:has(.case-03) .case-03 .thumb { background-color: #262626 !important; }
 body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
+
+/* Project overview placed between the media blocks: the page padding is already there */
+.case .fr-media .fr-body.fr-inline { padding: 0; }
+.case .fr-media .fr-inline section { padding-top: 30px; }
+
+/* Publication Design: type and colour, heading on the left, the block against the right edge (components/DilliStyle.js) */
+.dp { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 70px; padding-top: 20px; }
+.fr-media.fr-rows { grid-template-columns: minmax(0, 1fr); }
+.dp-fonts figure, .dp-fonts figure > span, .dp-swatches > span { min-width: 0; }
+.case .fr-media .dp-row { display: grid; grid-template-columns: minmax(150px, 22%) minmax(0, 1fr); gap: 16px; align-items: start; margin: 0; padding: 0; }
+.case .fr-media .dp-row .label { margin: 0; padding: 4px 0 0; }
+.dp-fonts, .dp-swatches { justify-self: end; width: 100%; max-width: 640px; display: grid; gap: 10px; }
+.dp-fonts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.dp-fonts figure { margin: 0; }
+.dp-fonts figure > span { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; box-sizing: border-box; padding: 24px; border-radius: 8px; background: #fff; }
+.dp-fonts img { display: block; max-width: 100%; max-height: 100%; }
+.dp-fonts figcaption { margin: 8px 0 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.dp-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dp-swatches > span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 6px; font-size: 12px; text-transform: uppercase; }
+@media (max-width: 700px) {
+  .case .fr-media .dp-row { grid-template-columns: 1fr; }
+  .dp-swatches { gap: 6px; }
+  .dp-swatches > span { font-size: 9px; }
+}

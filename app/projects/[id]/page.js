@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BeforeAfter from '@/components/BeforeAfter';
 import BookViewer from '@/components/BookViewer';
+import DilliStyle from '@/components/DilliStyle';
 import MercyBoard from '@/components/MercyBoard';
 import Brand from '@/components/Brand';
 import CaseEffects from '@/components/CaseEffects';
@@ -235,6 +236,8 @@ export default async function Project({ params }) {
         {project.rows ? (
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
+              if (entry.overview) return <div key={r} className="wide-body fr-body fr-inline">{overview}</div>;
+              if (entry.style) return <DilliStyle key={r} />;
               if (entry.book) return <BookViewer key={r} pages={entry.book} dir={project.imageDir} title={project.title} />;
               if (entry.video) {
                 return (
@@ -309,6 +312,7 @@ export default async function Project({ params }) {
         <div className="fr-media">
           {project.videoHeading && <h2 className="label video-head">{project.videoHeading}</h2>}
           {first}
+          {project.overviewAfterFirst && <div className="wide-body fr-body fr-inline">{overview}{backgroundSection}</div>}
           {project.carousel && (
             <section className="fr-carousel">
               <h2 className="label">{project.carousel.heading}</h2>
@@ -333,7 +337,7 @@ export default async function Project({ params }) {
         </div>
         )}
 
-        {!project.noText && <main className="wide-body fr-body">{overview}{body}</main>}
+        {!project.noText && <main className="wide-body fr-body">{project.overviewAfterFirst ? restBody : <>{overview}{body}</>}</main>}
 
         <div className="case-next">{upNext}</div>
       </div>
