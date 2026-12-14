@@ -600,7 +600,7 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 /* typography takes the whole width, its heading above the four upright cards */
 .case .fr-media .dp-stack { grid-template-columns: minmax(0, 1fr); }
 .dp-stack .dp-fonts { max-width: none; } /* smaller cards, spread evenly from one edge to the other */
-@media (min-width: 901px) { .dp-stack .dp-fonts { grid-template-columns: repeat(4, minmax(0, 290px)); justify-content: space-between; } }
+@media (min-width: 901px) { .dp-stack .dp-fonts { grid-template-columns: repeat(4, minmax(0, 320px)); justify-content: space-between; } }
 @media (max-width: 900px) { .dp-fonts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dp-fonts img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .dp-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -635,3 +635,5 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 @media (max-width: 860px) {
   .case .fr-head .fr-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
 }
+/* bigger colour squares, same two rows of five */
+@media (min-width: 901px) { .case .fr-media .dp-palette { grid-template-columns: minmax(0, 1fr) minmax(0, 780px); } .dp-palette .dp-swatches { max-width: 780px; gap: 12px; } .dp-palette .dp-swatches > span { font-size: 14px; } }

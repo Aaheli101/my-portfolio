@@ -28,7 +28,7 @@ export default function DilliStyle({ note, paletteNotes }) {
         {note && <p className="dp-note">{note}</p>}
         <div className="dp-fonts">
           {FONTS.map(([file, name]) => (
-            <img key={file} src={`/images/publication/type/${file}.webp`} width="640" height="1180" alt={`${name}: Aa, upper and lower case letters and numbers`} loading="lazy" />
+            <img key={file} src={`/images/publication/type/${file}.webp`} width="900" height="900" alt={`${name}: Aa, upper and lower case letters and numbers`} loading="lazy" />
           ))}
         </div>
       </section>
