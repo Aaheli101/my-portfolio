@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BeforeAfter from '@/components/BeforeAfter';
 import BookViewer from '@/components/BookViewer';
+import MercyBoard from '@/components/MercyBoard';
 import Brand from '@/components/Brand';
 import CaseEffects from '@/components/CaseEffects';
 import Carousel from '@/components/Carousel';
@@ -122,24 +123,7 @@ export default async function Project({ params }) {
           )}
           {project.characters && <>
             <h5 className="explore-title">Character explorations</h5>
-            {project.characters.map(([stage, people]) => (
-              <div className="char-stage" key={stage}>
-                <p className="char-stage-name">{stage}</p>
-                {people.map(({ key, main, name, note, variations }) => (
-                  <div className="char" key={key}>
-                    <figure className="char-main">
-                      <img src={`/images/mercy-chars/${main ?? key}.webp`} alt={name} loading="lazy" />
-                      <figcaption><b>{name}</b>{note}</figcaption>
-                    </figure>
-                    <ul className="char-variations">
-                      {variations.map((v) => (
-                        <li key={v}><img src={`/images/mercy-chars/${key}-${v}.webp`} alt={`${name}, ${v}`} loading="lazy" /><span>{v}</span></li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            ))}
+            <MercyBoard stages={project.characters} />
           </>}</div></div>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p>
           {!project.versions && <div className="shot thumb-01">Image</div>}</div></div>
