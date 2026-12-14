@@ -26,7 +26,7 @@ const FILTERS = [
 ];
 const STEPS = [
   ['Study', 'Looking at how food and tiffin apps work'],
-  ['User flow', 'Mapping the customer and vendor journeys'],
+  ['User flow', 'Mapping the customer and seller journeys'],
   ['Wireframes', 'Greyscale screens for every step'],
   ['Prototype', 'A clickable Figma prototype'],
   ['Branding', 'Logo, colour and type'],
@@ -49,7 +49,6 @@ export default function Home2Home() {
         <div className="hh-cover-text">
           <Icon />
           <Wordmark tone="ink" />
-          <p>A food app for home chefs, tiffin services and caterers.</p>
           <p className="hh-kicker">UI/UX CASE STUDY</p>
         </div>
         <div className="hh-cover-phones">
@@ -193,11 +192,11 @@ export default function Home2Home() {
 
       <section className="hh-sheet hh-centred">
         <p className="hh-label">For cooks and caterers</p>
-        <h2>Become a vendor in the same app</h2>
+        <h2>Become a seller in the same app</h2>
         <p className="hh-sub">Choose a service, verify your phone, add your kitchen and menu, and go live after checks.</p>
         <div className="hh-trio">
-          <Phone name="vendor-1" alt="Vendor sign-up: choose a service" />
-          <Phone name="vendor-2" alt="Vendor sign-up: your kitchen" />
+          <Phone name="vendor-1" alt="Seller sign-up: choose a service" />
+          <Phone name="vendor-2" alt="Seller sign-up: your kitchen" />
           <Phone name="vendor-3" alt="A kitchen’s page with menu and prices" />
         </div>
       </section>
