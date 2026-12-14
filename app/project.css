@@ -609,3 +609,6 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
   .dp-swatches { gap: 6px; }
   .dp-swatches > span { font-size: 9px; }
 }
+
+/* several paragraphs in Project overview */
+#overview p + p { margin-top: 1.1em; }

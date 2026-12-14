@@ -155,7 +155,7 @@ export default async function Project({ params }) {
   const overview = (
     <section id="overview">
       <h2 className="label">Project overview</h2>
-      <p>{project.overviewText ?? 'Describe what the game is, who it is for and what you set out to make.'}</p>
+      {[project.overviewText ?? 'Describe what the game is, who it is for and what you set out to make.'].flat().map((text) => <p key={text}>{text}</p>)}
     </section>
   );
   const body = <>{backgroundSection}{restBody}</>;
