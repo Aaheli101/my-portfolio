@@ -16,11 +16,11 @@ const DARK_TEXT = ['#fbd506', '#e1aa39', '#a8a29e', '#ffffff'];
 export default function DilliStyle() {
   return (
     <div className="dp">
-      <section className="dp-row">
+      <section className="dp-row dp-stack">
         <h2 className="label">Typography</h2>
         <div className="dp-fonts">
           {FONTS.map(([file, name]) => (
-            <img key={file} src={`/images/publication/type/${file}.webp`} width="1280" height="500" alt={`${name}: Aa, upper and lower case letters and numbers`} loading="lazy" />
+            <img key={file} src={`/images/publication/type/${file}.webp`} width="640" height="1180" alt={`${name}: Aa, upper and lower case letters and numbers`} loading="lazy" />
           ))}
         </div>
       </section>

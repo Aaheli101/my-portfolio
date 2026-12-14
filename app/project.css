@@ -596,7 +596,11 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .case .fr-media .dp-row { display: grid; grid-template-columns: minmax(150px, 22%) minmax(0, 1fr); gap: 16px; align-items: start; margin: 0; padding: 0; }
 .case .fr-media .dp-row .label { margin: 0; padding: 4px 0 0; }
 .dp-fonts, .dp-swatches { justify-self: end; width: 100%; max-width: 640px; display: grid; gap: 10px; }
-.dp-fonts { grid-template-columns: minmax(0, 1fr); }
+.dp-fonts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+/* typography takes the whole width, its heading above the four upright cards */
+.case .fr-media .dp-stack { grid-template-columns: minmax(0, 1fr); }
+.dp-stack .dp-fonts { max-width: none; }
+@media (max-width: 900px) { .dp-fonts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dp-fonts img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .dp-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .dp-swatches > span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 6px; font-size: 12px; text-transform: uppercase; }

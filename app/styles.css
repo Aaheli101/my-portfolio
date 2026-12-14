@@ -685,3 +685,6 @@ a.back:hover, a.back:focus-visible { background: #838383; border-color: #838383;
 
 /* a chip that goes back (not somewhere new) has no arrow */
 .chip.no-arrow::after { display: none; }
+
+/* Dilli Personified thumbnail: the back cover and front cover side by side */
+.thumb.thumb-01, .shot.thumb.thumb-01 { background: url(/images/publication/thumb.webp) center / cover; border: 0; }
