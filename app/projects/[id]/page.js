@@ -327,11 +327,14 @@ export default async function Project({ params }) {
                 return (
                   <section key={r} className="fr-labelled">
                     <h2 className="label">{entry.label}</h2>
-                    {entry.files.map((file) => (
-                      <div key={file} className="shot still image">
-                        <img src={`/images/dooby/${file}`} alt={`${project.title}: ${entry.label}`} loading="lazy" />
-                      </div>
-                    ))}
+                    {(() => {
+                      const shots = entry.files.map((file) => (
+                        <div key={file} className="shot still image">
+                          <img src={`/images/dooby/${file}`} alt={`${project.title}: ${entry.label}`} loading="lazy" />
+                        </div>
+                      ));
+                      return entry.grid ? <div className="fr-pair">{shots}</div> : shots;
+                    })()}
                   </section>
                 );
               }
