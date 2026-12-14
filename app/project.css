@@ -492,3 +492,17 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .book-marks button.first:not(:first-child) { margin-left: 14px; }
 .book-marks button.on::before { opacity: 1; height: 3px; }
 .book-hint { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; opacity: .55; }
+
+/* Mercy exploration: sub-headings, then character art before and after */
+.case-03 .fr-body #process .explore-title { margin: 18px 0 0; font-size: 18px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.case-03 .fr-body #process .char-stage { margin-top: 26px; }
+.case-03 .fr-body #process .char-stage-name { max-width: none; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #1d1d1d; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; }
+.char { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; margin-bottom: 30px; }
+.char-main { margin: 0; }
+.char img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #302a2e; border-radius: 6px; }
+.char-main figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 13px; line-height: 1.5; }
+.char-main figcaption b { font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.case-03 .fr-body #process .char-variations { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.char-variations span { display: block; margin-top: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; text-align: center; opacity: .7; }
+@media (max-width: 860px) { .char { grid-template-columns: 1fr; } .case-03 .fr-body #process .char-variations { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+

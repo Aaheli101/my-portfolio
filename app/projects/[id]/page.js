@@ -93,7 +93,8 @@ export default async function Project({ params }) {
         <h2 className="label">Process</h2>
         {!project.emptyProcess && <>
         <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
-        <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p>
+        <div className="step"><b>02</b><div><h4>Exploration</h4>
+          {project.characters ? <h5 className="explore-title">Interface explorations</h5> : <p>The directions you tried.</p>}
           {project.uiScreens
             ? <div className="version-shots ui-shots">
                 {project.uiScreens.map((what, i) => (
@@ -118,7 +119,28 @@ export default async function Project({ params }) {
                 </li>
               ))}
             </ol>
-          )}</div></div>
+          )}
+          {project.characters && <>
+            <h5 className="explore-title">Character explorations</h5>
+            {project.characters.map(([stage, people]) => (
+              <div className="char-stage" key={stage}>
+                <p className="char-stage-name">{stage}</p>
+                {people.map(({ key, main, name, note, variations }) => (
+                  <div className="char" key={key}>
+                    <figure className="char-main">
+                      <img src={`/images/mercy-chars/${main ?? key}.webp`} alt={name} loading="lazy" />
+                      <figcaption><b>{name}</b>{note}</figcaption>
+                    </figure>
+                    <ul className="char-variations">
+                      {variations.map((v) => (
+                        <li key={v}><img src={`/images/mercy-chars/${key}-${v}.webp`} alt={`${name}, ${v}`} loading="lazy" /><span>{v}</span></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </>}</div></div>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p>
           {!project.versions && <div className="shot thumb-01">Image</div>}</div></div>
         <div className="step"><b>04</b><div><h4>Testing</h4>
