@@ -818,6 +818,6 @@ body:has(.case-03) .case.fr .fr-body .download-link:hover, body:has(.case-03) .c
 /* why the fonts and colours were chosen */
 .case.fr .fr-labelled > .why { justify-self: center; max-width: 80ch; margin: -12px 0 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--muted); }
 /* About page: the photo in text characters, straight on the page */
-.about-body { grid-template-columns: minmax(0, 1fr) minmax(260px, 500px); }
+.about-body { grid-template-columns: minmax(0, 1fr) minmax(260px, 580px); }
 .about-body img.about-ascii { height: auto; background: none; border-radius: 0; object-fit: contain; }
-@media (max-width: 860px) { .about-body { grid-template-columns: 1fr; } .about-body img.about-ascii { max-width: 500px; } }
+@media (max-width: 860px) { .about-body { grid-template-columns: 1fr; } .about-body img.about-ascii { max-width: 560px; } }
