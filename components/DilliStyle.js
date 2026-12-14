@@ -33,12 +33,12 @@ export default function DilliStyle({ note, paletteNotes }) {
         </div>
       </section>
       <section className="dp-row dp-palette">
-        <div>
-          <h2 className="label">Colour palette</h2>
-          {paletteNotes?.map((text) => <p key={text} className="dp-note">{highlight(text)}</p>)}
-        </div>
+        <h2 className="label">Colour palette</h2>
         <div className="dp-swatches">
           {PALETTE.map((hex) => <span key={hex} style={{ background: hex, color: DARK_TEXT.includes(hex) ? '#1d1d1d' : '#efefef' }}>{hex}</span>)}
+        </div>
+        <div className="dp-reasons">
+          {paletteNotes?.map((text) => <p key={text} className="dp-note">{highlight(text)}</p>)}
         </div>
       </section>
     </div>
