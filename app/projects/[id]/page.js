@@ -228,7 +228,7 @@ export default async function Project({ params }) {
               if (entry.video) {
                 return (
                   <div key={r} className="fr-one">
-                    <div className="shot still image"><video src={entry.video} autoPlay muted loop controls playsInline preload="metadata" aria-label={`${project.title} showreel`} /></div>
+                    <div className="shot still image"><video src={entry.video} autoPlay muted loop playsInline preload="metadata" aria-label={`${project.title} showreel`} /></div>
                   </div>
                 );
               }
