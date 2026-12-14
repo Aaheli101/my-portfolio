@@ -10,10 +10,10 @@ const CHARS = '/images/mercy-chars';
 const NAME_COLOURS = { arman: '#8aaca6', samir: '#aeb8c6', red: '#c9bfb0' };
 // from the colour palette page of the Figma file, each colour once
 const PALETTE = [
-  '#141013', '#2b2327', '#e3d8c3', '#a39a94', '#b3322a',
-  '#8aaca6', '#aeb8c6', '#cd8d7e', '#c9bfb0', '#af979f',
   '#0b0c13', '#12121a', '#1b1920', '#222028', '#2f2225',
   '#362a2f', '#473434', '#604138', '#985a39', '#d79255',
+  '#141013', '#2b2327', '#e3d8c3', '#a39a94', '#b3322a',
+  '#8aaca6', '#aeb8c6', '#cd8d7e', '#c9bfb0', '#af979f',
 ];
 const BACKGROUNDS = [
   ['cabin', 'Main menu: a cabin in the woods, a woman’s silhouette in the lit window'],
