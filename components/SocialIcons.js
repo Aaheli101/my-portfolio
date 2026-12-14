@@ -14,10 +14,14 @@ export default function SocialIcons({ className, onClick, names }) {
     <ul className={className}>
       {SOCIALS.filter(([name]) => !names || names.includes(name)).map(([name, href]) => (
         <li key={name}>
-          {ICONS[name] ? (
-            <a className={name === 'Phone' ? 'phone-link' : undefined} href={href} onClick={onClick} aria-label={name === 'Phone' ? `Call ${href.slice(-10)}` : name} title={name} {...(/^https?:/.test(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
+          {name === 'Phone' ? (
+            <span className="phone-text">
               <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>
-              {name === 'Phone' && <span>{href.slice(-10)}</span>}
+              {href}
+            </span>
+          ) : ICONS[name] ? (
+            <a href={href} onClick={onClick} aria-label={name} title={name} {...(/^https?:/.test(href) && { target: '_blank', rel: 'noopener noreferrer' })}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>
             </a>
           ) : (
             <a className="text-link" href={href} onClick={onClick}>{name}</a>

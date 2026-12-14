@@ -688,6 +688,8 @@ a.back:hover, a.back:focus-visible { background: #838383; border-color: #838383;
 
 /* Dilli Personified thumbnail: the back cover and front cover side by side */
 .thumb.thumb-01, .shot.thumb.thumb-01 { background: url(/images/publication/thumb-covers.webp) center / cover; border: 0; }
-/* the phone number sits beside its icon */
-.reach-icons a.phone-link { display: flex; align-items: center; justify-content: center; gap: 14px; width: auto; padding: 0 24px; font-family: var(--body); font-size: 18px; letter-spacing: .06em; }
-.menu .menu-socials a.phone-link { gap: 8px; }
+/* the phone number: plain text beside its icon, not a link */
+.phone-text { display: flex; align-items: center; gap: 10px; font-family: var(--body); letter-spacing: .06em; white-space: nowrap; user-select: text; }
+.reach-icons .phone-text { height: 96px; margin-left: 10px; font-size: 18px; }
+.reach-icons .phone-text svg { width: 30px; height: 30px; }
+.menu-socials .phone-text { min-height: 24px; gap: 8px; font-size: 15px; color: var(--paper); }

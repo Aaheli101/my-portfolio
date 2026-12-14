@@ -22,7 +22,7 @@ export default function AboutPage() {
           <TypedText text="I am Aaheli Banerjee, a 3rd year communication student at IIAD (now UDIT). Completed my school education till 12th in MBSV. Right now, I am an aspiring designer who wants to design digital experiences and shape brands for people to connect with them :)" />
         </div>
         {/* the photo drawn in text characters */}
-        <img className="about-photo about-ascii" src="/images/about-ascii.webp" alt="Aaheli, drawn in text characters" width="1200" height="1500" />
+        <img className="about-photo about-ascii" src="/images/about-ascii.webp" alt="Aaheli, drawn in text characters" width="1000" height="1250" />
       </div>
     </main>
   );
