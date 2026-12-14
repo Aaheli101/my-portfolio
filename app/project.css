@@ -743,3 +743,28 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .case.fr:not(.case-04) .fr-media .wide-body p, .case.fr:not(.case-04) .wide-body.fr-body p { font-size: 16px; line-height: 1.55; }
 .case.fr:not(.case-04) .fr-rows .fr-carousel > .label { margin: 0 0 28px; padding: 0 20px; } /* a heading over a moving banner */
 .case.fr .swatch em { margin-bottom: auto; font-family: 'Fredoka', sans-serif; font-style: normal; font-weight: 500; font-size: clamp(11px, 1.1vw, 16px); letter-spacing: .08em; text-transform: uppercase; } /* primary or secondary, top of the square */
+/* Dooby's Care brand guideline (components/BrandRules.js) */
+.case.fr .brand-rules h3 { margin: 0; text-align: center; font-family: var(--body); font-size: 16px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.case.fr .brand-rules figure { margin: 0; width: 100%; }
+.case.fr .brand-rules figure > .shot { max-width: 1100px; margin-inline: auto; }
+.case.fr .brand-rules figure > .shot img { display: block; width: 100%; height: auto; }
+.case.fr .brand-rules figcaption { margin-top: 12px; text-align: center; font-size: 16px; line-height: 1.55; text-transform: uppercase; color: var(--muted); }
+.brand-rules ul { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 1100px; justify-self: center; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+.avoid { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: #913b23; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, .08); }
+.avoid span { display: block; width: 68%; }
+.avoid i { display: block; width: 100%; background: #fffbf0; -webkit-mask: url(/images/dooby/logo-mask.png) center / contain no-repeat; mask: url(/images/dooby/logo-mask.png) center / contain no-repeat; }
+.avoid b { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #c4161c; color: #fff; font-size: 15px; line-height: 1; }
+.avoid-stretch span { transform: scale(1.3, .62); }
+.avoid-tilt span { transform: rotate(-18deg); }
+.avoid-recolour, .avoid-faint, .avoid-effects { background: #fffbf0; }
+.avoid-recolour i { background: linear-gradient(90deg, #2456d6, #d6249f); }
+.avoid-effects i { background: #913b23; }
+.avoid-effects span { filter: drop-shadow(8px 10px 0 rgba(36, 86, 214, .55)) drop-shadow(0 0 10px #f2c200); }
+.avoid-faint i { background: #e4ead2; }
+.avoid-busy { background: url(/images/phool/flowers-2.jpg) center / cover; }
+@media (max-width: 860px) {
+  .brand-rules ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+  .avoid { border-radius: 12px; }
+  .avoid b { top: 6px; right: 6px; width: 20px; height: 20px; font-size: 11px; }
+  .case.fr .brand-rules figcaption { font-size: 12px; margin-top: 8px; }
+}
