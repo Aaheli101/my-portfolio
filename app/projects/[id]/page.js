@@ -225,6 +225,13 @@ export default async function Project({ params }) {
         {project.rows ? (
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
+              if (entry.video) {
+                return (
+                  <div key={r} className="fr-one">
+                    <div className="shot still image"><video src={entry.video} autoPlay muted loop controls playsInline preload="metadata" aria-label={`${project.title} showreel`} /></div>
+                  </div>
+                );
+              }
               if (entry.collage) {
                 return (
                   <div key={r} className="fr-collage">
