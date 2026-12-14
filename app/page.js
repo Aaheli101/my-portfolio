@@ -123,7 +123,7 @@ export default function Home() {
             {SIDE_QUESTS.map((quest) => {
               const Tile = quest.href ? 'a' : 'div';
               return (
-                <Tile key={quest.title} className="empty" {...(quest.href && { href: quest.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${quest.title} (PDF)`, style: { backgroundImage: `url(${quest.image})` } })}>
+                <Tile key={quest.title} className="empty" {...(quest.href && { href: quest.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${quest.title} (PDF)`, style: { backgroundImage: `url(${quest.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } })}>
                   <span className="thumb-bar"><b>{quest.title}</b><i>( {quest.tags.join(', ')} )</i></span>
                 </Tile>
               );
