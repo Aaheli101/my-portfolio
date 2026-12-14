@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const W = 1600, H = 1200, SPINE = W / 2; // drawing units = the mockup picture
 const PAGE = 660; // spine to the outer edge of a sheet of paper
 // the part of the picture that is shown: the backdrop is trimmed so the book appears larger
-const VIEW = { x: 50, y: 70, w: 1500, h: 1080 };
+const VIEW = { x: 80, y: 85, w: 1440, h: 1050 };
 const STRIPS = 90;
 const TURN_MS = 900;
 const BEND = 1.15; // how far the outer edge trails behind the spine, in radians, at the middle of a turn
