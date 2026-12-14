@@ -7,9 +7,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
    Files in <dir>/book: NN.webp the whole mockup, NN-l.webp and NN-r.webp the two pages with nothing around them. */
 
 const W = 1600, H = 1200, SPINE = W / 2; // drawing units = the mockup picture
-const PAGE = 660; // spine to the outer edge of a page
-const TOP = 0.107 * H, BOTTOM = 0.905 * H; // the pages, top to bottom
-const LEFT_EDGE = 112, RIGHT_EDGE = 1458; // and side to side
+const PAGE = 660; // spine to the outer edge of a sheet of paper
+// the part of the picture that is shown: the backdrop is trimmed so the book appears larger
+const VIEW = { x: 50, y: 70, w: 1500, h: 1080 };
 const STRIPS = 90;
 const TURN_MS = 900;
 const BEND = 1.15; // how far the outer edge trails behind the spine, in radians, at the middle of a turn
@@ -69,19 +69,6 @@ function drawSheet(ctx, sheet, p, way, front, back) {
     g.globalCompositeOperation = 'source-over';
   }
 
-  // the shadow the lifted page throws on the pages under it
-  const edge = SPINE + way * x * (EYE / (EYE - z));
-  const dir = way * (p < 0.5 ? 1 : -1);
-  const shade = ctx.createLinearGradient(edge, 0, edge + dir * 140, 0);
-  shade.addColorStop(0, `rgba(0,0,0,${(0.3 * lift).toFixed(3)})`);
-  shade.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(LEFT_EDGE, TOP, RIGHT_EDGE - LEFT_EDGE, BOTTOM - TOP); // only on the book, never the backdrop
-  ctx.clip();
-  ctx.fillStyle = shade;
-  ctx.fillRect(Math.min(edge, edge + dir * 140), TOP, 140, BOTTOM - TOP);
-  ctx.restore();
   ctx.drawImage(sheet, 0, 0, W, H);
 }
 
@@ -120,7 +107,8 @@ export default function BookViewer({ pages, dir, title }) {
     const el = canvas.current;
     if (!el) return;
     const ctx = el.getContext('2d');
-    ctx.setTransform(el.width / W, 0, 0, el.height / H, 0, 0);
+    const k = el.width / VIEW.w;
+    ctx.setTransform(k, 0, 0, k, -VIEW.x * k, -VIEW.y * k);
     const t = turn.current;
     if (!t) {
       const img = pic(rest.current);
@@ -177,10 +165,10 @@ export default function BookViewer({ pages, dir, title }) {
     sheet.current = document.createElement('canvas');
     const el = canvas.current;
     const size = () => {
-      const width = Math.min(W, Math.round(el.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
+      const width = Math.min(VIEW.w, Math.round(el.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
       if (!width) return;
-      el.width = width; el.height = Math.round((width * H) / W);
-      sheet.current.width = el.width; sheet.current.height = el.height;
+      el.width = width; el.height = Math.round((width * VIEW.h) / VIEW.w);
+      sheet.current.width = Math.round((W * width) / VIEW.w); sheet.current.height = Math.round((H * width) / VIEW.w);
       paint();
     };
     const watch = new ResizeObserver(size);
