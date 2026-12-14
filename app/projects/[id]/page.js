@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BeforeAfter from '@/components/BeforeAfter';
+import BookViewer from '@/components/BookViewer';
 import Brand from '@/components/Brand';
 import CaseEffects from '@/components/CaseEffects';
 import Carousel from '@/components/Carousel';
@@ -226,6 +227,7 @@ export default async function Project({ params }) {
         {project.rows ? (
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
+              if (entry.book) return <BookViewer key={r} pages={entry.book} dir={project.imageDir} title={project.title} />;
               if (entry.video) {
                 return (
                   <div key={r} className="fr-one">
