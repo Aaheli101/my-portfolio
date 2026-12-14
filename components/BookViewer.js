@@ -75,7 +75,7 @@ export default function BookViewer({ pages, dir: folder, title }) {
               <img className="book-flat left" src={src(flatLeft)} alt={`${pages[flatLeft].title}, ${pages[flatLeft].where}`} />
               <img className="book-flat right" src={src(flatRight)} alt="" />
               {turn && (
-                <div className={`book-leaf ${turn.way}`} onAnimationEnd={() => { setAt(turn.to); setTurn(null); }}>
+                <div className={`book-leaf turn-${turn.way}`} onAnimationEnd={() => { setAt(turn.to); setTurn(null); }}>
                   <div className="face front" style={{ clipPath: CLIP[turn.way === 'next' ? 'right' : 'left'] }}>
                     <img className={turn.way === 'next' ? 'show-right' : 'show-left'} src={src(at)} alt="" />
                   </div>

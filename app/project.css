@@ -484,8 +484,8 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .book-flat.right { clip-path: inset(0 0 0 50%); }
 .book-closed { animation: book-in .45s ease; }
 .book-leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; z-index: 2; }
-.book-leaf.next { left: 50%; transform-origin: left center; animation: book-next 1s cubic-bezier(.5, .05, .25, 1) forwards; }
-.book-leaf.prev { left: 0; transform-origin: right center; animation: book-prev 1s cubic-bezier(.5, .05, .25, 1) forwards; }
+.book-leaf.turn-next { left: 50%; transform-origin: left center; animation: book-next 1s cubic-bezier(.5, .05, .25, 1) forwards; }
+.book-leaf.turn-prev { left: 0; transform-origin: right center; animation: book-prev 1s cubic-bezier(.5, .05, .25, 1) forwards; }
 .book-leaf .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .book-leaf .face.back { transform: rotateY(180deg); }
 .book-leaf .face img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; }
@@ -509,6 +509,6 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .book-hint { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; opacity: .55; }
 /* light and shade on the turning page: it darkens towards the spine and a soft sheen passes over it */
 .book-leaf .face::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; animation: book-shade 1s ease both; }
-.book-leaf.next .face.front::after, .book-leaf.prev .face.back::after { background: linear-gradient(90deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .28) 45%, rgba(0, 0, 0, .1)); }
-.book-leaf.prev .face.front::after, .book-leaf.next .face.back::after { background: linear-gradient(270deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .28) 45%, rgba(0, 0, 0, .1)); }
+.book-leaf.turn-next .face.front::after, .book-leaf.turn-prev .face.back::after { background: linear-gradient(90deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .28) 45%, rgba(0, 0, 0, .1)); }
+.book-leaf.turn-prev .face.front::after, .book-leaf.turn-next .face.back::after { background: linear-gradient(270deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .28) 45%, rgba(0, 0, 0, .1)); }
 @keyframes book-shade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
