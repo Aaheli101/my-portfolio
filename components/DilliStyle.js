@@ -13,6 +13,13 @@ const PALETTE = [
 ];
 const DARK_TEXT = ['#fbd506', '#e1aa39', '#a8a29e', '#ffffff'];
 
+const textOn = (hex) => DARK_TEXT.includes(hex) ? '#1d1d1d' : '#efefef';
+
+// every colour code in a sentence is marked with that colour
+const highlight = (text) => text.split(/(#[0-9a-f]{6})/i).map((part, i) => i % 2
+  ? <mark key={i} className="dp-code" style={{ background: part, color: textOn(part.toLowerCase()) }}>{part}</mark>
+  : part);
+
 export default function DilliStyle({ note, paletteNotes }) {
   return (
     <div className="dp">
@@ -28,7 +35,7 @@ export default function DilliStyle({ note, paletteNotes }) {
       <section className="dp-row dp-palette">
         <div>
           <h2 className="label">Colour palette</h2>
-          {paletteNotes?.map((text) => <p key={text} className="dp-note">{text}</p>)}
+          {paletteNotes?.map((text) => <p key={text} className="dp-note">{highlight(text)}</p>)}
         </div>
         <div className="dp-swatches">
           {PALETTE.map((hex) => <span key={hex} style={{ background: hex, color: DARK_TEXT.includes(hex) ? '#1d1d1d' : '#efefef' }}>{hex}</span>)}

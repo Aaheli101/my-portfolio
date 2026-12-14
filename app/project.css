@@ -623,3 +623,4 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .case .fr-media .dp-palette .label { margin-bottom: 18px; }
 .case .fr-media .dp-palette .dp-note + .dp-note { margin-top: 1.1em; }
 @media (max-width: 900px) { .case .fr-media .dp-palette { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+.dp-code { padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
