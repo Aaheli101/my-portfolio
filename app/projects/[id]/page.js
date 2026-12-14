@@ -156,6 +156,7 @@ export default async function Project({ params }) {
       {!project.hideFinal && <section id="final">
         <h2 className="label">Final product</h2>
         <p>{project.finalText ?? 'Summarise the biggest change.'}</p>
+        {project.download && <a className="video-link download-link" href={project.download} download>Click to download ↓</a>}
         {project.playthrough
           ? <div className="shot still video-file">
               <video src={project.playthrough} controls playsInline preload="metadata" aria-label={`${project.title} playthrough`} />
