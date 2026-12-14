@@ -219,17 +219,17 @@ export default function Home2Home() {
         <Carousel plain bare images={SCREENS} label="All the app screens" />
       </section>
 
+      <section className="hh-sheet hh-close">
+        <Icon />
+        <Wordmark tone="ink" />
+      </section>
+
       <section className="hh-sheet hh-centred hh-reflect">
         <h2>Reflection</h2>
         <div>
           <p>Designing for two audiences also changed how I think. I started with the customer in mind, but the service only works if a home cook can list their kitchen without help. The vendor journey needed the same care as the ordering journey, and it showed me that a product is a system of relationships rather than a set of screens.</p>
           <p>The project also taught me restraint. As the prototype grew, loading, empty and error states multiplied, and keeping them consistent took far more discipline than designing the first few screens. Next time, I would define colours, type and reusable components before scaling up.</p>
         </div>
-      </section>
-
-      <section className="hh-sheet hh-close">
-        <Icon />
-        <Wordmark tone="ink" />
       </section>
     </div>
   );
