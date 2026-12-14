@@ -391,7 +391,7 @@ export default async function Project({ params }) {
         {!project.noText && <main className="wide-body fr-body">{project.overviewAfterFirst ? restBody : <>{!project.noOverview && overview}{body}</>}</main>}
 
         <div className="thank-you">Thank you</div>
-        <div className="case-next">{upNext}</div>
+        <div className="case-next">{upNext}</div><p className="credit">© Aaheli Banerjee</p>
       </div>
     );
   }
@@ -438,7 +438,7 @@ export default async function Project({ params }) {
         {/* after the second block: another Background, then Reflections (the other sections are left out of this page) */}
         <main className="wide-body">{backgroundBlock('background-2')}{reflectionsSection}</main>
 
-        <div className="case-next">{upNext}</div>
+        <div className="case-next">{upNext}</div><p className="credit">© Aaheli Banerjee</p>
       </div>
     );
   }
@@ -489,7 +489,7 @@ export default async function Project({ params }) {
             {body}
           </main>
         </div>
-        <div className="case-next">{upNext}</div>
+        <div className="case-next">{upNext}</div><p className="credit">© Aaheli Banerjee</p>
       </div>
     );
   }

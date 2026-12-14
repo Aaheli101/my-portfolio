@@ -141,7 +141,7 @@ export default function Home() {
           {/* background of tiny ASCII flowers that bloom on a loop (lib/garden.js) */}
           <canvas id="garden" aria-hidden="true" />
           <div className="foot-me">
-            <span className="foot-name">Aaheli Banerjee</span>
+            <span className="foot-name">© Aaheli Banerjee</span>
             <SocialIcons className="foot-icons" names={['Resume']} />
           </div>
           <Clock />

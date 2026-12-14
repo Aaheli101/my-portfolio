@@ -821,3 +821,5 @@ body:has(.case-03) .case.fr .fr-body .download-link:hover, body:has(.case-03) .c
 .about-body { grid-template-columns: minmax(0, 1fr) minmax(260px, 580px); }
 .about-body img.about-ascii { height: auto; background: none; border-radius: 0; object-fit: contain; }
 @media (max-width: 860px) { .about-body { grid-template-columns: 1fr; } .about-body img.about-ascii { max-width: 560px; } }
+/* credit line at the very end of the project and About pages (the home footer has its own) */
+html :is(.case, .about-page) > p.credit, html .case p.credit { display: block; max-width: none; margin: 48px 0 24px; opacity: 1; transform: none; text-align: center; font-family: var(--body); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
