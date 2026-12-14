@@ -94,6 +94,15 @@ export default async function Project({ params }) {
         {!project.emptyProcess && <>
         <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
         <div className="step"><b>02</b><div><h4>Exploration</h4><p>The directions you tried.</p>
+          {project.uiScreens
+            ? <div className="version-shots ui-shots">
+                {project.uiScreens.map((what, i) => (
+                  <a key={what} href={`/images/mercy-ui/ui-${i + 1}.jpg`} target="_blank" rel="noopener noreferrer">
+                    <img src={`/images/mercy-ui/ui-${i + 1}.jpg`} alt={`In-game UI: ${what}`} width="1600" height="900" loading="lazy" />
+                  </a>
+                ))}
+              </div>
+            : <div className="shot sample-system">Image</div>}
           {project.versions && (
             <ol className="versions version-grid">
               {project.versions.map(([n, name, shots]) => (
@@ -109,16 +118,7 @@ export default async function Project({ params }) {
                 </li>
               ))}
             </ol>
-          )}
-          {project.uiScreens
-            ? <div className="version-shots ui-shots">
-                {project.uiScreens.map((what, i) => (
-                  <a key={what} href={`/images/mercy-ui/ui-${i + 1}.jpg`} target="_blank" rel="noopener noreferrer">
-                    <img src={`/images/mercy-ui/ui-${i + 1}.jpg`} alt={`In-game UI: ${what}`} width="1600" height="900" loading="lazy" />
-                  </a>
-                ))}
-              </div>
-            : <div className="shot sample-system">Image</div>}</div></div>
+          )}</div></div>
         <div className="step"><b>03</b><div><h4>Design</h4><p>The decision you made and why.</p>
           {!project.versions && <div className="shot thumb-01">Image</div>}</div></div>
         <div className="step"><b>04</b><div><h4>Testing</h4>

@@ -469,7 +469,7 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 @media (max-width: 560px) { .case-03 .fr-body #process .ui-shots { grid-template-columns: 1fr; } }
 
 /* version history under Exploration: four screens to a row; a version with two screens takes two places */
-.case-03 .fr-body #process .version-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; margin: 18px 0 40px; }
+.case-03 .fr-body #process .version-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; margin: 40px 0; }
 .case-03 .fr-body #process .version-grid li.two { grid-column: span 2; }
 .case-03 .fr-body #process .version-grid li:not(.two) .version-shots { grid-template-columns: 1fr; }
 .case-03 .fr-body #process .version-grid .version-name { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
