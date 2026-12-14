@@ -225,7 +225,21 @@ export default async function Project({ params }) {
         {project.rows ? (
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
-              if (entry.heading) return <h2 key={r} className="label fr-chapter">{entry.heading}</h2>;
+              if (entry.collage) {
+                return (
+                  <div key={r} className="fr-collage">
+                    {entry.collage.map((file) => {
+                      const n = Number(file.match(/\d+/)[0]);
+                      const src = `${project.imageDir}/${file}`;
+                      return (
+                        <a key={file} className={entry.big.includes(n) ? 'big' : undefined} href={src} target="_blank" rel="noopener noreferrer">
+                          <img src={src} alt={`${project.title}, spread ${n}`} loading="lazy" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                );
+              }
               if (entry.carousel) {
                 return (
                   <section key={r} className="fr-carousel">
