@@ -139,6 +139,19 @@ export default async function Project({ params }) {
         </>}
       </section>}
 
+      {project.flows?.map(([name, file, shown, width, height]) => {
+        const src = `/images/mercy-flow/${file}.webp`;
+        return (
+          <section key={file} className="flow">
+            <h2 className="label">{name}</h2>
+            <div className="flow-scroll" tabIndex={0} role="region" aria-label={`${name} chart, scrolls sideways`}>
+              <img src={src} width={width} height={height} style={{ width: shown }} alt={`${project.title} ${name.toLowerCase()} chart`} loading="lazy" />
+            </div>
+            <p className="flow-hint">Scroll sideways to follow it · <a href={src} target="_blank" rel="noopener noreferrer">Open full size ↗</a></p>
+          </section>
+        );
+      })}
+
       {!project.hideFinal && <section id="final">
         <h2 className="label">Final product</h2>
         <p>Summarise the biggest change.</p>

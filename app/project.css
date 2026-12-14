@@ -662,3 +662,12 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 /* the script block and the cast strip carried extra padding of their own */
 .case .fr-media > section { padding-top: 0; }
 .case .carousel:not(.carousel-plain) { padding: 16px 0; }
+
+/* user flow and game flow: wide charts in their own scrolling strip */
+.case .fr-body section.flow { grid-template-columns: minmax(0, 1fr); }
+.case .fr-body section.flow > * { grid-column: 1; grid-row: auto; }
+.case .flow .label { margin-bottom: 18px; }
+.flow-scroll { overflow-x: auto; min-width: 0; border-radius: 8px; background: #fff; }
+.flow-scroll img { display: block; max-width: none; height: auto; }
+.case .flow .flow-hint { max-width: none; margin: 12px 0 0; font-size: 12px; }
+.flow-hint a { color: inherit; text-decoration: underline; }
