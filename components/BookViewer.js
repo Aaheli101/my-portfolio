@@ -2,32 +2,56 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /* The book, opened inside its own mockup. Every open-spread mockup has the book in exactly the same place,
-   so a page turn is one half of the picture (cut to the page outline) rotating about the spine. */
+   so a page turn is one page (pre-cut to its outline) rotating about the spine over the flat picture.
+   Files in <dir>/book: NN.webp the whole mockup, NN-l.webp and NN-r.webp the two pages with nothing around them. */
 
-// outline of the open book in the 2200x1650 mockup, clockwise from top left
-const OUTLINE = [[154,179],[187,177],[355,173],[520,170],[700,168],[850,167],[965,169],[1040,172],[1067,175],[1090,178],[1101,181],
-  [1118,176],[1160,173],[1220,170],[1400,167],[1550,168],[1754,172],[1983,177],[2005,179],
-  [2005,1482],[1970,1485],[1766,1492],[1550,1494],[1400,1494],[1157,1490],[1101,1485],[1060,1489],[1004,1491],[800,1493],
-  [700,1492],[520,1490],[316,1488],[184,1485],[154,1482]];
-const clip = (side) => `polygon(${OUTLINE
-  .filter(([x]) => (side === 'left' ? x <= 1101 : x >= 1101))
-  .map(([x, y]) => `${(((side === 'left' ? x : x - 1100) / 1100) * 100).toFixed(2)}% ${((y / 1650) * 100).toFixed(2)}%`)
-  .join(', ')})`;
-const CLIP = { left: clip('left'), right: clip('right') };
+const TURN_MS = 750;
 
-export default function BookViewer({ pages, dir: folder, title }) {
+export default function BookViewer({ pages, dir, title }) {
   const [at, setAt] = useState(0); // position in pages; the first and last are the closed book
-  const [turn, setTurn] = useState(null); // { to, way } while a page is in the air
+  const [turn, setTurn] = useState(null); // { from, to, way } while a page is in the air
   const box = useRef(null);
   const touch = useRef(null);
-  const src = (i) => `${folder}/${pages[i].file}`;
+  const ready = useRef(new Map()); // pictures already downloaded and decoded
+  const wanted = useRef(0); // the latest page asked for, so quick clicks add up
+  const folder = `${dir}/book`;
+  const id = (i) => pages[i].file.match(/\d+/)[0];
+  const full = (i) => `${folder}/${id(i)}.webp`;
+  const half = (i, side) => `${folder}/${id(i)}-${side}.webp`;
 
-  const go = useCallback((to) => {
-    if (turn || to === at || to < 0 || to >= pages.length) return;
-    const flat = pages[at].closed || pages[to].closed || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (flat) setAt(to);
-    else setTurn({ to, way: to > at ? 'next' : 'prev' });
-  }, [at, turn, pages]);
+  // download and decode ahead of time, so nothing has to load while a page is moving
+  const load = useCallback((url) => {
+    if (!ready.current.has(url)) {
+      const img = new Image();
+      img.src = url;
+      ready.current.set(url, img.decode().catch(() => {}).then(() => img));
+    }
+    return ready.current.get(url);
+  }, []);
+  const filesFor = useCallback((i) => (pages[i].closed ? [full(i)] : [full(i), half(i, 'l'), half(i, 'r')]), [pages, folder]);
+
+  useEffect(() => {
+    [at, at + 1, at - 1, at + 2].forEach((i) => { if (pages[i]) filesFor(i).forEach(load); });
+  }, [at, pages, filesFor, load]);
+
+  const go = useCallback(async (to) => {
+    if (to < 0 || to >= pages.length || to === wanted.current) return;
+    const from = wanted.current;
+    wanted.current = to;
+    await Promise.all([...filesFor(from), ...filesFor(to)].map(load));
+    if (wanted.current !== to) return; // another click came in meanwhile
+    const flat = pages[from].closed || pages[to].closed || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setAt(to);
+    setTurn(flat ? null : { from, to, way: to > from ? 'next' : 'prev' });
+  }, [pages, filesFor, load]);
+  const step = useCallback((by) => go(wanted.current + by), [go]);
+
+  // never leave a page hanging if the browser skips the end of the animation (for example in a hidden tab)
+  useEffect(() => {
+    if (!turn) return undefined;
+    const t = setTimeout(() => setTurn(null), TURN_MS + 120);
+    return () => clearTimeout(t);
+  }, [turn]);
 
   // arrow keys turn the pages while the book is on screen
   useEffect(() => {
@@ -36,23 +60,19 @@ export default function BookViewer({ pages, dir: folder, title }) {
       const r = box.current.getBoundingClientRect();
       if (r.bottom < 120 || r.top > window.innerHeight - 120) return;
       e.preventDefault();
-      go(at + (e.key === 'ArrowRight' ? 1 : -1));
+      step(e.key === 'ArrowRight' ? 1 : -1);
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [at, go]);
-
-  // have the neighbouring pictures ready before they are needed
-  useEffect(() => {
-    [at - 1, at + 1, at + 2].forEach((i) => { if (pages[i]) new Image().src = `${folder}/${pages[i].file}`; });
-  }, [at, pages, folder]);
+  }, [step]);
 
   const closed = pages[at].closed;
-  const to = turn?.to ?? at;
   // what lies flat under the turning page
-  const flatLeft = turn?.way === 'prev' ? to : at;
-  const flatRight = turn?.way === 'next' ? to : at;
-  const shown = pages[to];
+  const flatLeft = turn?.way === 'next' ? turn.from : at;
+  const flatRight = turn?.way === 'prev' ? turn.from : at;
+  const shown = pages[at];
+  // the neighbours stay mounted (invisible) so swapping to them is instant
+  const mounted = [at - 1, at, at + 1, turn?.from].filter((i, n, all) => i !== undefined && pages[i] && !pages[i].closed && all.indexOf(i) === n);
 
   return (
     <section className="book" ref={box} aria-roledescription="book" aria-label={`${title}: page through the book`}>
@@ -60,45 +80,45 @@ export default function BookViewer({ pages, dir: folder, title }) {
         className="book-stage"
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
-          if (closed) go(at === 0 ? 1 : at - 1);
-          else go(at + (e.clientX - r.left > r.width / 2 ? 1 : -1));
+          if (closed) step(at === 0 ? 1 : -1);
+          else step(e.clientX - r.left > r.width / 2 ? 1 : -1);
         }}
         onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => {
           const moved = e.changedTouches[0].clientX - touch.current;
-          if (Math.abs(moved) > 40) { e.preventDefault(); go(at + (moved < 0 ? 1 : -1)); }
+          if (Math.abs(moved) > 40) { e.preventDefault(); step(moved < 0 ? 1 : -1); }
         }}
       >
-        {closed
-          ? <img key={at} className="book-closed" src={src(at)} alt={pages[at].title} />
-          : <>
-              <img className="book-flat left" src={src(flatLeft)} alt={`${pages[flatLeft].title}, ${pages[flatLeft].where}`} />
-              <img className="book-flat right" src={src(flatRight)} alt="" />
-              {turn && (
-                <div className={`book-leaf turn-${turn.way}`} onAnimationEnd={() => { setAt(turn.to); setTurn(null); }}>
-                  <div className="face front" style={{ clipPath: CLIP[turn.way === 'next' ? 'right' : 'left'] }}>
-                    <img className={turn.way === 'next' ? 'show-right' : 'show-left'} src={src(at)} alt="" />
-                  </div>
-                  <div className="face back" style={{ clipPath: CLIP[turn.way === 'next' ? 'left' : 'right'] }}>
-                    <img className={turn.way === 'next' ? 'show-left' : 'show-right'} src={src(to)} alt="" />
-                  </div>
-                </div>
-              )}
-            </>}
+        {closed && <img key={at} className="book-closed" src={full(at)} alt={pages[at].title} />}
+        {mounted.map((i) => {
+          const role = closed ? 'away' : i === flatLeft && i === flatRight ? '' : i === flatLeft ? 'left' : i === flatRight ? 'right' : 'away';
+          return <img key={i} className={`book-flat ${role}`} src={full(i)} alt={role === 'away' ? '' : `${pages[i].title}, ${pages[i].where}`} aria-hidden={role === 'away' || undefined} />;
+        })}
+        {turn && !closed && (
+          <div key={`${turn.from}-${turn.to}`} className={`book-leaf turn-${turn.way}`}
+            onAnimationEnd={(e) => { if (e.target === e.currentTarget) setTurn(null); }}>
+            <div className="face front">
+              <img src={half(turn.from, turn.way === 'next' ? 'r' : 'l')} alt="" />
+            </div>
+            <div className="face back">
+              <img src={half(turn.to, turn.way === 'next' ? 'l' : 'r')} alt="" />
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="book-bar">
-        <button type="button" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous page">←</button>
+        <button type="button" onClick={() => step(-1)} disabled={at === 0} aria-label="Previous page">←</button>
         <div className="book-caption" aria-live="polite">
           <strong>{shown.title}</strong>
           <span>{shown.where}</span>
         </div>
-        <button type="button" onClick={() => go(at + 1)} disabled={at === pages.length - 1} aria-label="Next page">→</button>
+        <button type="button" onClick={() => step(1)} disabled={at === pages.length - 1} aria-label="Next page">→</button>
       </div>
       <div className="book-marks">
         {pages.map((p, i) => (
-          <button key={p.file} type="button" className={`${i === to ? 'on' : ''}${p.first ? ' first' : ''}`}
-            onClick={() => go(i)} aria-label={`${p.title}, ${p.where}`} aria-current={i === to ? 'true' : undefined} />
+          <button key={p.file} type="button" className={`${i === at ? 'on' : ''}${p.first ? ' first' : ''}`}
+            onClick={() => go(i)} aria-label={`${p.title}, ${p.where}`} aria-current={i === at ? 'true' : undefined} />
         ))}
       </div>
       <p className="book-hint">{closed && at === 0 ? 'Click the book to open it' : 'Click a page or use ← → to turn'}</p>

@@ -482,15 +482,14 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .book-stage > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .book-flat.left { clip-path: inset(0 50% 0 0); }
 .book-flat.right { clip-path: inset(0 0 0 50%); }
-.book-closed { animation: book-in .45s ease; }
-.book-leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; z-index: 2; }
-.book-leaf.turn-next { left: 50%; transform-origin: left center; animation: book-next 1s cubic-bezier(.5, .05, .25, 1) forwards; }
-.book-leaf.turn-prev { left: 0; transform-origin: right center; animation: book-prev 1s cubic-bezier(.5, .05, .25, 1) forwards; }
-.book-leaf .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.book-flat.away { opacity: 0; }
+.book-closed { animation: book-in .35s ease; }
+.book-leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; z-index: 2; will-change: transform; }
+.book-leaf.turn-next { left: 50%; transform-origin: left center; animation: book-next .75s cubic-bezier(.4, .1, .3, 1) both; }
+.book-leaf.turn-prev { left: 0; transform-origin: right center; animation: book-prev .75s cubic-bezier(.4, .1, .3, 1) both; }
+.book-leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .book-leaf .face.back { transform: rotateY(180deg); }
-.book-leaf .face img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; }
-.book-leaf .face img.show-left { left: 0; }
-.book-leaf .face img.show-right { left: -100%; }
+.book-leaf .face img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 @keyframes book-next { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
 @keyframes book-prev { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
 @keyframes book-in { from { opacity: .2; } to { opacity: 1; } }
@@ -507,8 +506,7 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 .book-marks button.first:not(:first-child) { margin-left: 14px; }
 .book-marks button.on::before { opacity: 1; height: 3px; }
 .book-hint { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; opacity: .55; }
-/* light and shade on the turning page: it darkens towards the spine and a soft sheen passes over it */
-.book-leaf .face::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; animation: book-shade 1s ease both; }
-.book-leaf.turn-next .face.front::after, .book-leaf.turn-prev .face.back::after { background: linear-gradient(90deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .28) 45%, rgba(0, 0, 0, .1)); }
-.book-leaf.turn-prev .face.front::after, .book-leaf.turn-next .face.back::after { background: linear-gradient(270deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .28) 45%, rgba(0, 0, 0, .1)); }
+/* shade on the turning page: a fixed gradient over the page area that only fades in and out */
+.book-leaf .face::after { content: ''; position: absolute; inset: 11% 9% 10% 0; pointer-events: none; opacity: 0; will-change: opacity; animation: book-shade .75s ease both; background: linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(255, 255, 255, .16) 45%, rgba(0, 0, 0, .06)); }
+.book-leaf.turn-next .face.back::after, .book-leaf.turn-prev .face.front::after { inset: 11% 0 10% 9%; transform: scaleX(-1); }
 @keyframes book-shade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
