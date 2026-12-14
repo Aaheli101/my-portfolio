@@ -119,11 +119,11 @@ export default function Home() {
             <p>Other projects / personal projects I worked on</p>
           </div>
           <div className="tiles">
-            {/* a quest with a link opens it in a new tab; the rest are still empty places */}
+            {/* a quest with pages opens its own page; the rest are still empty places */}
             {SIDE_QUESTS.map((quest) => {
-              const Tile = quest.href ? 'a' : 'div';
+              const Tile = quest.slug ? Link : 'div';
               return (
-                <Tile key={quest.title} className="empty" {...(quest.href && { href: quest.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${quest.title} (PDF)`, style: { backgroundImage: `url(${quest.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } })}>
+                <Tile key={quest.title} className="empty" {...(quest.slug && { href: `/side-quests/${quest.slug}`, 'aria-label': quest.title, style: { backgroundImage: `url(${quest.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } })}>
                   <span className="thumb-bar"><b>{quest.title}</b><i>( {quest.tags.join(', ')} )</i></span>
                 </Tile>
               );
