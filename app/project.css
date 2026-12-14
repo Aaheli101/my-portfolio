@@ -764,7 +764,7 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .avoid-recolour i { background: linear-gradient(90deg, #2456d6, #d6249f); }
 .avoid-effects i { background: #913b23; }
 .avoid-effects span { filter: drop-shadow(8px 10px 0 rgba(36, 86, 214, .55)) drop-shadow(0 0 10px #f2c200); }
-.avoid-busy { background: url(/images/phool/still-4.jpg) center / cover; }
+.avoid-busy { background: url(/images/dooby/busy-pattern.jpg) center / cover; }
 @media (max-width: 860px) {
   .brand-rules ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
   .avoid { border-radius: 12px; }

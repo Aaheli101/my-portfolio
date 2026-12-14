@@ -7,7 +7,7 @@ const AVOID = [
   ['recolour', 'Don’t change its colours'],
   ['effects', 'Don’t add shadows or effects'],
   ['swap', 'Don’t rearrange its parts'],
-  ['busy', 'Don’t place it on a busy photo'],
+  ['busy', 'Don’t use a busy background'],
 ];
 
 export default function BrandRules() {
