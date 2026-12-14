@@ -599,7 +599,7 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .dp-fonts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 /* typography takes the whole width, its heading above the four upright cards */
 .case .fr-media .dp-stack { grid-template-columns: minmax(0, 1fr); }
-.dp-stack .dp-fonts { max-width: none; }
+.dp-stack .dp-fonts { max-width: 1040px; justify-self: start; } /* smaller cards, under the text */
 @media (max-width: 900px) { .dp-fonts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dp-fonts img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .dp-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
