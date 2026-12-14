@@ -23,7 +23,7 @@ export const metadata = {
 };
 
 const FONTS = [
-  'https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Big+Shoulders+Display:wght@700&family=Inter:wght@400;500&family=Averia+Libre:wght@700&family=Fredoka:wght@500&display=swap',
+  'https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Big+Shoulders+Display:wght@700&family=Inter:wght@400;500;600;700;800&family=Averia+Libre:wght@700&family=Fredoka:wght@500&display=swap',
   'https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap',
   'https://use.typekit.net/aat0nsk.css', // Fuuld, from the Adobe Fonts web project 'Portfolio website'
 ];

@@ -4,6 +4,7 @@ import BeforeAfter from '@/components/BeforeAfter';
 import BookViewer from '@/components/BookViewer';
 import DilliStyle from '@/components/DilliStyle';
 import MercyBoard from '@/components/MercyBoard';
+import Home2Home from '@/components/Home2Home';
 import Brand from '@/components/Brand';
 import CaseEffects from '@/components/CaseEffects';
 import Carousel from '@/components/Carousel';
@@ -253,7 +254,7 @@ export default async function Project({ params }) {
           </div>
         </header>
 
-        {project.rows ? (
+        {project.caseStudy ? <Home2Home /> : project.rows ? (
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
               if (entry.overview) return <div key={r} className="wide-body fr-body fr-inline">{overview}</div>;
