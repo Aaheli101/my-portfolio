@@ -6,7 +6,7 @@ const AVOID = [
   ['tilt', 'Don’t tilt it'],
   ['recolour', 'Don’t change its colours'],
   ['effects', 'Don’t add shadows or effects'],
-  ['faint', 'Don’t use low contrast'],
+  ['swap', 'Don’t rearrange its parts'],
   ['busy', 'Don’t place it on a busy photo'],
 ];
 
@@ -27,8 +27,10 @@ export default function BrandRules() {
           <li key={kind}>
             <figure>
               <div className={`avoid avoid-${kind}`} aria-hidden="true">
-                <span><i style={{ aspectRatio: '1586 / 481' }} /></span>
-                <b>✕</b>
+                {kind === 'swap'
+                  ? <span className="parts"><i className="word" style={{ aspectRatio: '978 / 481', flex: 978 }} /><i className="dog" style={{ aspectRatio: '546 / 481', flex: 546 }} /></span>
+                  : <span><i style={{ aspectRatio: '1586 / 481' }} /></span>}
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L100 100M100 0L0 100" /></svg>
               </div>
               <figcaption>{text}</figcaption>
             </figure>
