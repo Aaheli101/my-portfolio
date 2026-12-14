@@ -433,9 +433,7 @@ html .pill:is(:hover, :focus-visible) span { color: #efefef !important; }
 .swatch span { font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: clamp(18px, 2.6vw, 46px); line-height: 1; }
 @media (max-width: 860px) { .swatches { grid-template-columns: 1fr; padding-right: 20px; } }
 
-/* script box with the first page of the PDF beside it, the link above that page */
 
-/* script box and PDF page take equal width and the same height (the box scrolls inside) */
 
 /* Phool Mandi stills: plain endless banner, no background strip, no zoom; hovering only pauses it */
 html .carousel-bare { background: transparent !important; padding: 0 !important; }
