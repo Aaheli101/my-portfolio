@@ -819,13 +819,8 @@ body:has(.case-03) .case.fr .fr-body .download-link:hover, body:has(.case-03) .c
 .case.fr .fr-labelled > .why { justify-self: center; max-width: 80ch; margin: -12px 0 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--muted); }
 /* About page: the photo in text characters, straight on the page */
 .about-body { grid-template-columns: minmax(0, 1fr) minmax(260px, 580px); }
-.about-portrait { display: grid; width: 100%; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
-.about-portrait img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity .7s ease; }
-.about-portrait .about-real { opacity: 0; }
-.about-portrait:is(:hover, :focus) .about-real { opacity: 1; }
-.about-portrait:is(:hover, :focus) .about-ascii { opacity: 0; }
-.about-portrait:focus-visible { outline: 2px solid #1d1d1d; outline-offset: 6px; }
-@media (max-width: 860px) { .about-body { grid-template-columns: 1fr; } .about-portrait { max-width: 560px; } }
+.about-body img.about-ascii { width: 100%; height: auto; }
+@media (max-width: 860px) { .about-body { grid-template-columns: 1fr; } .about-body img.about-ascii { max-width: 560px; } }
 /* credit line at the very end of the project and About pages (the home footer has its own) */
 html :is(.case, .about-page) > p.credit, html .case p.credit { display: block; max-width: none; margin: 48px 0 24px; opacity: 1; transform: none; text-align: center; font-family: var(--body); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 /* side quest page: the spreads one under another, shown whole */
