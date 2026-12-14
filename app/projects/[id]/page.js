@@ -99,7 +99,7 @@ export default async function Project({ params }) {
       {!project.hideProcess && <section id="process">
         <h2 className="label">Process</h2>
         {!project.emptyProcess && <>
-        <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p><div className="shot sample-wire">Image</div></div></div>
+        <div className="step"><b>01</b><div><h4>Research</h4><p>{project.researchText ?? 'What you looked at and what you learned.'}</p>{!project.researchText && <div className="shot sample-wire">Image</div>}</div></div>
         {/* top-to-bottom charts, between Research and Exploration; a click opens one at full size */}
         {project.flows?.map(([name, file, width, height]) => {
           const src = `/images/mercy-flow/${file}.webp`;
