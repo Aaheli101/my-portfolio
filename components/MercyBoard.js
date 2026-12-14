@@ -95,11 +95,6 @@ export default function MercyBoard({ stages }) {
             </div>
           </div>
         </div>
-        <div className="mb-scene mb-court">
-          <img className="mb-bg" src={`${GAME}/courtyard.webp`} alt="The courtyard at night, the witch standing in the archway" loading="lazy" />
-          <img className="mb-figure" src={`${GAME}/figure-far.webp`} alt="" loading="lazy" />
-          <div className="mb-box mb-mono"><span className="mb-line">I go back.</span><i className="mb-next" /></div>
-        </div>
       </div>
 
       <div className="char-stage-name">Arman</div>
