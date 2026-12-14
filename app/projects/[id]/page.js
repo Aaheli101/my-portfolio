@@ -302,6 +302,7 @@ export default async function Project({ params }) {
               if (entry.carousel) {
                 return (
                   <section key={r} className="fr-carousel">
+                    {entry.heading && <h2 className="label">{entry.heading}</h2>}
                     <Carousel plain label={entry.label} images={entry.carousel.map((file) => ({ src: `/images/dooby/${file}`, alt: `${project.title}: ${entry.label}` }))} />
                   </section>
                 );
