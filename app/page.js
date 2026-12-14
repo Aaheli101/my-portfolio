@@ -41,6 +41,7 @@ export default function Home() {
           </div>
 
           <footer className="intro-bottom">
+            <p className="home-credit">© 2026 Aaheli Banerjee</p>
             <a className="scroll-cue" href="#home">
               Scroll <svg viewBox="0 0 18 17" aria-hidden="true"><path d="M1 1.5 9 8.5l8-7M1 8.5l8 7 8-7" /></svg>
             </a>
@@ -145,10 +146,10 @@ export default function Home() {
           {/* background of tiny ASCII flowers that bloom on a loop (lib/garden.js) */}
           <canvas id="garden" aria-hidden="true" />
           <div className="foot-me">
-            <span className="foot-name">© 2026 Aaheli Banerjee</span>
             <SocialIcons className="foot-icons" names={['Resume']} />
           </div>
           <Clock />
+          <p className="home-credit foot-credit">© 2026 Aaheli Banerjee</p>
         </footer>
       </main>
 
