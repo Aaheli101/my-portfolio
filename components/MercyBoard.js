@@ -129,18 +129,12 @@ export default function MercyBoard({ stages }) {
         <h2 className="label">Typography</h2>
         <div className="mb-type">
           <span className="mb-aa">Aa</span>
-          <span className="mb-face">Courier Prime</span>
           <div>
-            <small>Regular</small>
+            <span className="mb-face">Courier Prime</span>
             <span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
-            <span>abcdefghijklmnopqrstuvwxyz</span>
-            <span>0123456789</span>
-          </div>
-          <div>
-            <small>Bold</small>
+            <span>abcdefghijklmnopqrstuvwxyz 0123456789</span>
             <b>ABCDEFGHIJKLMNOPQRSTUVWXYZ</b>
-            <b>abcdefghijklmnopqrstuvwxyz</b>
-            <b>0123456789</b>
+            <b>abcdefghijklmnopqrstuvwxyz 0123456789</b>
           </div>
         </div>
       </section>
