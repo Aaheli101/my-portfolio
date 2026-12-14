@@ -1,5 +1,5 @@
-/* Type and colour of the Dilli Personified book. The specimens are headings cut from the spreads
-   (the fonts are licensed, so they are shown as pictures); the colours are the ones the spreads and cover use. */
+/* Type and colour of the Dilli Personified book. The specimens are pictures drawn from the fonts
+   (they are licensed, so the site can't load them); the colours are the ones the spreads and cover use. */
 
 const FONTS = [
   ['trajan', 'Trajan Pro 3'],
@@ -20,10 +20,7 @@ export default function DilliStyle() {
         <h2 className="label">Typography</h2>
         <div className="dp-fonts">
           {FONTS.map(([file, name]) => (
-            <figure key={file}>
-              <span><img src={`/images/publication/type/${file}.webp`} alt={`Heading set in ${name}`} loading="lazy" /></span>
-              <figcaption>{name}</figcaption>
-            </figure>
+            <img key={file} src={`/images/publication/type/${file}.webp`} width="1280" height="500" alt={`${name}: Aa, upper and lower case letters and numbers`} loading="lazy" />
           ))}
         </div>
       </section>
