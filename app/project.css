@@ -496,7 +496,7 @@ html .script-wrap .script { margin: 0; box-sizing: border-box; max-height: none;
 /* Mercy exploration: sub-headings, then character art before and after */
 .case-03 .fr-body #process .explore-title { margin: 18px 0 0; font-size: 18px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
 .case-03 .fr-body #process .char-stage { margin-top: 26px; }
-.case-03 .fr-body #process .char-stage-name { max-width: none; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #1d1d1d; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; }
+.case-03 .fr-body #process .char-stage-name { max-width: none; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid #1d1d1d; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #1d1d1d; }
 .char { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; margin-bottom: 30px; }
 .char-main { margin: 0; }
 .char img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #302a2e; border-radius: 6px; }
