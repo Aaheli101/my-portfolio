@@ -862,3 +862,7 @@ body:has(.case-03) .thumb .thumb-bar { color: #1d1d1d; }
 .case-03 .fr-body #inspirations img { display: block; width: 100%; height: auto; }
 .case-03 .fr-body #inspirations figcaption { margin-top: 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-align: center; color: var(--muted); }
 @media (max-width: 640px) { .case-03 .fr-body #inspirations figure { flex-basis: 100%; } }
+
+/* the dark Mercy page turns the menu panel platinum, so its writing turns carbon black */
+body:has(.case-03) .menu.menu-pink :is(a, small, .menu-close, .menu-socials a, .menu-socials .phone-text) { color: #1d1d1d; }
+body:has(.case-03) .menu.menu-pink :is(a, .menu-close, .menu-socials a):is(:hover, :focus-visible), body:has(.case-03) .menu.menu-pink a:hover small { color: #838383; }
