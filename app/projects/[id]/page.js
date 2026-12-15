@@ -48,7 +48,7 @@ export default async function Project({ params }) {
   const backgroundSection = backgroundBlock('background');
   const reflectionsSection = project.reflections && (
     <section id="reflections">
-      <h2 className="label">Reflections</h2>
+      <h2 className="label">{project.reflectionsTitle ?? 'Reflections'}</h2>
       {project.reflections.map((text) => <p key={text}>{text}</p>)}
     </section>
   );
