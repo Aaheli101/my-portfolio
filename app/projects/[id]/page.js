@@ -255,6 +255,13 @@ export default async function Project({ params }) {
           <div className="fr-media fr-rows">
             {project.rows.map((entry, r) => {
               if (entry.overview) return <div key={r} className="wide-body fr-body fr-inline">{overview}</div>;
+              if (entry.credits) {
+                return (
+                  <div key="credits" className="wide-body fr-body fr-inline image-credits">
+                    <section><h3>Image credits</h3><p>{entry.credits}</p></section>
+                  </div>
+                );
+              }
               if (entry.reflection) {
                 return (
                   <div key={r} className="wide-body fr-body fr-inline">

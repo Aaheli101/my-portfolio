@@ -837,3 +837,7 @@ html .site-footer p.foot-credit { flex-basis: 100%; grid-column: 1 / -1; width: 
 .intro-art svg.art-star { display: none; }
 /* the dark Mercy page turns the hover strip pale, so its writing has to be dark */
 body:has(.case-03) .thumb .thumb-bar { color: #1d1d1d; }
+/* a small note on where the pictures came from, above the reflection */
+.case.fr .fr-media .image-credits section { max-width: 720px; margin-inline: auto; padding-top: 0; text-align: center; }
+.case.fr .fr-media .image-credits h3 { font-size: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; }
+.case.fr .fr-media .image-credits p { font-size: 13px; line-height: 1.55; margin: 0; }
