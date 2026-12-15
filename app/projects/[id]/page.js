@@ -109,13 +109,13 @@ export default async function Project({ params }) {
         })}
         <div className="step"><b>{project.hideResearch ? '01' : '02'}</b><div><h4>Exploration</h4>
           {project.characters ? <h5 className="explore-title">Interface explorations</h5> : <p>The directions you tried.</p>}
-          {project.wireframe && (
-            <a className="wire-shot" href={project.wireframe} target="_blank" rel="noopener noreferrer" aria-label="Open the wireframe at full size">
-              <img src={project.wireframe} alt={`${project.title} wireframe: a character, a speech box and a progress bar`} width="1396" height="928" loading="lazy" />
-            </a>
-          )}
           {project.uiScreens
             ? <div className="version-shots ui-shots">
+                {project.wireframe && (
+                  <a className="wire-shot" href={project.wireframe} target="_blank" rel="noopener noreferrer" aria-label="Open the wireframe at full size">
+                    <img src={project.wireframe} alt={`${project.title} wireframe: a character, a speech box and a progress bar`} width="1396" height="928" loading="lazy" />
+                  </a>
+                )}
                 {project.uiScreens.map((what, i) => (
                   <a key={what} href={`/images/mercy-ui/ui-${i + 1}.jpg`} target="_blank" rel="noopener noreferrer">
                     <img src={`/images/mercy-ui/ui-${i + 1}.jpg`} alt={`In-game UI: ${what}`} width="1600" height="900" loading="lazy" />
