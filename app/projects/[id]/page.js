@@ -108,6 +108,12 @@ export default async function Project({ params }) {
           );
         })}
         <div className="step"><b>{project.hideResearch ? '01' : '02'}</b><div><h4>Exploration</h4>
+          {project.wireframe && <>
+            <h5 className="explore-title">Wireframing</h5>
+            <a className="wire-shot" href={project.wireframe} target="_blank" rel="noopener noreferrer" aria-label="Open the wireframe at full size">
+              <img src={project.wireframe} alt={`${project.title} wireframe: a character, a speech box and a progress bar`} width="1396" height="928" loading="lazy" />
+            </a>
+          </>}
           {project.characters ? <h5 className="explore-title">Interface explorations</h5> : <p>The directions you tried.</p>}
           {project.uiScreens
             ? <div className="version-shots ui-shots">
@@ -134,6 +140,16 @@ export default async function Project({ params }) {
               ))}
             </ol>
           )}
+          {project.storyboard && <>
+            <h5 className="explore-title">Storyboarding</h5>
+            <div className="version-shots ui-shots">
+              {project.storyboard.map((what, i) => (
+                <a key={what} href={`/images/mercy-story/story-${i + 1}.webp`} target="_blank" rel="noopener noreferrer">
+                  <img src={`/images/mercy-story/story-${i + 1}.webp`} alt={`Storyboard: ${what}`} width="960" height="540" loading="lazy" />
+                </a>
+              ))}
+            </div>
+          </>}
           {project.characters && <>
             <h5 className="explore-title">Character explorations</h5>
             <MercyBoard stages={project.characters} />
