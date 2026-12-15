@@ -835,3 +835,5 @@ html .site-footer p.foot-credit { flex-basis: 100%; grid-column: 1 / -1; width: 
 @media (max-width: 860px) { html .intro p.start-credit { left: 18px; bottom: 18px; } }
 /* the flat asterisk is never shown: that space stays blank until the 3D cat is drawn */
 .intro-art svg.art-star { display: none; }
+/* the dark Mercy page turns the hover strip pale, so its writing has to be dark */
+body:has(.case-03) .thumb .thumb-bar { color: #1d1d1d; }
