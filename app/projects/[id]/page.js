@@ -65,9 +65,9 @@ export default async function Project({ params }) {
             {/* pages of the PDF on the left, the full text on the right */}
             <div className="script-wrap">
               {project.script.previews?.map((src, i) => (
-                <a key={src} className="script-page" href={project.script.pdf} target="_blank" rel="noopener noreferrer" aria-label={`Open the script PDF (page ${i + 1} shown)`}>
+                <div key={src} className="script-page">
                   <img src={src} alt={`Page ${i + 1} of the ${project.script.title} script`} loading="lazy" />
-                </a>
+                </div>
               ))}
               {/* long, so it scrolls inside its own box */}
               <div className="script" tabIndex={0} role="region" aria-label={`Script of ${project.script.title}`}>
