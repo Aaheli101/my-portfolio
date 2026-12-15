@@ -849,3 +849,7 @@ body:has(.case-03) .thumb .thumb-bar { color: #1d1d1d; }
 @media (min-width: 861px) { .case-03 .fr-body #process .ui-shots a:last-child:nth-child(3n + 1) { grid-column: 2; } }
 .case-03 .fr-body #process .wire-grid figure { margin: 0; }
 .case-03 .fr-body #process .wire-grid figcaption { margin-top: 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+/* smaller than the other grids: four to a row */
+.case-03 .fr-body #process .ui-shots.wire-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 960px; margin-inline: auto; }
+.case-03 .fr-body #process .wire-grid figcaption { font-size: 11px; }
+@media (max-width: 860px) { .case-03 .fr-body #process .ui-shots.wire-grid { grid-template-columns: 1fr 1fr; gap: 8px; } }
