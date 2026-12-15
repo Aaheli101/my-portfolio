@@ -847,3 +847,5 @@ body:has(.case-03) .thumb .thumb-bar { color: #1d1d1d; }
 .case-03 .fr-body #process .ui-shots .wire-shot img { object-fit: contain; }
 /* a tile left alone on the last row of three sits in the middle */
 @media (min-width: 861px) { .case-03 .fr-body #process .ui-shots a:last-child:nth-child(3n + 1) { grid-column: 2; } }
+.case-03 .fr-body #process .wire-grid figure { margin: 0; }
+.case-03 .fr-body #process .wire-grid figcaption { margin-top: 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }

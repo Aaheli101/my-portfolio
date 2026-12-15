@@ -149,6 +149,22 @@ export default async function Project({ params }) {
               ))}
             </div>
           </>}
+          {project.wireframes && <>
+            <h5 className="explore-title">Wireframes</h5>
+            <div className="version-shots ui-shots wire-grid">
+              {project.wireframes.map((name, i) => {
+                const src = `/images/mercy-wire/wire-${String(i + 1).padStart(2, '0')}.webp`;
+                return (
+                  <figure key={name}>
+                    <a href={src} target="_blank" rel="noopener noreferrer">
+                      <img src={src} alt={`Wireframe: ${name}`} width="600" height="338" loading="lazy" />
+                    </a>
+                    <figcaption><b>{String(i + 1).padStart(2, '0')}</b> {name}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </>}
           {project.characters && <>
             <h5 className="explore-title">Character explorations</h5>
             <MercyBoard stages={project.characters} />
