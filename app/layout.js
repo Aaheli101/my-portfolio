@@ -1,3 +1,4 @@
+import ClickBlur from '@/components/ClickBlur';
 import HoverSounds from '@/components/HoverSounds';
 import './styles.css';
 import './project.css';
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
         {FONTS.map((href) => <link key={href} rel="stylesheet" href={href} precedence="default" />)}
         {children}
         <HoverSounds />
+        <ClickBlur />
       </body>
     </html>
   );

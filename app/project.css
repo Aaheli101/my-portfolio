@@ -644,7 +644,7 @@ body:has(.case-03) .case-03 .tags li { color: #efefef; border-color: #6b6b6b; }
 .case .fr-media, .case .fr-media.fr-rows { row-gap: var(--sec); }
 .case .fr-rows .fr-join { margin-top: calc(-1 * var(--sec)); }
 .case .fr-media .video-head { margin: 0 0 calc(28px - var(--sec)); }
-.case .fr-media .video-link { margin-top: calc(14px - var(--sec)); }
+.case .fr-media .video-link { margin-top: calc(14px - var(--sec)); align-self: start; height: max-content; justify-self: start; } /* one line tall: the pull-up must not stretch it */
 .case .fr-body { padding-top: 0; }
 .case .fr-body section { padding-top: var(--sec); }
 .case .fr-media .fr-inline section { padding-top: 0; }
@@ -835,3 +835,7 @@ html .site-footer p.foot-credit { flex-basis: 100%; grid-column: 1 / -1; width: 
 @media (max-width: 860px) { html .intro p.start-credit { left: 18px; bottom: 18px; } }
 /* the flat asterisk is never shown: that space stays blank until the 3D cat is drawn */
 .intro-art svg.art-star { display: none; }
+
+/* Film Making: the reflection reads as one centred column, like "About the film" */
+.case.fr.case-02 .wide-body #reflections:has(> p + p) { columns: 1; max-width: 880px; margin-inline: auto; text-align: center; }
+.case.fr.case-02 .wide-body #reflections:has(> p + p) > p { max-width: none; margin: 0 auto 1.4em; text-align: center; }
