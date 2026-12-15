@@ -91,6 +91,25 @@ export default async function Project({ params }) {
     <>
       {!scriptUnderCarousel && problemSection}
 
+      {project.inspirations && <section id="inspirations">
+        <h2 className="label">Inspirations</h2>
+        {project.inspirations.map(([title, shots]) => (
+          <div key={title}>
+            <h5 className="explore-title">{title}</h5>
+            <div className="inspo-shots">
+              {shots.map(([file, width, height, caption]) => (
+                <figure key={file}>
+                  <a href={`/images/mercy-inspo/${file}.webp`} target="_blank" rel="noopener noreferrer">
+                    <img src={`/images/mercy-inspo/${file}.webp`} alt={`${title}: ${caption}`} width={width} height={height} loading="lazy" />
+                  </a>
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>}
+
       {!project.hideProcess && <section id="process">
         <h2 className="label">Process</h2>
         {!project.emptyProcess && <>
