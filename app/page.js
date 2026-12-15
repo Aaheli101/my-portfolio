@@ -36,7 +36,7 @@ export default function Home() {
 
           <div>
             <Greeting />
-            <p className="tagline">Designing experiences. Telling stories</p>
+            <p className="tagline">Designing experiences. Shaping stories</p>
             <a className="pill" href="#contact"><span>Contact me</span></a>
           </div>
 
