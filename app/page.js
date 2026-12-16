@@ -9,7 +9,7 @@ import SoundButton from '@/components/SoundButton';
 import Tags from '@/components/Tags';
 import TextReveal from '@/components/TextReveal';
 import ToolIcons from '@/components/ToolIcons';
-import { PROJECTS, SIDE_QUESTS } from '@/lib/projects';
+import { SHOWN, SIDE_QUESTS } from '@/lib/projects';
 
 const SERVICES = [
   ['UI/UX Design', 'Thoughtful experiences, shaped around the people who use them.'],
@@ -87,7 +87,7 @@ export default function Home() {
         <section className="works" id="works">
           <h3 className="heading">SELECTED WORKS</h3>
           <div className="grid-3">
-            {Object.entries(PROJECTS).map(([id, project]) => (
+            {SHOWN.map(([id, project]) => (
               <Link key={id} className={`project p-${id}`} href={`/projects/${id}`}>
                 <h4 className={`t-${id}`}>{project.title}</h4>
                 <Tags tags={project.tags} />

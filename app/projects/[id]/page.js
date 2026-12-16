@@ -13,7 +13,7 @@ import Carousel from '@/components/Carousel';
 import Menu from '@/components/Menu';
 import Tags from '@/components/Tags';
 import TextReveal from '@/components/TextReveal';
-import { PROJECTS } from '@/lib/projects';
+import { PROJECTS, SHOWN } from '@/lib/projects';
 import stuckInTheHouse from '@/lib/stuckInTheHouse.json';
 
 const SCRIPTS = { stuckInTheHouse }; // one entry per paragraph; scene headings start with SCENE
@@ -258,7 +258,7 @@ export default async function Project({ params }) {
     <section className="next">
       <h2 className="label">Up next</h2>
       <div id="up-next">
-        {Object.entries(PROJECTS).filter(([other]) => other !== id).map(([other, next]) => (
+        {SHOWN.filter(([other]) => other !== id).map(([other, next]) => (
           <Link key={other} className={`project p-${other}`} href={`/projects/${other}`}>
             <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(0, 2).join(', ')} )</i></span></div>
             <h4>{next.title}</h4>
@@ -588,7 +588,7 @@ export default async function Project({ params }) {
           <section className="next">
             <h2 className="label">Up next</h2>
             <div id="up-next">
-              {Object.entries(PROJECTS).filter(([other]) => other !== id).map(([other, next]) => (
+              {SHOWN.filter(([other]) => other !== id).map(([other, next]) => (
                 <Link key={other} className={`project p-${other}`} href={`/projects/${other}`}>
                   <div className={`thumb thumb-${other}`}><span className="thumb-bar"><b>{next.title}</b><i>( {next.tags.slice(0, 2).join(', ')} )</i></span></div>
                   <h4>{next.title}</h4>
